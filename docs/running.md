@@ -70,14 +70,14 @@ bun run eval -- dataset add ~/Downloads/10k.pdf --id annual-report --suite mine 
 2. Writes draft page labels from the classifier.
 3. Writes **draft** expected Markdown from the `max` tier (`--draft-tier none` skips this, which also avoids API calls).
 
-In the UI: **Add PDFs** in the top bar. You can drop several files at once and set the id, suite and ranges for each.
+In the UI: **Documents → Add PDFs**. You can drop several files at once and set the id, suite and ranges for each. **Documents → Regenerate test documents** creates the generated suites.
 
 ### Review the drafts before you trust the numbers
 
 Draft expected output is just the `max` tier's own answer, so it flatters `max`. For each case you add:
 
 1. **Fix the expected Markdown.**
-   - UI: open **Dataset → the case**. The source page, the editor and a live preview sit side by side; press Ctrl+S to save.
+   - UI: open **Documents → the document's version** (Digital, Scanned or Photo for generated documents). The source page, the editor and a live preview sit side by side; press Ctrl+S to save.
    - CLI: `bun run eval -- dataset gold <id> p001 --from fixed.md`. Page units are named `p001`, `p002` and so on; range units use the range id.
 2. **Fix the page labels**: expected route, classifier reasons, tags and phrases that must appear.
    ```bash
@@ -118,7 +118,7 @@ bun run eval -- run --suite mine --model gemini-3.5-flash --label flash         
 
 Each (case, tier) pair runs in its own container. The run prints a summary table when it finishes and writes everything to `extractor/results/runs/<run-id>/`.
 
-In the UI: **New run** in the top bar. Pick cases or suites, tiers, the image, the judge settings, a label and groups. The run goes into the job queue; follow it on the **Jobs** page.
+In the UI: **New run** at the top of the sidebar. Pick documents (generated documents are a grid of document × version; quick picks select a whole suite or version), then the tiers, whether to use the judge, and a name. The image, groups, judge model, extraction model and timing repeats are under **More settings**. A summary shows how many parses and judge calls the run will make. The run goes into the job queue; follow it on the **Jobs** page.
 
 ### When a run is interrupted
 
@@ -129,7 +129,7 @@ bun run eval -- rescore <run-id>          # recompute scores from saved outputs 
 
 Use `rescore` after editing expected output or adding a metric. It reuses the saved judge verdicts.
 
-In the UI, the run page has **Resume** and **Rescore** buttons.
+In the UI, an interrupted run shows a **Resume** button at the top of its page, and **Rescore** is under the run page's **More** menu.
 
 ## 6. Read the results
 
@@ -138,11 +138,12 @@ bun run ui                                 # http://127.0.0.1:8765
 bun run eval -- runs list [--group baseline]
 ```
 
-In the UI, a run's page shows:
-- headline metrics per tier;
-- breakdowns by suite, case and tag;
-- routing mistakes;
-- cost and timing.
+In the UI, a run's **Overview** shows, for the tier you pick:
+- an **overall score** with a grade (Excellent 90%+, Good 75%+, Fair 60%+, Poor). It averages the quality metrics the run measured: text similarity, reading order, heading F1, table cells, numeric recall, required phrases, link recall, and the judge's overall score out of 5. The page lists which ones it used.
+- bars for the metrics that apply to this run, grouped as Text, Structure, Links, Gemini judge and Routing. Metrics a run didn't measure are left out. Routing is skipped for tiers that send every page to the VLM.
+- speed and cost per document.
+
+The full metric table and the suite and tag breakdowns are under **Every metric** and **By suite and tag**. The other tabs list cases, routing mistakes and operational details.
 
 Open a unit to see the source page, the expected Markdown and each tier's output side by side. Each output can be shown raw, rendered, or as a diff. Below that are the judge's verdict and the per-page VLM trace.
 
@@ -169,7 +170,12 @@ bun run eval -- compare <runA> <runB> --tier max --scope verified
 
 Each run and tier gets its own column. A change beyond the tolerance is colored against the first column. The output lists every setting that differs (commit, model, prompt hashes, judge, dataset hashes), so you can tell whether a change came from the code or from the setup.
 
-In the UI: on **Runs**, tick two or more runs, then press **Compare**.
+In the UI: press **Compare with previous** on a run (on the Runs list or the run's page), or tick any runs on **Runs** and press **Compare**. On a run's page, **More** has Add to compare list, Compare its tiers and Rescore. The dashboard compares a **Before** and an **After** column (any run and tier; ⇄ swaps them) and shows:
+- a verdict (better, worse, mixed or no change) with counts. Judge changes under 0.3 are marked as likely noise, and small samples are flagged.
+- the overall score and headline metrics, each with its change;
+- **Improved** and **Got worse** lists. Click a metric to see which cases moved on it.
+- **What changed**: the extractor commits and files between the two images (read from the whimsync checkout), plus model, prompt, setting, judge, tier and dataset differences.
+- **Cases that moved**: the biggest per-case changes. Open one to see both outputs side by side.
 
 A typical before-and-after loop:
 1. Run the baseline and put it in a group: `run --label before --group exp1`.

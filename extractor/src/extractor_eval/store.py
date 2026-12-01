@@ -24,9 +24,15 @@ from .config import read_json, write_json
 
 CLAIMS_PREFIX = "claims:"
 HEADLINE = (
+    # everything the UI's overall score averages, plus routing and speed
     "text_similarity",
-    "judge_overall",
+    "reading_order",
+    "heading_f1",
     "table_cell_accuracy",
+    "numeric_recall",
+    "required_phrase_recall",
+    "link_recall",
+    "judge_overall",
     "false_native_rate",
     "duration_seconds",
 )

@@ -19,6 +19,8 @@ UNIT_METRICS = (
     "numeric_recall",
     "table_cell_accuracy",
     "heading_f1",
+    "link_recall",
+    "reading_order",
     "judge_overall",
 )
 

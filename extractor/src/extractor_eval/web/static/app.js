@@ -103,7 +103,26 @@ function fmt(key, v, unitOverride) {
   if (unit === "count") return Number.isInteger(v) ? v.toLocaleString() : v.toFixed(1);
   if (unit === "score5") return v.toFixed(2);
   if (unit === "ms") return Math.round(v) + "ms";
-  return v.toFixed(3);
+  return pct(v);
+}
+
+/** Ratios read as percentages: 0.875 -> "87.5%", 1 -> "100%". */
+function pct(v) {
+  const p = v * 100;
+  return (Math.abs(p - Math.round(p)) < 0.05 ? Math.round(p) : p.toFixed(1)) + "%";
+}
+
+/** A signed change in the metric's unit; ratios as percentage points. */
+function fmtDelta(key, d, unitOverride) {
+  if (d == null || Number.isNaN(d)) return "–";
+  const unit = unitOverride || spec(key).unit;
+  const sign = d > 0 ? "+" : d < 0 ? "−" : "±";
+  const a = Math.abs(d);
+  if (unit === "ratio" || unit === "flag") {
+    const p = a * 100;
+    return sign + (Math.abs(p - Math.round(p)) < 0.05 ? Math.round(p) : p.toFixed(1)) + " pts";
+  }
+  return sign + fmt(key, a, unitOverride);
 }
 
 /** Client-side verdict for unit-level cells (summary rows use the server's). */
@@ -124,11 +143,7 @@ function metricCell(key, value, base, isBase, specOverride, unitOverride) {
   const cls = "num" + (v === "better" ? " better" : v === "worse" ? " worse" : "");
   const delta =
     !isBase && value != null && base != null && v !== "same"
-      ? h(
-          "span",
-          { class: "delta" },
-          (value - base >= 0 ? "+" : "") + fmt(key, value - base, unitOverride),
-        )
+      ? h("span", { class: "delta" }, fmtDelta(key, value - base, unitOverride))
       : null;
   return h("td", { class: cls }, fmt(key, value, unitOverride), delta);
 }
@@ -212,7 +227,11 @@ const selection = {
 
 function updateNav() {
   const n = selection.ids().length;
-  document.getElementById("nav-compare").textContent = n ? `Compare (${n})` : "Compare";
+  mount(
+    document.getElementById("nav-compare"),
+    "Compare",
+    n ? h("span", { class: "nav-count", title: `${n} runs picked` }, String(n)) : null,
+  );
   const route = location.hash.split("?")[0];
   for (const a of document.querySelectorAll("[data-nav]")) {
     a.classList.toggle(
@@ -228,7 +247,8 @@ function updateNav() {
 function groupEditor(record, onChange, allGroups) {
   const wrap = h("span", { class: "chips" });
   const render = (groups) => {
-    wrap.replaceChildren(
+    mount(
+      wrap,
       ...groups.map((g) =>
         h(
           "span",
@@ -350,7 +370,7 @@ function commentsPanel({ runId, comments, target, filter, tiers, linkFor, onChan
     const list = shown.length
       ? shown.map((c) => commentView(c))
       : [h("div", { class: "muted small" }, "No comments yet.")];
-    wrap.replaceChildren(...list, form());
+    mount(wrap, ...list, form());
   };
   const commentView = (c) => {
     const body = h("div", { class: "body" }, c.text);
@@ -506,19 +526,19 @@ async function diffNodes(a, b) {
 
 /** Fills `body` with text in the given mode: raw | rendered | diff (against `base`). */
 async function fillPane(body, text, mode, base) {
-  body.replaceChildren(h("div", { class: "muted small" }, "…"));
+  mount(body, h("div", { class: "muted small" }, "…"));
   if (!text) {
-    body.replaceChildren(h("div", { class: "empty" }, "(empty)"));
+    mount(body, h("div", { class: "empty" }, "(empty)"));
     return;
   }
   if (mode === "rendered") {
     const div = h("div", { class: "md-render" });
     div.innerHTML = await renderMarkdown(text); // server renders with raw HTML disabled
-    body.replaceChildren(div);
+    mount(body, div);
   } else if (mode === "diff" && base != null) {
-    body.replaceChildren(h("pre", { class: "md-raw" }, await diffNodes(base, text)));
+    mount(body, h("pre", { class: "md-raw" }, await diffNodes(base, text)));
   } else {
-    body.replaceChildren(h("pre", { class: "md-raw" }, text));
+    mount(body, h("pre", { class: "md-raw" }, text));
   }
 }
 
@@ -642,47 +662,50 @@ async function viewRuns(params) {
   const group = params.get("group") || "";
   const kind = params.get("kind") || "";
   let q = params.get("q") || "";
+  const hasClaims = runs.some((r) => r.kind === "claims");
 
-  const sidebar = h(
-    "aside",
-    { class: "card sidebar" },
-    h("h3", {}, "Groups"),
-    sideItem("All runs", runs.length, !group, () => setHashParams("#/runs", { kind, q })),
-    sideItem("Ungrouped", runs.filter((r) => !r.groups.length).length, group === "__none", () =>
-      setHashParams("#/runs", { group: "__none", kind, q }),
-    ),
-    allGroups.map((g) =>
-      sideItem(
-        g,
-        groups[g],
-        group === g,
-        () => setHashParams("#/runs", { group: g, kind, q }),
-        async () => {
-          const name = prompt(`Rename group "${g}" to:`, g);
-          if (!name || name === g) return;
-          await attempt(
-            () => api("POST", "/api/groups/rename", { old: g, new: name }),
-            "Group renamed",
-          );
-          setHashParams("#/runs", { group: name, kind, q });
-        },
-      ),
-    ),
-  );
-
-  const tableHost = h("div", { class: "card" });
+  const listHost = h("div");
   const bar = h("div");
   const search = h("input", {
     type: "search",
     class: "grow",
-    placeholder: "Filter by name, id, model, commit…",
+    placeholder: "Search runs by name, commit or model",
     value: q,
-    "aria-label": "Filter runs",
+    "aria-label": "Search runs",
   });
   search.addEventListener("input", () => {
     q = search.value;
     draw();
   });
+  const groupSel = h(
+    "select",
+    {
+      "aria-label": "Group",
+      onchange: (e) => setHashParams("#/runs", { group: e.target.value, kind, q }),
+    },
+    h("option", { value: "", selected: !group }, `All groups (${runs.length})`),
+    allGroups.map((g) => h("option", { value: g, selected: group === g }, `${g} (${groups[g]})`)),
+    h("option", { value: "__none", selected: group === "__none" }, "Not in a group"),
+  );
+  const renameGroup =
+    group && group !== "__none"
+      ? h(
+          "button",
+          {
+            class: "ghost small",
+            onclick: async () => {
+              const name = prompt(`Rename group "${group}" to:`, group);
+              if (!name || name === group) return;
+              await attempt(
+                () => api("POST", "/api/groups/rename", { old: group, new: name }),
+                "Group renamed",
+              );
+              setHashParams("#/runs", { group: name, kind, q });
+            },
+          },
+          "Rename group",
+        )
+      : null;
 
   const visible = () =>
     runs.filter(
@@ -696,156 +719,163 @@ async function viewRuns(params) {
             .includes(q.toLowerCase())),
     );
 
-  function headlineCell(r) {
+  const RUN_SCORES = [
+    ["text_similarity", "Text"],
+    ["table_cell_accuracy", "Tables"],
+    ["link_recall", "Links"],
+    ["judge_overall", "Judge"],
+    ["duration_seconds", "Time / doc"],
+  ];
+
+  /** The next older run of the same kind: what "compare with previous" compares against. */
+  function previousRun(r) {
+    return runs
+      .filter(
+        (x) => x.kind === r.kind && x.id !== r.id && (x.created_at || "") < (r.created_at || ""),
+      )
+      .sort((x, y) => (y.created_at || "").localeCompare(x.created_at || ""))[0];
+  }
+
+  function tierLines(r) {
     if (r.kind === "claims") {
       const m = r.headline.all || {};
       return h(
-        "td",
-        { class: "small" },
-        `claim F1 ${fmt("x", m.claim_f1)} · entity F1 ${fmt("x", m.entity_f1)} · mutations ${fmt("x", m.mutation_accuracy)}`,
+        "div",
+        { class: "tier-line" },
+        h("span", { class: "tier-tag" }, "claims"),
+        [
+          ["claim_f1", "Claims F1"],
+          ["entity_f1", "Entities F1"],
+          ["mutation_accuracy", "Mutations"],
+        ].map(([k, label]) => h("span", { class: "score" }, h("small", {}, label), fmt("x", m[k]))),
       );
     }
     const tiers = Object.entries(r.headline);
-    if (!tiers.length) return h("td", { class: "muted small" }, "no summary yet");
-    return h(
-      "td",
-      { class: "small" },
-      tiers.map(([t, m]) =>
+    if (!tiers.length) return h("p", { class: "muted small" }, "No scores yet");
+    return tiers.map(([t, m]) => {
+      const overall = overallScore(m);
+      const g = grade(overall?.value);
+      return h(
+        "div",
+        { class: "tier-line" },
+        h("span", { class: "tier-tag" }, t),
         h(
-          "div",
-          { class: "nowrap" },
-          h("b", {}, t),
-          ` text ${fmt("text_similarity", m.text_similarity)} · judge ${fmt("judge_overall", m.judge_overall)} · cells ${fmt("table_cell_accuracy", m.table_cell_accuracy)} · false-native ${fmt("false_native_rate", m.false_native_rate)}`,
+          "span",
+          { class: `overall-chip ${g.tone}`, title: `Overall score: ${g.label}` },
+          overall ? pct(overall.value) : "–",
         ),
-      ),
-    );
+        RUN_SCORES.map(([k, label]) =>
+          h(
+            "span",
+            { class: "score", title: spec(k).description || "" },
+            h("small", {}, label),
+            m[k] == null ? h("span", { class: "faint" }, "–") : fmt(k, m[k]),
+          ),
+        ),
+      );
+    });
   }
 
   function draw() {
     const rows = visible();
     const sel = new Set(selection.ids());
-    const allBox = h("input", {
-      type: "checkbox",
-      "aria-label": "Select all visible",
-      checked: rows.length > 0 && rows.every((r) => sel.has(r.id)),
-      onchange: (e) => {
-        rows.forEach((r) => selection.toggle(r.id, e.target.checked));
-        draw();
-      },
-    });
-    tableHost.replaceChildren(
+    mount(
+      listHost,
       rows.length
         ? h(
-            "div",
-            { class: "table-wrap" },
-            h(
-              "table",
-              {},
-              h(
-                "thead",
-                {},
+            "ul",
+            { class: "run-list card" },
+            rows.map((r) => {
+              const prev = previousRun(r);
+              const meta = [
+                fmtDate(r.created_at),
+                r.kind === "claims"
+                  ? `${r.cases} episodes × ${r.runs ?? 1}`
+                  : `${r.cases} test case${r.cases === 1 ? "" : "s"}`,
+                r.kind === "claims" ? "claims suite" : r.commit ? `code ${r.commit}` : null,
+                r.model,
+              ].filter(Boolean);
+              return h(
+                "li",
+                { class: `run-row${sel.has(r.id) ? " selected" : ""}` },
+                h("input", {
+                  type: "checkbox",
+                  class: "run-check",
+                  "aria-label": `Pick ${r.name} for comparing`,
+                  checked: sel.has(r.id),
+                  onchange: (e) => {
+                    selection.toggle(r.id, e.target.checked);
+                    draw();
+                  },
+                }),
                 h(
-                  "tr",
-                  {},
-                  h("th", {}, allBox),
-                  ["Name", "Kind", "Created", "Tiers / cases", "Headline", "Groups", ""].map((x) =>
-                    h("th", {}, x),
-                  ),
-                ),
-              ),
-              h(
-                "tbody",
-                {},
-                rows.map((r) =>
+                  "div",
+                  { class: "run-main" },
                   h(
-                    "tr",
-                    {},
-                    h(
-                      "td",
-                      {},
-                      h("input", {
-                        type: "checkbox",
-                        "aria-label": `Select ${r.name}`,
-                        checked: sel.has(r.id),
-                        onchange: (e) => {
-                          selection.toggle(r.id, e.target.checked);
-                          draw();
-                        },
-                      }),
-                    ),
-                    h(
-                      "td",
-                      {},
-                      h(
-                        "div",
-                        {},
-                        h(
-                          "a",
-                          { href: r.kind === "claims" ? runLink(r.id) : runLink(r.id) },
-                          r.name,
-                        ),
-                        " ",
-                        h(
-                          "button",
-                          {
-                            class: "ghost small",
-                            title: "Rename",
-                            "aria-label": `Rename ${r.name}`,
-                            onclick: (e) => {
-                              const cell = e.target.closest("td");
-                              const el = editableName(r, () => draw());
-                              cell.firstChild.replaceWith(h("div", {}, el));
-                              el.click();
-                            },
-                          },
-                          "✎",
-                        ),
-                      ),
-                      h("div", { class: "muted small mono" }, r.id),
-                    ),
-                    h("td", {}, badge(r.kind, r.kind === "claims" ? "info" : "")),
-                    h("td", { class: "nowrap small" }, fmtDate(r.created_at)),
-                    h(
-                      "td",
-                      { class: "small" },
-                      r.kind === "claims"
-                        ? `${r.cases} episodes × ${r.runs ?? 1}`
-                        : `${r.tiers.join(", ")} · ${r.cases} cases`,
-                    ),
-                    headlineCell(r),
-                    h(
-                      "td",
-                      {},
-                      groupEditor(
-                        r,
-                        (rec) => {
-                          r.groups = rec.groups;
-                        },
-                        allGroups,
-                      ),
-                    ),
-                    h(
-                      "td",
-                      { class: "badges" },
-                      r.kind === "extractor" ? statusBadge(r.status) : null,
-                      r.draft_gold ? [" ", badge("draft gold", "warn")] : null,
-                      r.errors ? [" ", badge(`${r.errors} errors`, "bad")] : null,
-                      r.comments ? [" ", badge(`💬 ${r.comments}`, "info")] : null,
+                    "div",
+                    { class: "run-name" },
+                    h("a", { href: runLink(r.id) }, r.name),
+                    r.kind === "extractor" && r.status !== "complete"
+                      ? statusBadge(r.status)
+                      : null,
+                    r.errors ? badge(`${r.errors} errors`, "bad") : null,
+                    r.draft_gold ? badge("draft expected output", "warn") : null,
+                    r.comments ? badge(`${r.comments} comments`, "info") : null,
+                  ),
+                  h("div", { class: "run-meta" }, meta.join("  ·  ")),
+                  h(
+                    "div",
+                    { class: "run-groups" },
+                    groupEditor(
+                      r,
+                      (rec) => {
+                        r.groups = rec.groups;
+                      },
+                      allGroups,
                     ),
                   ),
                 ),
-              ),
-            ),
+                h("div", { class: "run-scores" }, tierLines(r)),
+                h(
+                  "div",
+                  { class: "run-actions" },
+                  prev
+                    ? h(
+                        "a",
+                        {
+                          class: "btn small",
+                          href: `#/compare?ids=${enc(prev.id)},${enc(r.id)}`,
+                          title: `Before: ${prev.name}. After: ${r.name}.`,
+                        },
+                        "Compare with previous",
+                      )
+                    : r.kind === "extractor" && r.tiers.length > 1
+                      ? h(
+                          "a",
+                          { class: "btn small", href: `#/compare?ids=${enc(r.id)}` },
+                          "Compare tiers",
+                        )
+                      : null,
+                ),
+              );
+            }),
           )
         : h(
             "div",
-            { class: "empty" },
+            { class: "card pad empty-state big" },
             runs.length
-              ? "No runs match the filters."
+              ? [
+                  h("h2", {}, "No runs match"),
+                  h("p", { class: "lede" }, "Try another search or group."),
+                ]
               : [
-                  "No runs yet. ",
-                  h("a", { href: "#/new-run" }, "Start your first run"),
-                  " to see scores here.",
+                  h("h2", {}, "No runs yet"),
+                  h(
+                    "p",
+                    { class: "lede" },
+                    "A run parses documents with the extractor and scores the output. Start one to see scores here.",
+                  ),
+                  h("a", { class: "btn primary", href: "#/new-run" }, "New run"),
                 ],
           ),
     );
@@ -854,28 +884,35 @@ async function viewRuns(params) {
 
   function drawBar() {
     const ids = selection.ids();
-    if (!ids.length) return bar.replaceChildren();
+    if (!ids.length) return mount(bar);
     const kinds = new Set(ids.map((id) => (id.startsWith("claims:") ? "claims" : "extractor")));
-    bar.replaceChildren(
+    mount(
+      bar,
       h(
         "div",
         { class: "selection-bar" },
-        h("b", {}, `${ids.length} selected`),
+        h(
+          "span",
+          {},
+          ids.length === 1
+            ? "1 run picked. Pick another to compare, or compare its tiers."
+            : `${ids.length} runs picked`,
+        ),
         h(
           "button",
           {
             class: "primary",
             disabled: kinds.size > 1,
-            title: kinds.size > 1 ? "Select runs of one kind" : "",
+            title: kinds.size > 1 ? "Pick runs of one kind" : "",
             onclick: () => setHashParams("#/compare", { ids: ids.join(",") }),
           },
-          "Compare side by side",
+          ids.length === 1 ? "Compare its tiers" : "Compare",
         ),
         h(
           "button",
           {
             onclick: async () => {
-              const g = prompt("Add the selected runs to group:");
+              const g = prompt("Add the picked runs to group:");
               if (!g) return;
               await attempt(
                 () =>
@@ -887,40 +924,15 @@ async function viewRuns(params) {
               route();
             },
           },
-          "Add to group…",
-        ),
-        h(
-          "button",
-          {
-            onclick: async () => {
-              const g = prompt(
-                "Remove the selected runs from group:",
-                group && group !== "__none" ? group : "",
-              );
-              if (!g) return;
-              await attempt(
-                () =>
-                  Promise.all(
-                    ids.map((id) => api("PATCH", `/api/runs/${enc(id)}`, { remove_groups: [g] })),
-                  ),
-                "Removed",
-              );
-              route();
-            },
-          },
-          "Remove from group…",
+          "Add to group",
         ),
         h("span", { style: "flex:1" }),
         h(
           "button",
           {
-            class: "danger",
+            class: "danger ghost",
             onclick: async () => {
-              if (
-                !confirm(
-                  `Permanently delete ${ids.length} run(s)? This removes their result files.`,
-                )
-              )
+              if (!confirm(`Permanently delete ${ids.length} run(s) and their result files?`))
                 return;
               await attempt(
                 () => Promise.all(ids.map((id) => api("DELETE", `/api/runs/${enc(id)}`))),
@@ -930,7 +942,7 @@ async function viewRuns(params) {
               route();
             },
           },
-          "Delete…",
+          "Delete",
         ),
         h(
           "button",
@@ -948,32 +960,34 @@ async function viewRuns(params) {
   }
 
   draw();
-  $app.replaceChildren(
+  mount(
+    $app,
     h(
       "div",
-      { class: "layout" },
-      sidebar,
-      h(
-        "section",
-        {},
-        runsHeader(runs),
-        h(
-          "div",
-          { class: "toolbar" },
-          search,
-          seg(
-            [
-              ["", "All"],
-              ["extractor", "Extractor"],
-              ["claims", "Claims"],
-            ],
-            kind,
-            (k) => setHashParams("#/runs", { group, kind: k, q }),
-          ),
-        ),
-        tableHost,
-        bar,
-      ),
+      {},
+      runsHeader(runs),
+      runs.length
+        ? h(
+            "div",
+            { class: "toolbar" },
+            search,
+            allGroups.length ? groupSel : null,
+            renameGroup,
+            hasClaims
+              ? seg(
+                  [
+                    ["", "All"],
+                    ["extractor", "Extractor"],
+                    ["claims", "Claims"],
+                  ],
+                  kind,
+                  (k) => setHashParams("#/runs", { group, kind: k, q }),
+                )
+              : null,
+          )
+        : null,
+      listHost,
+      bar,
     ),
   );
 }
@@ -1028,6 +1042,37 @@ function unitIdForPage(scores, caseId, page) {
   return u ? u.id : null;
 }
 
+/** "Compare with previous": this run (after) against the next older run of its kind. */
+function previousRunButton(record) {
+  const host = h("span", { class: "prev-host" });
+  get("/api/runs")
+    .then((runs) => {
+      const prev = runs
+        .filter(
+          (x) =>
+            x.kind === record.kind &&
+            x.id !== record.id &&
+            (x.created_at || "") < (record.created_at || ""),
+        )
+        .sort((x, y) => (y.created_at || "").localeCompare(x.created_at || ""))[0];
+      if (prev)
+        mount(
+          host,
+          h(
+            "a",
+            {
+              class: "btn primary",
+              href: `#/compare?ids=${enc(prev.id)},${enc(record.id)}`,
+              title: `Before: ${prev.name}. After: this run.`,
+            },
+            "Compare with previous",
+          ),
+        );
+    })
+    .catch(() => {});
+  return host;
+}
+
 async function viewRun(runId, params) {
   const data = await get(`/api/runs/${enc(runId)}`);
   if (data.record.kind === "claims") return viewClaimsRun(runId, data, params);
@@ -1045,50 +1090,62 @@ async function viewRun(runId, params) {
       "div",
       { class: "page-head" },
       h(
-        "h1",
+        "div",
         {},
-        editableName(record, () => {}),
+        h(
+          "h1",
+          {},
+          editableName(record, () => {}),
+        ),
+        h(
+          "div",
+          { class: "meta-line" },
+          record.status !== "complete" ? statusBadge(record.status) : null,
+          record.draft_gold ? badge("includes draft expected output", "warn") : null,
+          run.errors.length ? badge(`${run.errors.length} errors`, "bad") : null,
+          h("span", {}, fmtDate(record.created_at)),
+          h("span", {}, `${run.config.cases.length} test cases`),
+          h("span", {}, "code ", h("b", { class: "mono" }, run.image.tag)),
+          h("span", {}, record.model || "default model"),
+          h("span", {}, run.config.judge_model ? `judge ${run.config.judge_model}` : "no judge"),
+          groupEditor(record, null, allGroups),
+        ),
       ),
       h(
         "div",
-        { class: "toolbar", style: "margin:0" },
+        { class: "page-actions" },
         h(
-          "button",
-          {
-            onclick: () => {
-              selection.toggle(runId, !selection.has(runId));
-              route();
-            },
-          },
-          selection.has(runId) ? "✓ In compare" : "Add to compare",
-        ),
-        runActions(runId, record.status, run, record.name),
-        tiers.length > 1
-          ? h(
+          "details",
+          { class: "menu" },
+          h("summary", { class: "btn" }, "More"),
+          h(
+            "div",
+            { class: "menu-body card" },
+            h(
               "button",
-              { class: "primary", onclick: () => setHashParams("#/compare", { ids: runId }) },
-              "Compare tiers",
-            )
-          : null,
+              {
+                class: "ghost",
+                onclick: () => {
+                  selection.toggle(runId, !selection.has(runId));
+                  route();
+                },
+              },
+              selection.has(runId) ? "Remove from compare list" : "Add to compare list",
+            ),
+            tiers.length > 1
+              ? h(
+                  "button",
+                  { class: "ghost", onclick: () => setHashParams("#/compare", { ids: runId }) },
+                  "Compare its tiers",
+                )
+              : null,
+            runActions(runId, record.status, run, record.name)[1],
+          ),
+        ),
+        runActions(runId, record.status, run, record.name)[0],
+        previousRunButton(record),
       ),
     ),
-    h(
-      "div",
-      { class: "meta-line" },
-      statusBadge(record.status),
-      record.draft_gold ? badge("includes draft gold", "warn") : null,
-      run.errors.length ? badge(`${run.errors.length} errors`, "bad") : null,
-      h("span", {}, "created ", h("b", {}, fmtDate(record.created_at))),
-      h("span", {}, "image ", h("b", { class: "mono" }, run.image.tag)),
-      h("span", {}, "extraction ", h("b", {}, record.model || "–")),
-      h("span", {}, "judge ", h("b", {}, run.config.judge_model || "off")),
-      h("span", {}, "tiers ", h("b", {}, run.config.tiers.join(", "))),
-      h("span", {}, "cases ", h("b", {}, run.config.cases.length)),
-      run.config.perf_repeats
-        ? h("span", {}, "perf repeats ", h("b", {}, run.config.perf_repeats))
-        : null,
-    ),
-    h("div", {}, groupEditor(record, null, allGroups)),
   );
 
   const tabs = [
@@ -1168,7 +1225,7 @@ async function viewRun(runId, params) {
       }),
     );
 
-  $app.replaceChildren(header, runBanner(runId, record.status), tabBar, body);
+  mount($app, header, runBanner(runId, record.status), tabBar, body);
 }
 
 function metricRowsTable(columns, getValue, keys, opts = {}) {
@@ -1217,55 +1274,303 @@ function metricRowsTable(columns, getValue, keys, opts = {}) {
   );
 }
 
-function runOverview(summary, tiers) {
-  const headline = CATALOG_LIST.filter((m) => m.headline);
-  const cards = h(
-    "div",
-    { class: "stat-grid" },
-    headline.map((m) =>
+// ---------- overall score ----------
+
+/** Quality metrics averaged into the overall score; each counts only when the run measured it. */
+const OVERALL_PARTS = [
+  "text_similarity",
+  "reading_order",
+  "heading_f1",
+  "table_cell_accuracy",
+  "numeric_recall",
+  "required_phrase_recall",
+  "link_recall",
+  "judge_overall",
+];
+
+/** 0..1: the mean of the quality metrics present (judge scores out of 5 count as score/5). */
+function overallScore(metrics) {
+  const parts = OVERALL_PARTS.filter((k) => metrics?.[k] != null).map((k) => ({
+    key: k,
+    value: spec(k).unit === "score5" ? metrics[k] / 5 : metrics[k],
+  }));
+  if (!parts.length) return null;
+  return { value: parts.reduce((n, p) => n + p.value, 0) / parts.length, parts };
+}
+
+function grade(v) {
+  if (v == null) return { label: "No score", tone: "flat" };
+  if (v >= 0.9) return { label: "Excellent", tone: "good" };
+  if (v >= 0.75) return { label: "Good", tone: "good" };
+  if (v >= 0.6) return { label: "Fair", tone: "warn" };
+  return { label: "Poor", tone: "bad" };
+}
+
+/** Colour a bar by how healthy the value is, honouring the metric's direction. */
+function health(key, v) {
+  const s = spec(key);
+  if (v == null || s.better === "none") return "flat";
+  const x = s.unit === "score5" ? v / 5 : v;
+  if (s.better === "lower") return x <= 0.05 ? "good" : x <= 0.15 ? "warn" : "bad";
+  return x >= 0.9 ? "good" : x >= 0.7 ? "warn" : "bad";
+}
+
+const OVERVIEW_SECTIONS = [
+  {
+    title: "Text",
+    note: "Did the words come through, in the right order?",
+    keys: [
+      "text_similarity",
+      "char_similarity",
+      "word_f1",
+      "reading_order",
+      "required_phrase_recall",
+    ],
+  },
+  {
+    title: "Structure",
+    note: "Headings, tables and numbers kept intact.",
+    keys: [
+      "heading_f1",
+      "heading_sequence",
+      "table_detection",
+      "table_shape_match",
+      "table_cell_accuracy",
+      "numeric_recall",
+    ],
+  },
+  {
+    title: "Links",
+    note: "Exact [anchor](url) matches against the expected links.",
+    keys: ["link_precision", "link_recall", "link_target_recall"],
+  },
+  {
+    title: "Gemini judge",
+    note: "Scores out of 5 from the judge, which compares the output with the page image.",
+    keys: ["judge_overall", "judge_text", "judge_reading_order", "judge_table", "judge_visual"],
+    extra: ["judge_critical_errors"],
+  },
+  {
+    title: "Routing",
+    note: "Whether each page went to the right parser (native or VLM).",
+    keys: ["routing_recall", "routing_precision", "false_native_rate", "false_vlm_rate"],
+  },
+];
+
+const OVERVIEW_OPS = [
+  "success_rate",
+  "duration_seconds",
+  "seconds_per_page",
+  "vlm_page_ratio",
+  "vlm_failures",
+  "input_tokens",
+  "output_tokens",
+  "cost_usd",
+];
+
+function metricBar(key, v) {
+  const s = spec(key);
+  const width = v == null ? 0 : Math.max(0, Math.min(1, s.unit === "score5" ? v / 5 : v));
+  return h(
+    "li",
+    { class: "mbar", title: s.description || "" },
+    h(
+      "div",
+      { class: "mbar-head" },
+      h("span", {}, s.label, s.better === "lower" ? h("small", {}, " lower is better") : null),
       h(
-        "div",
-        { class: "card stat", title: m.description || "" },
-        h("div", { class: "label" }, m.label),
-        tiers.map((t) =>
-          h(
-            "div",
-            { class: "sub" },
-            h(
-              "b",
-              { style: "color:var(--text);font-size:16px" },
-              fmt(m.key, summary[t].metrics[m.key]),
-            ),
-            " ",
-            t,
-          ),
-        ),
+        "b",
+        { class: `mbar-value ${health(key, v)}` },
+        fmt(key, v),
+        s.unit === "score5" ? h("small", {}, " / 5") : null,
       ),
     ),
+    h(
+      "div",
+      { class: "mbar-track", role: "presentation" },
+      h("span", { class: health(key, v), style: `width:${(width * 100).toFixed(1)}%` }),
+    ),
   );
+}
+
+function runOverview(summary, tiers) {
+  const host = h("div", { class: "overview" });
+  const hasVerified = tiers.some((t) => Object.keys(summary[t].metrics_verified || {}).length);
+
+  const draw = () => {
+    let tier = local.get("overviewTier", tiers[tiers.length - 1]);
+    if (!tiers.includes(tier)) tier = tiers[tiers.length - 1];
+    let scope = local.get("overviewScope", "all");
+    if (!hasVerified) scope = "all";
+    const t = summary[tier];
+    const metrics =
+      scope === "verified" ? { ...t.metrics, ...(t.metrics_verified || {}) } : t.metrics;
+    const overall = overallScore(metrics);
+    const g = grade(overall?.value);
+    const m = t.metrics;
+    const succeeded = m.success_rate != null ? Math.round(m.success_rate * t.cases) : null;
+
+    const controls = h(
+      "div",
+      { class: "overview-controls" },
+      tiers.length > 1
+        ? seg(
+            tiers.map((x) => [x, x]),
+            tier,
+            (x) => {
+              local.set("overviewTier", x);
+              draw();
+            },
+          )
+        : null,
+      hasVerified
+        ? seg(
+            [
+              ["all", "All cases"],
+              ["verified", "Reviewed only"],
+            ],
+            scope,
+            (x) => {
+              local.set("overviewScope", x);
+              draw();
+            },
+          )
+        : h(
+            "span",
+            { class: "muted small" },
+            "No reviewed cases yet: scores include draft expected output.",
+          ),
+    );
+
+    const hero = h(
+      "section",
+      { class: `grade-hero ${g.tone}` },
+      h("div", { class: "gh-kicker" }, `Overall score · ${tier}`),
+      h("div", { class: "gh-value" }, overall ? pct(overall.value) : "–"),
+      h("div", { class: "gh-grade" }, g.label),
+      h(
+        "div",
+        { class: "gh-meta" },
+        [
+          succeeded != null
+            ? `${succeeded} of ${t.cases} documents parsed`
+            : `${t.cases} documents`,
+          `${t.units.all} unit${t.units.all === 1 ? "" : "s"} scored (${t.units.verified} reviewed)`,
+          m.duration_seconds != null
+            ? `${fmt("duration_seconds", m.duration_seconds)} per document`
+            : null,
+          m.cost_usd != null ? `${fmt("cost_usd", m.cost_usd)} per document` : null,
+        ]
+          .filter(Boolean)
+          .join("  ·  "),
+      ),
+      overall
+        ? h(
+            "div",
+            { class: "gh-parts" },
+            "Average of ",
+            overall.parts.map((p, i) => [i ? ", " : "", spec(p.key).label.toLowerCase()]),
+            ".",
+          )
+        : null,
+    );
+
+    const allVlm = m.vlm_page_ratio === 1;
+    const sections = OVERVIEW_SECTIONS.map((sec) => {
+      if (sec.title === "Routing" && allVlm)
+        return h(
+          "section",
+          { class: "card pad metric-section" },
+          h("h2", {}, sec.title),
+          h(
+            "p",
+            { class: "lede" },
+            `Every page went to the VLM in ${tier}, so there was no routing decision to score.`,
+          ),
+        );
+      const present = sec.keys.filter((k) => metrics[k] != null);
+      if (!present.length) return null;
+      const extras = (sec.extra || []).filter((k) => metrics[k] != null);
+      return h(
+        "section",
+        { class: "card pad metric-section" },
+        h("h2", {}, sec.title),
+        h("p", { class: "lede" }, sec.note),
+        h(
+          "ul",
+          { class: "mbars" },
+          present.map((k) => metricBar(k, metrics[k])),
+        ),
+        extras.length
+          ? h(
+              "div",
+              { class: "mextras" },
+              extras.map((k) =>
+                h(
+                  "span",
+                  { title: spec(k).description || "" },
+                  `${spec(k).label}: `,
+                  h("b", {}, fmt(k, metrics[k])),
+                ),
+              ),
+            )
+          : null,
+      );
+    });
+
+    const ops = OVERVIEW_OPS.filter((k) => m[k] != null);
+    const opsCard = ops.length
+      ? h(
+          "section",
+          { class: "card pad metric-section" },
+          h("h2", {}, "Speed and cost"),
+          h("p", { class: "lede" }, "Per document, averaged over the run."),
+          h(
+            "dl",
+            { class: "ops-grid" },
+            ops.map((k) =>
+              h(
+                "div",
+                { title: spec(k).description || "" },
+                h("dt", {}, spec(k).label),
+                h("dd", {}, fmt(k, m[k])),
+              ),
+            ),
+          ),
+        )
+      : null;
+
+    mount(
+      host,
+      controls,
+      hero,
+      h("div", { class: "metric-sections" }, sections, opsCard),
+      fullDetails(summary, tiers, hasVerified),
+    );
+  };
+  draw();
+  return host;
+}
+
+function fullDetails(summary, tiers, hasVerified) {
   const keys = CATALOG_LIST.map((m) => m.key).filter((k) =>
     tiers.some((t) => summary[t].metrics[k] != null),
   );
   const cols = [];
   for (const t of tiers) cols.push({ label: t, tier: t, scope: "all" });
-  const hasVerified = tiers.some((t) => Object.keys(summary[t].metrics_verified || {}).length);
   if (hasVerified)
-    for (const t of tiers) cols.push({ label: `${t} (verified gold)`, tier: t, scope: "verified" });
+    for (const t of tiers) cols.push({ label: `${t} (reviewed)`, tier: t, scope: "verified" });
   const value = (i, key) => {
     const c = cols[i];
     return c.scope === "verified"
       ? (summary[c.tier].metrics_verified || {})[key]
       : summary[c.tier].metrics[key];
   };
-  const units = tiers.map(
-    (t) =>
-      `${t}: ${summary[t].units.all} units (${summary[t].units.verified} verified gold), judged ${summary[t].judge.judged}${summary[t].judge.errors ? `, ${summary[t].judge.errors} judge errors` : ""}`,
-  );
-  const tagKeys = ["text_similarity", "numeric_recall", "table_cell_accuracy", "judge_overall"];
+  const tagKeys = ["text_similarity", "table_cell_accuracy", "link_recall", "judge_overall"];
   const breakdown = (title, obj) =>
     h(
       "div",
-      { class: "card pad" },
+      {},
       h("h3", {}, title),
       h(
         "div",
@@ -1279,10 +1584,10 @@ function runOverview(summary, tiers) {
             h(
               "tr",
               {},
-              h("th", {}, "name"),
-              h("th", { class: "num" }, "units"),
+              h("th", {}, "Name"),
+              h("th", { class: "num" }, "Units"),
               tiers.flatMap((t) =>
-                tagKeys.map((k) => h("th", { class: "num" }, `${t} ${spec(k).label}`)),
+                tagKeys.map((k) => h("th", { class: "num" }, `${spec(k).label} (${t})`)),
               ),
             ),
           ),
@@ -1304,29 +1609,26 @@ function runOverview(summary, tiers) {
         ),
       ),
     );
-  return h(
-    "div",
-    {},
-    cards,
+  return [
     h(
-      "p",
-      { class: "muted small" },
-      units.join(" · "),
-      hasVerified ? "" : " · No verified gold yet: quality numbers include draft gold.",
-    ),
-    h(
-      "div",
+      "details",
       { class: "card pad" },
-      h("h3", {}, "All metrics (colored vs the first column)"),
-      metricRowsTable(cols, value, keys, { grouped: true }),
-    ),
-    h(
-      "div",
-      { class: "two-col", style: "margin-top:14px" },
+      h("summary", {}, h("h2", {}, "By suite and tag")),
       breakdown("By suite", (t) => summary[t].by_suite),
       breakdown("By tag", (t) => summary[t].by_tag),
     ),
-  );
+    h(
+      "details",
+      { class: "card pad" },
+      h("summary", {}, h("h2", {}, "Every metric")),
+      h(
+        "p",
+        { class: "lede" },
+        tiers.length > 1 ? `Coloured against the first column (${cols[0].label}).` : "",
+      ),
+      metricRowsTable(cols, value, keys, { grouped: true }),
+    ),
+  ];
 }
 
 function runCases(runId, scores, tiers, comments) {
@@ -1397,7 +1699,8 @@ function runCases(runId, scores, tiers, comments) {
         );
       }
     }
-    host.replaceChildren(
+    mount(
+      host,
       h(
         "div",
         { class: "table-wrap" },
@@ -1767,7 +2070,8 @@ async function renderSideBySide({
   const controls = h("div", { class: "toolbar" });
 
   const drawControls = () =>
-    controls.replaceChildren(
+    mount(
+      controls,
       seg(
         [
           ["raw", "Raw"],
@@ -1801,7 +2105,7 @@ async function renderSideBySide({
             ),
           )
         : null,
-      h("span", { class: "small muted" }, "show:"),
+      h("span", { class: "small muted" }, "Show"),
       columns.map((c) =>
         h(
           "label",
@@ -1819,15 +2123,20 @@ async function renderSideBySide({
         ),
       ),
       h("span", { style: "flex:1" }),
-      navLinks && navLinks[0] ? h("a", { class: "btn", href: navLinks[0] }, "← prev") : null,
-      navLinks && navLinks[1] ? h("a", { class: "btn", href: navLinks[1] }, "next →") : null,
+      navLinks && navLinks[0]
+        ? h("a", { class: "btn small", href: navLinks[0] }, "← Previous page")
+        : null,
+      navLinks && navLinks[1]
+        ? h("a", { class: "btn small", href: navLinks[1] }, "Next page →")
+        : null,
     );
 
   const drawPanes = () => {
     const shown = columns.filter((c) => !hidden.has(c.key));
     grid.style.setProperty("--cols", String(Math.max(1, shown.length)));
     const base = columns.find((c) => c.key === diffBase) || columns[0];
-    grid.replaceChildren(
+    mount(
+      grid,
       ...shown.map((c) => {
         const body = h("div", { class: "pane-body" });
         const t = c.tier;
@@ -1858,7 +2167,7 @@ async function renderSideBySide({
           c.text,
           mode,
           mode === "diff" && c.key !== base.key ? base.text : null,
-        ).catch((e) => body.replaceChildren(h("div", { class: "notice" }, e.message)));
+        ).catch((e) => mount(body, h("div", { class: "notice" }, e.message)));
         return h("div", { class: "card pane" }, head, body);
       }),
     );
@@ -1869,9 +2178,10 @@ async function renderSideBySide({
     cand.some((c) => c.tier.unit.metrics[k] != null),
   );
   const metricsCard = h(
-    "div",
+    "details",
     { class: "card pad" },
-    h("h3", {}, "Unit metrics (colored vs the first column)"),
+    h("summary", {}, h("h2", {}, `Every metric for this page (${unitKeys.length})`)),
+    h("p", { class: "muted small" }, "Colored against the first output column."),
     metricRowsTable(
       cand.map((c) => ({ label: c.title })),
       (i, k) => cand[i].tier.unit.metrics[k],
@@ -1884,9 +2194,10 @@ async function renderSideBySide({
     return h(
       "div",
       { class: "card pad" },
-      h("h3", {}, `${c.title}: judge`),
+      h("h2", {}, c.title),
+      h("h3", {}, "Judge verdict"),
       judgeView(c.tier.judge),
-      h("h3", {}, "Routing & VLM trace"),
+      h("h3", {}, "Routing and VLM trace"),
       traceView(c.tier),
       d.markdown_issues && d.markdown_issues.length
         ? [
@@ -1934,14 +2245,24 @@ async function renderSideBySide({
 
   drawControls();
   drawPanes();
-  $app.replaceChildren(
+  mount(
+    $app,
     h("div", { class: "crumbs" }, crumbs),
     h("div", { class: "page-head" }, h("h1", {}, title)),
     notes.filter(Boolean).map((n) => h("div", { class: "notice" }, n)),
-    h("div", { class: "card pad", style: "margin:10px 0" }, pagesStrip(caseId, pages)),
     controls,
-    grid,
-    h("div", { style: "margin-top:14px" }, metricsCard),
+    h(
+      "div",
+      { class: "unit-layout" },
+      h(
+        "aside",
+        { class: "card pad source-pages" },
+        h("div", { class: "pane-label" }, "Source page"),
+        pagesStrip(caseId, pages),
+      ),
+      grid,
+    ),
+    h("div", { style: "margin-top:16px" }, metricsCard),
     h(
       "div",
       { class: "sbs", style: `margin-top:14px;--cols:${Math.max(1, detailCards.length)}` },
@@ -1979,313 +2300,6 @@ async function renderSideBySide({
 
 // ---------- views: compare ----------
 
-async function viewCompare(params) {
-  const ids = (params.get("ids") || selection.ids().join(",")).split(",").filter(Boolean);
-  if (!ids.length) {
-    $app.replaceChildren(
-      h(
-        "div",
-        { class: "card empty" },
-        "Select runs on the ",
-        h("a", { href: "#/runs" }, "Runs"),
-        " page (checkboxes), then Compare. One run alone compares its tiers.",
-      ),
-    );
-    return;
-  }
-  const scope = params.get("scope") || "all";
-  const tiersParam = params.get("tiers") || "";
-  const data = await get(
-    `/api/compare?ids=${enc(ids.join(","))}&scope=${scope}&tiers=${enc(tiersParam)}`,
-  );
-  const isClaims = data.kind === "claims";
-  let unitMetric = local.get("compareUnitMetric", data.unit_metrics[0]);
-  if (!data.unit_metrics.includes(unitMetric)) unitMetric = data.unit_metrics[0];
-
-  const head = h(
-    "div",
-    {},
-    h("div", { class: "crumbs" }, h("a", { href: "#/runs" }, "Runs"), " / compare"),
-    h(
-      "div",
-      { class: "page-head" },
-      h("h1", {}, `Comparing ${data.columns.length} column${data.columns.length > 1 ? "s" : ""}`),
-    ),
-    h(
-      "div",
-      { class: "chips", style: "margin:6px 0 10px" },
-      data.columns.map((c, i) =>
-        h(
-          "span",
-          { class: "chip" },
-          i === 0 ? "base: " : "",
-          h("a", { href: runLink(c.run) }, c.label),
-        ),
-      ),
-    ),
-    isClaims
-      ? null
-      : h(
-          "div",
-          { class: "toolbar" },
-          seg(
-            [
-              ["all", "All units"],
-              ["verified", "Verified gold only"],
-            ],
-            scope,
-            (s) => setHashParams("#/compare", { ids: ids.join(","), scope: s, tiers: tiersParam }),
-          ),
-          h("input", {
-            type: "text",
-            placeholder: "tiers, e.g. max",
-            value: tiersParam,
-            style: "width:150px",
-            "aria-label": "Tier filter",
-            onchange: (e) =>
-              setHashParams("#/compare", { ids: ids.join(","), scope, tiers: e.target.value }),
-          }),
-          h(
-            "span",
-            { class: "muted small" },
-            "Green/red = better/worse than the base column beyond tolerance.",
-          ),
-        ),
-  );
-
-  const rowsByKey = Object.fromEntries(data.rows.map((r) => [r.key, r]));
-  const metricTable = isClaims
-    ? h(
-        "div",
-        { class: "table-wrap" },
-        h(
-          "table",
-          {},
-          h(
-            "thead",
-            {},
-            h(
-              "tr",
-              {},
-              h("th", {}, "Metric"),
-              data.columns.map((c) => h("th", { class: "num" }, c.label)),
-            ),
-          ),
-          h(
-            "tbody",
-            {},
-            data.rows.map((r) =>
-              h(
-                "tr",
-                {},
-                h("td", { title: r.description }, r.label),
-                r.values.map((v, i) => {
-                  const cell = metricCell(
-                    r.key,
-                    v,
-                    r.values[0],
-                    i === 0,
-                    r,
-                    r.unit === "ms" ? "ms" : "ratio",
-                  );
-                  if (r.stds && r.stds[i] != null)
-                    cell.append(
-                      h(
-                        "span",
-                        { class: "muted small" },
-                        ` ±${r.unit === "ms" ? Math.round(r.stds[i]) : r.stds[i].toFixed(3)}`,
-                      ),
-                    );
-                  return cell;
-                }),
-              ),
-            ),
-          ),
-        ),
-      )
-    : metricRowsTable(
-        data.columns,
-        (i, k) => rowsByKey[k].values[i],
-        data.rows.map((r) => r.key),
-        { grouped: true },
-      );
-
-  const consistency = h(
-    "div",
-    { class: "card pad", style: "margin-top:14px" },
-    h("h3", {}, `Settings that differ (${data.consistency.length})`),
-    data.consistency.length
-      ? h(
-          "details",
-          { open: data.consistency.length <= 12 },
-          h(
-            "summary",
-            { class: "small muted" },
-            "A score change should be explained by one of these.",
-          ),
-          h(
-            "div",
-            { class: "table-wrap" },
-            h(
-              "table",
-              {},
-              h(
-                "thead",
-                {},
-                h(
-                  "tr",
-                  {},
-                  h("th", {}, "Setting"),
-                  data.columns.map((c) => h("th", {}, c.label)),
-                ),
-              ),
-              h(
-                "tbody",
-                {},
-                data.consistency.map((d) =>
-                  h(
-                    "tr",
-                    {},
-                    h("td", { class: "mono small" }, d.key),
-                    d.values.map((v) =>
-                      h(
-                        "td",
-                        { class: "mono small" },
-                        v == null ? "–" : typeof v === "object" ? JSON.stringify(v) : String(v),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        )
-      : h(
-          "div",
-          { class: "muted small" },
-          "All recorded settings are identical: differences come from the parser's own variance.",
-        ),
-  );
-
-  const unitsHost = h("div");
-  const drawUnits = () => {
-    const filter = local.get("compareFilter", "");
-    unitsHost.replaceChildren(
-      h(
-        "div",
-        { class: "toolbar" },
-        seg(
-          data.unit_metrics.map((m) => [m, isClaims ? m : spec(m).label]),
-          unitMetric,
-          (m) => {
-            unitMetric = m;
-            local.set("compareUnitMetric", m);
-            drawUnits();
-          },
-        ),
-        h("input", {
-          type: "search",
-          class: "grow",
-          placeholder: "Filter units…",
-          value: filter,
-          "aria-label": "Filter units",
-          oninput: (e) => {
-            local.set("compareFilter", e.target.value);
-            drawUnits();
-          },
-        }),
-      ),
-      h(
-        "div",
-        { class: "table-wrap" },
-        h(
-          "table",
-          {},
-          h(
-            "thead",
-            {},
-            h(
-              "tr",
-              {},
-              h("th", {}, isClaims ? "Episode" : "Case / unit"),
-              data.columns.map((c) => h("th", { class: "num" }, c.label)),
-            ),
-          ),
-          h(
-            "tbody",
-            {},
-            data.units
-              .filter((u) => !filter || u.key.toLowerCase().includes(filter.toLowerCase()))
-              .map((u) => {
-                const vals = u.values[unitMetric] || [];
-                const href = `#/compare/unit?ids=${enc(ids.join(","))}&case=${enc(u.case)}&unit=${enc(u.unit)}&tiers=${enc(tiersParam)}`;
-                return h(
-                  "tr",
-                  { class: "clickable", onclick: () => (location.hash = href) },
-                  h("td", {}, h("a", { href }, u.key)),
-                  vals.map((v, i) =>
-                    metricCell(
-                      unitMetric,
-                      v,
-                      vals[0],
-                      i === 0,
-                      isClaims ? { better: "higher", unit: "ratio" } : null,
-                    ),
-                  ),
-                );
-              }),
-          ),
-        ),
-      ),
-    );
-  };
-  drawUnits();
-
-  // Comments across the compared runs
-  const runIds = [...new Set(data.columns.map((c) => c.run))];
-  const runDetails = await Promise.all(runIds.map((id) => get(`/api/runs/${enc(id)}`)));
-  const commentsCard = h(
-    "div",
-    { class: "card pad", style: "margin-top:14px" },
-    h("h3", {}, "Comments"),
-    runDetails.map((d) =>
-      h(
-        "div",
-        { style: "margin-bottom:12px" },
-        h(
-          "div",
-          { class: "small muted", style: "margin-bottom:4px" },
-          "Run: ",
-          h("a", { href: runLink(d.record.id) }, d.record.name),
-        ),
-        commentsPanel({
-          runId: d.record.id,
-          comments: d.comments,
-          target: null,
-          tiers: d.record.tiers,
-          linkFor: (t) =>
-            t.case && t.unit
-              ? runLink(d.record.id, `/unit/${enc(t.case)}/${enc(t.unit)}`)
-              : runLink(d.record.id),
-        }),
-      ),
-    ),
-  );
-
-  $app.replaceChildren(
-    head,
-    h("div", { class: "card pad" }, metricTable),
-    consistency,
-    h(
-      "div",
-      { class: "card pad", style: "margin-top:14px" },
-      h("h3", {}, isClaims ? "Per episode" : "Per unit"),
-      unitsHost,
-    ),
-    commentsCard,
-  );
-}
-
 async function viewCompareUnit(params) {
   const ids = (params.get("ids") || "").split(",").filter(Boolean);
   const caseId = params.get("case");
@@ -2302,9 +2316,7 @@ async function viewCompareUnit(params) {
   ]);
   const first = units.find(Boolean);
   if (!first) {
-    $app.replaceChildren(
-      h("div", { class: "card empty" }, "This unit is not in the selected runs."),
-    );
+    mount($app, h("div", { class: "card empty" }, "This unit is not in the selected runs."));
     return;
   }
   const columns = [{ key: "gold", title: "Gold", text: first.gold }];
@@ -2420,7 +2432,7 @@ async function viewClaimsRun(runId, d, params) {
     groupEditor(d.record, null, allGroups),
   );
   if (episode) {
-    $app.replaceChildren(header, claimsEpisode(runId, data, episode, comments));
+    mount($app, header, claimsEpisode(runId, data, episode, comments));
     return;
   }
   const summaryTable = h(
@@ -2489,7 +2501,8 @@ async function viewClaimsRun(runId, d, params) {
       }),
     ),
   );
-  $app.replaceChildren(
+  mount(
+    $app,
     header,
     h(
       "div",
@@ -2606,7 +2619,8 @@ function claimsEpisode(runId, data, episodeId, comments) {
 async function viewClaimsEpisodeCompare(ids, episodeId) {
   const runs = await Promise.all(ids.map((id) => get(`/api/runs/${enc(id)}`)));
   const e = runs.map((r) => r.claims.episodes[episodeId]).find(Boolean);
-  $app.replaceChildren(
+  mount(
+    $app,
     h(
       "div",
       { class: "crumbs" },
@@ -2682,7 +2696,8 @@ async function route() {
     else if (parts[0] === "jobs") await viewJobs();
     else if (parts[0] === "setup") await viewSetup();
     else
-      $app.replaceChildren(
+      mount(
+        $app,
         h(
           "div",
           { class: "card empty" },
@@ -2691,7 +2706,8 @@ async function route() {
         ),
       );
   } catch (e) {
-    $app.replaceChildren(
+    mount(
+      $app,
       h(
         "div",
         { class: "card pad" },
