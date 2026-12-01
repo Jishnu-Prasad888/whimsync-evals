@@ -74,7 +74,12 @@ async function pollStatus() {
     return;
   }
   const link = document.getElementById("nav-jobs");
-  if (link) link.textContent = s.active_jobs ? `Jobs (${s.active_jobs})` : "Jobs";
+  if (link)
+    mount(
+      link,
+      "Jobs",
+      s.active_jobs ? h("span", { class: "nav-count" }, String(s.active_jobs)) : null,
+    );
   const running = s.running ? s.running.id : null;
   if (lastRunningJob && running !== lastRunningJob) {
     get(`/api/jobs/${enc(lastRunningJob)}`)
@@ -106,263 +111,320 @@ pollStatus();
 
 // ---- Dataset list ----
 
+// ---- Documents: cases grouped as documents x versions ----
+
+const VERSIONS = [
+  ["digital", "Digital"],
+  ["scanned-noisy", "Scanned"],
+  ["photo", "Photo"],
+];
+const VERSION_TAGS = new Set(["digital", "scanned_noisy", "photo"]);
+const SUITES = {
+  synthetic: {
+    title: "Generated documents",
+    note: "Twelve document types, each as a clean digital PDF, a noisy scan and a phone photo. The expected output is exact.",
+  },
+  links: {
+    title: "Link tests",
+    note: "Edge cases for turning PDF link annotations into Markdown links. The expected output is exact.",
+  },
+};
+function suiteInfo(suite) {
+  return (
+    SUITES[suite] || {
+      title: suite === "core" ? "Your documents" : `Your documents: ${suite}`,
+      note: "PDFs you added. Their expected output starts as a draft copied from the max tier, so review it before trusting the scores.",
+      own: true,
+    }
+  );
+}
+function humanize(id) {
+  const t = id.replace(/^(syn|links)-/, "").replaceAll("-", " ");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** Group cases into documents; generated cases share a document across their versions. */
+function groupDocuments(cases) {
+  const docs = new Map();
+  for (const c of cases) {
+    const m = /^syn-(.+)-(digital|scanned-noisy|photo)$/.exec(c.id);
+    const key = m ? `syn:${m[1]}` : c.id;
+    if (!docs.has(key))
+      docs.set(key, {
+        key,
+        suite: c.suite,
+        title: humanize(m ? m[1] : c.id),
+        description: (c.description || "").replace(/\s*\((digital|scanned_noisy|photo)\)\s*$/, ""),
+        versions: {},
+        cases: [],
+        tags: new Set(),
+      });
+    const d = docs.get(key);
+    d.cases.push(c);
+    if (m) d.versions[m[2]] = c;
+    // the version and the suite name are shown elsewhere; keep what the document tests
+    for (const t of c.tags) if (!VERSION_TAGS.has(t) && t !== c.suite) d.tags.add(t);
+  }
+  return [...docs.values()];
+}
+function reviewed(c) {
+  return c.gold_status === "verified" && c.labels_status === "verified";
+}
+function bySuite(items) {
+  const out = {};
+  for (const it of items) (out[it.suite] ||= []).push(it);
+  // your own documents first, then generated suites
+  const rank = (suite) => (suiteInfo(suite).own ? 0 : suite === "synthetic" ? 1 : 2);
+  return Object.entries(out).sort(([x], [y]) => rank(x) - rank(y) || x.localeCompare(y));
+}
+
 async function viewDataset(params) {
   const data = await get("/api/dataset");
-  const suite = params.get("suite") || "";
   let q = params.get("q") || "";
-  const chosen = new Set(local.get("datasetSelected", []));
-  const host = h("div", { class: "card" });
-  const bar = h("div");
   const addHost = h("div");
+  const listHost = h("div", { class: "stack" });
+  const openAdd = () => {
+    mount(
+      addHost,
+      addForm(Object.keys(data.suites), () => mount(addHost)),
+    );
+    addHost.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const docs = groupDocuments(data.cases);
+  const drafts = data.cases.filter((c) => !reviewed(c)).length;
 
   const search = h("input", {
     type: "search",
     class: "grow",
-    placeholder: "Filter cases, tags…",
+    placeholder: "Search documents and checks",
     value: q,
-    "aria-label": "Filter cases",
+    "aria-label": "Search documents",
     oninput: (e) => {
       q = e.target.value;
       draw();
     },
   });
 
-  const visible = () =>
-    data.cases.filter(
-      (c) =>
-        (!suite || c.suite === suite) &&
-        (!q ||
-          `${c.id} ${c.suite} ${c.description} ${c.tags.join(" ")}`
-            .toLowerCase()
-            .includes(q.toLowerCase())),
-    );
-  const persist = () => local.set("datasetSelected", [...chosen]);
+  const versionCell = (d) =>
+    Object.keys(d.versions).length
+      ? h(
+          "div",
+          { class: "versions" },
+          VERSIONS.map(([v, label]) =>
+            d.versions[v]
+              ? h(
+                  "a",
+                  {
+                    class: `version${reviewed(d.versions[v]) ? "" : " draft"}`,
+                    href: `#/dataset/${enc(d.versions[v].id)}`,
+                    title: d.versions[v].id,
+                  },
+                  label,
+                )
+              : null,
+          ),
+        )
+      : h(
+          "a",
+          { class: "version", href: `#/dataset/${enc(d.cases[0].id)}` },
+          d.cases[0].quality_mode === "ranges"
+            ? `${d.cases[0].units} page range${d.cases[0].units === 1 ? "" : "s"}`
+            : `${d.cases[0].units} page${d.cases[0].units === 1 ? "" : "s"}`,
+        );
 
   function draw() {
-    const rows = visible();
-    mount(
-      host,
-      rows.length
-        ? h(
+    const needle = q.toLowerCase();
+    const shown = docs.filter(
+      (d) =>
+        !needle ||
+        `${d.title} ${d.description} ${[...d.tags].join(" ")} ${d.cases.map((c) => c.id).join(" ")}`
+          .toLowerCase()
+          .includes(needle),
+    );
+    if (!data.cases.length) {
+      mount(
+        listHost,
+        h(
+          "div",
+          { class: "card pad empty-state big" },
+          h("h2", {}, "No documents yet"),
+          h(
+            "p",
+            { class: "lede" },
+            "Add your own PDFs, or generate the built-in test documents (12 document types in three versions, plus link tests) to get started in a minute.",
+          ),
+          h(
             "div",
-            { class: "table-wrap" },
+            { class: "page-actions" },
+            h("button", { class: "primary", onclick: openAdd }, "Add PDFs"),
             h(
-              "table",
-              {},
+              "button",
+              { onclick: () => startJob("POST", "/api/dataset/synth", { links: true }) },
+              "Generate test documents",
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+    mount(
+      listHost,
+      shown.length
+        ? bySuite(shown).map(([suite, items]) => {
+            const info = suiteInfo(suite);
+            const caseCount = items.reduce((n, d) => n + d.cases.length, 0);
+            return h(
+              "section",
+              { class: "card suite-card" },
               h(
-                "thead",
-                {},
+                "header",
+                { class: "suite-card-head" },
                 h(
-                  "tr",
+                  "div",
                   {},
+                  h("h2", {}, info.title, h("span", { class: "count" }, String(items.length))),
+                  h("p", { class: "lede" }, info.note),
+                ),
+                h(
+                  "a",
+                  { class: "btn small", href: `#/new-run?suite=${enc(suite)}` },
+                  `Run all ${caseCount}`,
+                ),
+              ),
+              h(
+                "div",
+                { class: "table-wrap" },
+                h(
+                  "table",
+                  { class: "doc-table" },
                   h(
-                    "th",
+                    "thead",
                     {},
-                    h("input", {
-                      type: "checkbox",
-                      "aria-label": "Select all visible",
-                      checked: rows.every((c) => chosen.has(c.id)),
-                      onchange: (e) => {
-                        for (const c of rows)
-                          e.target.checked ? chosen.add(c.id) : chosen.delete(c.id);
-                        persist();
-                        draw();
-                      },
+                    h(
+                      "tr",
+                      {},
+                      h("th", {}, "Document"),
+                      h("th", {}, Object.keys(items[0].versions).length ? "Versions" : "Scored"),
+                      h("th", {}, "Checks"),
+                      h("th", {}, "Expected output"),
+                    ),
+                  ),
+                  h(
+                    "tbody",
+                    {},
+                    items.map((d) => {
+                      const ok = d.cases.every(reviewed);
+                      return h(
+                        "tr",
+                        {},
+                        h(
+                          "td",
+                          {},
+                          h(
+                            "a",
+                            { class: "doc-title", href: `#/dataset/${enc(d.cases[0].id)}` },
+                            d.title,
+                          ),
+                          d.description ? h("div", { class: "doc-desc" }, d.description) : null,
+                        ),
+                        h("td", {}, versionCell(d)),
+                        h(
+                          "td",
+                          {},
+                          h(
+                            "div",
+                            { class: "tag-list" },
+                            [...d.tags].map((t) =>
+                              h("span", { class: "tag" }, t.replaceAll("_", " ")),
+                            ),
+                          ),
+                        ),
+                        h(
+                          "td",
+                          {},
+                          ok
+                            ? h("span", { class: "state good" }, "Reviewed")
+                            : h("span", { class: "state warn" }, "Draft, needs review"),
+                        ),
+                      );
                     }),
                   ),
-                  [
-                    "Case",
-                    "Suite",
-                    "Mode",
-                    "Units",
-                    "Labelled pages",
-                    "Gold",
-                    "Labels",
-                    "Tags",
-                  ].map((x) => h("th", {}, x)),
                 ),
               ),
-              h(
-                "tbody",
-                {},
-                rows.map((c) =>
-                  h(
-                    "tr",
-                    {},
-                    h(
-                      "td",
-                      {},
-                      h("input", {
-                        type: "checkbox",
-                        "aria-label": `Select ${c.id}`,
-                        checked: chosen.has(c.id),
-                        onchange: (e) => {
-                          e.target.checked ? chosen.add(c.id) : chosen.delete(c.id);
-                          persist();
-                          draw();
-                        },
-                      }),
-                    ),
-                    h(
-                      "td",
-                      {},
-                      h("a", { href: `#/dataset/${enc(c.id)}` }, c.id),
-                      c.description ? h("div", { class: "muted small" }, c.description) : null,
-                    ),
-                    h("td", {}, c.suite),
-                    h("td", { class: "small" }, c.quality_mode),
-                    h("td", { class: "num" }, c.units),
-                    h("td", { class: "num" }, `${c.labelled_pages} (${c.vlm_required} VLM)`),
-                    h(
-                      "td",
-                      {},
-                      badge(c.gold_status, c.gold_status === "verified" ? "good" : "warn"),
-                    ),
-                    h(
-                      "td",
-                      {},
-                      badge(c.labels_status, c.labels_status === "verified" ? "good" : "warn"),
-                    ),
-                    h("td", { class: "small" }, c.tags.join(", ")),
-                  ),
-                ),
-              ),
-            ),
-          )
-        : h(
-            "div",
-            { class: "empty" },
-            data.cases.length
-              ? "No cases match."
-              : "No cases yet. Add a PDF or rebuild the synthetic suites.",
-          ),
-    );
-    const ids = [...chosen].filter((id) => data.cases.some((c) => c.id === id));
-    mount(
-      bar,
-      ids.length
-        ? h(
-            "div",
-            { class: "selection-bar" },
-            h("b", {}, `${ids.length} selected`),
-            h(
-              "button",
-              {
-                class: "primary",
-                onclick: () => setHashParams("#/new-run", { cases: ids.join(",") }),
-              },
-              "Run selected…",
-            ),
-            h("span", { style: "flex:1" }),
-            h(
-              "button",
-              {
-                class: "ghost",
-                onclick: () => {
-                  chosen.clear();
-                  persist();
-                  draw();
-                },
-              },
-              "Clear",
-            ),
-          )
-        : null,
+            );
+          })
+        : h("div", { class: "card pad empty" }, "No documents match your search."),
     );
   }
-
-  const suites = Object.entries(data.suites);
-  const sidebar = h(
-    "aside",
-    { class: "card sidebar" },
-    h("h3", {}, "Suites"),
-    sideItem("All cases", data.cases.length, !suite, () => setHashParams("#/dataset", { q })),
-    suites.map(([s, n]) =>
-      sideItem(s, n, suite === s, () => setHashParams("#/dataset", { suite: s, q })),
-    ),
-    h(
-      "div",
-      { style: "margin-top:12px;display:grid;gap:6px" },
-      suite
-        ? h(
-            "button",
-            { onclick: () => setHashParams("#/new-run", { suite }) },
-            `Run suite ${suite}…`,
-          )
-        : null,
-      h(
-        "button",
-        {
-          onclick: async () => {
-            const r = await attempt(() => get("/api/dataset/check"));
-            if (r.problems.length) toast(`${r.problems.length} problem(s): ${r.problems[0]}`, true);
-            else
-              toast(
-                `${r.cases} cases OK${r.drafts.length ? ` · ${r.drafts.length} with draft gold` : ""}`,
-              );
-          },
-        },
-        "Check dataset",
-      ),
-      h(
-        "button",
-        {
-          title: "Regenerate the synthetic and link suites (extractor-eval dataset synth)",
-          onclick: () => startJob("POST", "/api/dataset/synth", { links: true }),
-        },
-        "Rebuild synthetic suites",
-      ),
-    ),
-  );
-
   draw();
+
   mount(
     $app,
     h(
       "div",
-      { class: "layout" },
-      sidebar,
+      {},
       h(
-        "section",
-        {},
+        "header",
+        { class: "page-head" },
         h(
           "div",
-          { class: "page-head" },
+          {},
+          h("h1", {}, "Documents"),
           h(
-            "div",
-            {},
-            h("h1", {}, "Dataset"),
-            h(
-              "p",
-              { class: "lede" },
-              "The documents runs are scored on. Each case has its PDF, the Markdown it should produce, and labels for each page.",
-            ),
+            "p",
+            { class: "lede" },
+            "What every run is scored against: each document's PDF, the Markdown it should produce, and what each page should be routed to.",
+          ),
+        ),
+        h(
+          "div",
+          { class: "page-actions" },
+          h(
+            "button",
+            {
+              title: "Look for missing files, changed PDFs and invalid labels",
+              onclick: async () => {
+                const r = await attempt(() => get("/api/dataset/check"));
+                if (r.problems.length)
+                  toast(`${r.problems.length} problem(s): ${r.problems[0]}`, true);
+                else toast(`All ${r.cases} cases are consistent`);
+              },
+            },
+            "Check files",
           ),
           h(
             "button",
             {
-              class: "primary",
-              onclick: () =>
-                mount(
-                  addHost,
-                  addForm(Object.keys(data.suites), () => mount(addHost)),
-                ),
+              title:
+                "Regenerate the generated documents and link tests (extractor-eval dataset synth)",
+              onclick: () => startJob("POST", "/api/dataset/synth", { links: true }),
             },
-            "Add PDFs…",
+            "Regenerate test documents",
           ),
+          h("button", { class: "primary", onclick: openAdd }, "Add PDFs"),
         ),
-        addHost,
-        h("div", { class: "toolbar" }, search),
-        host,
-        bar,
       ),
+      data.cases.length
+        ? h(
+            "div",
+            { class: "summary-strip" },
+            h("div", {}, h("b", {}, String(docs.length)), " documents"),
+            h("div", {}, h("b", {}, String(data.cases.length)), " test cases"),
+            h(
+              "div",
+              {},
+              drafts
+                ? [h("b", { class: "warn-text" }, String(drafts)), " need review"]
+                : [h("b", { class: "good-text" }, "All"), " reviewed"],
+            ),
+          )
+        : null,
+      addHost,
+      data.cases.length ? h("div", { class: "toolbar" }, search) : null,
+      listHost,
     ),
   );
-  if (params.get("add"))
-    mount(
-      addHost,
-      addForm(Object.keys(data.suites), () => mount(addHost)),
-    );
+  if (params.get("add")) openAdd();
 }
 
 /** Upload one or more PDFs, then add each as a case (one `dataset add` job per file). */
@@ -610,18 +672,30 @@ async function viewCase(caseId) {
   const header = h(
     "div",
     {},
-    h("div", { class: "crumbs" }, h("a", { href: "#/dataset" }, "Dataset"), " / ", c.id),
+    h("div", { class: "crumbs" }, h("a", { href: "#/dataset" }, "Documents"), " / ", c.id),
     h(
       "div",
       { class: "page-head" },
-      h("h1", {}, c.id),
+      h(
+        "div",
+        {},
+        h("h1", {}, humanize(c.id.replace(/-(digital|scanned-noisy|photo)$/, ""))),
+        h(
+          "p",
+          { class: "lede" },
+          c.description || "",
+          /-(digital|scanned-noisy|photo)$/.test(c.id)
+            ? ` ${{ digital: "Digital", "scanned-noisy": "Scanned", photo: "Photo" }[/-(digital|scanned-noisy|photo)$/.exec(c.id)[1]]} version.`
+            : "",
+        ),
+      ),
       h(
         "div",
         { class: "toolbar", style: "margin:0" },
         h(
           "button",
           { class: "primary", onclick: () => setHashParams("#/new-run", { cases: c.id }) },
-          "Run this case…",
+          "Run this case",
         ),
         h(
           "button",
@@ -1004,6 +1078,17 @@ function labelRow(c, data, page, label) {
 
 // ---- New run ----
 
+const TIER_INFO = {
+  balanced: {
+    title: "Balanced",
+    text: "Reads the PDF's own text and sends only pages that need it (scans, images) to the VLM. Fast and cheap.",
+  },
+  max: {
+    title: "Max",
+    text: "Sends every page through the VLM. Slowest and most expensive; usually best on scans and photos.",
+  },
+};
+
 async function viewNewRun(params) {
   const [data, imgs, status] = await Promise.all([
     get("/api/dataset"),
@@ -1016,16 +1101,19 @@ async function viewNewRun(params) {
   if (pickedSuite) for (const c of data.cases) if (c.suite === pickedSuite) picked.add(c.id);
   const tierParam = csvList(params.get("tiers")).filter((t) => status.tiers.includes(t));
   const tiers = new Set(tierParam.length ? tierParam : status.tiers);
-  const bySuite = {};
-  for (const c of data.cases) (bySuite[c.suite] ||= []).push(c);
+  const docs = groupDocuments(data.cases);
+  let q = "";
 
-  const casesHost = h("div", { class: "case-picker" });
-  const summary = h("p", { class: "run-summary" });
+  const docsHost = h("div", { class: "stack" });
+  const countHost = h("span", { class: "muted" });
+  const presetsHost = h("div", { class: "presets" });
+  const summary = h("div", { class: "run-summary" });
   const startBtn = h("button", { class: "primary big" }, "Start run");
 
+  // ---- settings controls ----
   const imageSel = h(
     "select",
-    { "aria-label": "Extractor image" },
+    { id: "nr-image" },
     imgs.images.map((i, idx) =>
       h(
         "option",
@@ -1036,18 +1124,19 @@ async function viewNewRun(params) {
   );
   const label = h("input", {
     type: "text",
+    id: "nr-name",
     value: params.get("label") || "",
-    placeholder: "e.g. prompt-v2",
-    "aria-label": "Run name",
+    placeholder: "e.g. new table prompt",
   });
   const groups = h("input", {
     type: "text",
+    id: "nr-groups",
     value: params.get("groups") || "",
     placeholder: "comma separated",
-    "aria-label": "Groups",
   });
   const judge = h("input", {
     type: "checkbox",
+    role: "switch",
     checked: params.has("judge") ? params.get("judge") === "1" : status.gemini_key,
     onchange: () => {
       judgeModel.disabled = !judge.checked;
@@ -1056,138 +1145,253 @@ async function viewNewRun(params) {
   });
   const judgeModel = h("input", {
     type: "text",
+    id: "nr-judge-model",
     value: params.get("judge_model") || status.judge_model,
-    "aria-label": "Judge model",
   });
   const model = h("input", {
     type: "text",
+    id: "nr-model",
     value: params.get("model") || "",
     placeholder: "GEMINI_MODEL from .env",
-    "aria-label": "Extraction model",
   });
   const perf = h("input", {
     type: "number",
+    id: "nr-perf",
     min: 0,
     max: 10,
     value: params.get("perf") || 0,
-    style: "width:80px",
-    "aria-label": "Timing repeats",
     oninput: () => drawSummary(),
   });
-  const tierBoxes = h(
+
+  const tierCards = h(
     "div",
-    { class: "chips" },
-    status.tiers.map((t) =>
-      h(
+    { class: "option-cards" },
+    status.tiers.map((t) => {
+      const info = TIER_INFO[t] || { title: t, text: "" };
+      const box = h("input", {
+        type: "checkbox",
+        checked: tiers.has(t),
+        onchange: (e) => {
+          e.target.checked ? tiers.add(t) : tiers.delete(t);
+          card.classList.toggle("on", e.target.checked);
+          drawSummary();
+        },
+      });
+      const card = h(
         "label",
-        { class: "check" },
-        h("input", {
-          type: "checkbox",
-          checked: tiers.has(t),
-          onchange: (e) => {
-            e.target.checked ? tiers.add(t) : tiers.delete(t);
-            drawSummary();
-          },
-        }),
-        ` ${t}`,
-      ),
-    ),
+        { class: `option-card${tiers.has(t) ? " on" : ""}` },
+        box,
+        h("span", {}, h("b", {}, info.title), info.text ? h("small", {}, info.text) : null),
+      );
+      return card;
+    }),
   );
+
+  // ---- document selection ----
+  const setPicked = (ids, on) => {
+    for (const id of ids) on ? picked.add(id) : picked.delete(id);
+    drawDocs();
+  };
+  const presets = () => {
+    const ids = (f) => data.cases.filter(f).map((c) => c.id);
+    const list = [
+      ["Everything", ids(() => true)],
+      ["Your documents", ids((c) => suiteInfo(c.suite).own)],
+      ["Generated: digital", ids((c) => c.suite === "synthetic" && c.id.endsWith("-digital"))],
+      [
+        "Generated: scans and photos",
+        ids((c) => c.suite === "synthetic" && !c.id.endsWith("-digital")),
+      ],
+      ["Link tests", ids((c) => c.suite === "links")],
+    ];
+    return list.filter(([, xs]) => xs.length);
+  };
+  const box = (ids, labelText) => {
+    const all = ids.length > 0 && ids.every((id) => picked.has(id));
+    const some = ids.some((id) => picked.has(id));
+    const el = h("input", {
+      type: "checkbox",
+      checked: all,
+      "aria-label": labelText,
+      onchange: (e) => setPicked(ids, e.target.checked),
+    });
+    el.indeterminate = some && !all;
+    return el;
+  };
+
+  function drawDocs() {
+    const needle = q.toLowerCase();
+    const shown = docs.filter(
+      (d) =>
+        !needle ||
+        `${d.title} ${d.description} ${[...d.tags].join(" ")}`.toLowerCase().includes(needle),
+    );
+    mount(countHost, `${picked.size} of ${data.cases.length} test cases selected`);
+    mount(
+      presetsHost,
+      presets().map(([name, ids]) => {
+        const exact = ids.length === picked.size && ids.every((id) => picked.has(id));
+        return h(
+          "button",
+          {
+            class: `preset${exact ? " on" : ""}`,
+            "aria-pressed": String(exact),
+            onclick: () => {
+              picked.clear();
+              for (const id of ids) picked.add(id);
+              drawDocs();
+            },
+          },
+          name,
+          h("span", { class: "count" }, String(ids.length)),
+        );
+      }),
+    );
+    mount(
+      docsHost,
+      bySuite(shown).map(([suite, items]) => {
+        const info = suiteInfo(suite);
+        const suiteIds = items.flatMap((d) => d.cases.map((c) => c.id));
+        const hasVersions = items.some((d) => Object.keys(d.versions).length);
+        return h(
+          "section",
+          { class: "pick-suite" },
+          h(
+            "label",
+            { class: "pick-suite-head" },
+            box(suiteIds, `Select all ${info.title}`),
+            h("b", {}, info.title),
+            h(
+              "span",
+              { class: "muted small" },
+              `${suiteIds.filter((id) => picked.has(id)).length} of ${suiteIds.length}`,
+            ),
+          ),
+          hasVersions
+            ? h(
+                "table",
+                { class: "pick-grid" },
+                h(
+                  "thead",
+                  {},
+                  h(
+                    "tr",
+                    {},
+                    h("th", {}, "Document"),
+                    VERSIONS.map(([v, vlabel]) => {
+                      const ids = items.map((d) => d.versions[v]?.id).filter(Boolean);
+                      return h(
+                        "th",
+                        { class: "center" },
+                        h("label", { class: "col-pick" }, box(ids, `All ${vlabel}`), vlabel),
+                      );
+                    }),
+                  ),
+                ),
+                h(
+                  "tbody",
+                  {},
+                  items.map((d) =>
+                    h(
+                      "tr",
+                      {},
+                      h(
+                        "td",
+                        {},
+                        h(
+                          "label",
+                          { class: "row-pick" },
+                          box(
+                            d.cases.map((c) => c.id),
+                            `All versions of ${d.title}`,
+                          ),
+                          h("span", { title: d.description }, d.title),
+                        ),
+                      ),
+                      VERSIONS.map(([v, vlabel]) =>
+                        h(
+                          "td",
+                          { class: "center" },
+                          d.versions[v]
+                            ? h("input", {
+                                type: "checkbox",
+                                "aria-label": `${d.title}, ${vlabel}`,
+                                checked: picked.has(d.versions[v].id),
+                                onchange: (e) => setPicked([d.versions[v].id], e.target.checked),
+                              })
+                            : null,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : h(
+                "div",
+                { class: "pick-list" },
+                items.map((d) => {
+                  const c = d.cases[0];
+                  return h(
+                    "label",
+                    { class: "pick-item" },
+                    h("input", {
+                      type: "checkbox",
+                      checked: picked.has(c.id),
+                      onchange: (e) => setPicked([c.id], e.target.checked),
+                    }),
+                    h(
+                      "span",
+                      {},
+                      h("b", {}, d.title),
+                      reviewed(c) ? null : h("span", { class: "state warn" }, "draft"),
+                      d.description ? h("small", {}, d.description) : null,
+                    ),
+                  );
+                }),
+              ),
+        );
+      }),
+      shown.length ? null : h("p", { class: "muted" }, "No documents match your search."),
+    );
+    drawSummary();
+  }
 
   function drawSummary() {
     const cases = [...picked].map((id) => byId[id]);
     const nTiers = status.tiers.filter((t) => tiers.has(t)).length;
     const units = cases.reduce((n, c) => n + c.units, 0);
     const problems = [];
-    if (!cases.length) problems.push("Pick at least one case.");
-    if (!nTiers) problems.push("Pick at least one tier.");
-    if (!imgs.images.length) problems.push("Build an extractor image first (Setup).");
-    const drafts = cases.filter((c) => c.gold_status !== "verified").length;
+    if (!imgs.images.length) problems.push("Build an extractor image first, on Setup.");
+    if (!cases.length) problems.push("Select at least one document.");
+    if (!nTiers) problems.push("Choose at least one tier.");
+    const drafts = cases.filter((c) => !reviewed(c)).length;
+    const stat = (n, text) =>
+      h("div", { class: "rs-stat" }, h("b", {}, String(n)), h("span", {}, text));
     mount(
       summary,
+      h(
+        "div",
+        { class: "rs-stats" },
+        stat(cases.length, cases.length === 1 ? "test case" : "test cases"),
+        stat(cases.length * nTiers, "parses"),
+        stat(judge.checked ? units * nTiers : 0, "judge calls"),
+      ),
       problems.length
-        ? h("span", { class: "warn-text" }, problems.join(" "))
-        : [
-            `Parses ${cases.length} case${cases.length === 1 ? "" : "s"} with ${nTiers === 1 ? "1 tier" : `${nTiers} tiers`} (${cases.length * nTiers} extractions)`,
-            judge.checked
-              ? ` and asks the judge about ${units * nTiers} unit${units * nTiers === 1 ? "" : "s"}.`
-              : ", without the judge.",
-            Number(perf.value)
-              ? ` Adds ${perf.value} timing repeat${perf.value === "1" ? "" : "s"} per small case.`
-              : "",
+        ? h("p", { class: "warn-text small" }, problems[0])
+        : h(
+            "p",
+            { class: "muted small" },
+            `Each document is parsed with ${nTiers === 1 ? "one tier" : `${nTiers} tiers`}${judge.checked ? " and checked by the Gemini judge" : ", scored with exact checks only"}.`,
+            Number(perf.value) ? ` Plus ${perf.value} timing repeats per small case.` : "",
             drafts
-              ? h(
-                  "span",
-                  { class: "muted" },
-                  ` ${drafts} case${drafts === 1 ? " has" : "s have"} draft expected output.`,
-                )
+              ? ` ${drafts} selected case${drafts === 1 ? " has" : "s have"} draft expected output.`
               : "",
-          ],
+          ),
     );
     startBtn.disabled = problems.length > 0;
   }
 
-  const pickCases = (ids, on) => {
-    for (const id of ids) on ? picked.add(id) : picked.delete(id);
-    drawCases();
-  };
-  function drawCases() {
-    mount(
-      casesHost,
-      Object.entries(bySuite).map(([suite, cases]) => {
-        const all = cases.every((c) => picked.has(c.id));
-        const some = cases.some((c) => picked.has(c.id));
-        const head = h("input", {
-          type: "checkbox",
-          checked: all,
-          onchange: (e) =>
-            pickCases(
-              cases.map((c) => c.id),
-              e.target.checked,
-            ),
-        });
-        head.indeterminate = some && !all;
-        return h(
-          "details",
-          { class: "suite-block", open: some || Object.keys(bySuite).length <= 3 },
-          h(
-            "summary",
-            {},
-            h(
-              "label",
-              { class: "suite-head", onclick: (e) => e.stopPropagation() },
-              head,
-              ` ${suite}`,
-            ),
-            h(
-              "span",
-              { class: "muted small" },
-              ` ${cases.filter((c) => picked.has(c.id)).length} of ${cases.length} picked`,
-            ),
-          ),
-          h(
-            "div",
-            { class: "suite-cases" },
-            cases.map((c) =>
-              h(
-                "label",
-                { class: "check small", title: c.description },
-                h("input", {
-                  type: "checkbox",
-                  checked: picked.has(c.id),
-                  onchange: (e) => pickCases([c.id], e.target.checked),
-                }),
-                ` ${c.id}`,
-                c.gold_status !== "verified" ? h("span", { class: "muted" }, " (draft)") : null,
-              ),
-            ),
-          ),
-        );
-      }),
-    );
-    drawSummary();
-  }
-  drawCases();
+  drawDocs();
   judgeModel.disabled = !judge.checked;
 
   startBtn.addEventListener("click", () =>
@@ -1223,100 +1427,128 @@ async function viewNewRun(params) {
       ? h(
           "div",
           { class: "notice" },
-          "GEMINI_API_KEY isn't set in whimsync-evals/.env, so pages that need the VLM fall back to plain text and the judge is off.",
-        )
-      : null,
-    !data.cases.length
-      ? h(
-          "div",
-          { class: "notice" },
-          "The dataset is empty. ",
-          h("a", { href: "#/dataset?add=1" }, "Add PDFs"),
-          " first.",
+          "GEMINI_API_KEY isn't set in whimsync-evals/.env, so VLM pages fall back to plain text and the judge is off.",
         )
       : null,
   ];
+  const fieldRow = (forId, text, control, hint) =>
+    h(
+      "div",
+      { class: "field" },
+      h("label", { class: "field-label", for: forId }, text),
+      control,
+      hint ? h("small", { class: "muted" }, hint) : null,
+    );
 
   mount(
     $app,
     h(
       "div",
-      { class: "page-head" },
+      {},
       h(
-        "div",
-        {},
-        h("h1", {}, "New run"),
-        h(
-          "p",
-          { class: "lede" },
-          "Pick documents and tiers. The run parses each one in the extractor container, scores it, and appears under Runs when it finishes.",
-        ),
-      ),
-    ),
-    notices,
-    h(
-      "div",
-      { class: "run-form" },
-      h(
-        "section",
-        { class: "card pad" },
+        "header",
+        { class: "page-head" },
         h(
           "div",
-          { class: "section-head" },
-          h("h2", {}, "Documents"),
+          {},
+          h("h1", {}, "New run"),
           h(
+            "p",
+            { class: "lede" },
+            "Choose documents and how to parse them. The run appears under Runs, with scores, when it finishes.",
+          ),
+        ),
+      ),
+      notices,
+      data.cases.length
+        ? h(
             "div",
-            { class: "toolbar", style: "margin:0" },
+            { class: "run-form" },
             h(
-              "button",
-              {
-                class: "ghost small",
-                onclick: () =>
-                  pickCases(
-                    data.cases.map((c) => c.id),
-                    true,
+              "section",
+              { class: "card pad" },
+              h(
+                "div",
+                { class: "section-head" },
+                h("div", {}, h("h2", {}, "1. Documents"), countHost),
+                h(
+                  "div",
+                  { class: "page-actions" },
+                  h("input", {
+                    type: "search",
+                    placeholder: "Search",
+                    "aria-label": "Search documents",
+                    oninput: (e) => {
+                      q = e.target.value;
+                      drawDocs();
+                    },
+                  }),
+                  h(
+                    "button",
+                    { class: "ghost small", onclick: () => setPicked([...picked], false) },
+                    "Clear",
                   ),
-              },
-              "Select all",
+                ),
+              ),
+              presetsHost,
+              docsHost,
             ),
             h(
-              "button",
-              { class: "ghost small", onclick: () => pickCases([...picked], false) },
-              "Clear",
+              "aside",
+              { class: "card pad run-settings" },
+              h("h2", {}, "2. Settings"),
+              h("div", { class: "field" }, h("span", { class: "field-label" }, "Tiers"), tierCards),
+              h(
+                "label",
+                { class: "switch-row" },
+                judge,
+                h(
+                  "span",
+                  {},
+                  h("b", {}, "Gemini judge"),
+                  h(
+                    "small",
+                    {},
+                    "A second model grades each page against its image. Turn off for exact checks only.",
+                  ),
+                ),
+              ),
+              fieldRow("nr-name", "Run name", label, "Optional. You can rename it later."),
+              h(
+                "details",
+                { class: "more" },
+                h("summary", {}, "More settings"),
+                fieldRow(
+                  "nr-image",
+                  "Extractor image",
+                  imageSel,
+                  "Rebuild on Setup after changing whimsync's extractor code.",
+                ),
+                fieldRow("nr-groups", "Groups", groups),
+                fieldRow("nr-judge-model", "Judge model", judgeModel),
+                fieldRow("nr-model", "Extraction model", model),
+                fieldRow(
+                  "nr-perf",
+                  "Timing repeats",
+                  perf,
+                  "Extra unscored parses per small case, for speed numbers.",
+                ),
+              ),
+              summary,
+              startBtn,
             ),
-            h("a", { class: "small", href: "#/dataset?add=1" }, "Add PDFs"),
+          )
+        : h(
+            "div",
+            { class: "card pad empty-state big" },
+            h("h2", {}, "No documents to run yet"),
+            h(
+              "p",
+              { class: "lede" },
+              "Add your own PDFs or generate the built-in test documents first.",
+            ),
+            h("a", { class: "btn primary", href: "#/dataset" }, "Go to Documents"),
           ),
-        ),
-        casesHost,
-      ),
-      h(
-        "aside",
-        { class: "card pad run-settings" },
-        h("h2", {}, "Settings"),
-        field("Tiers", tierBoxes),
-        field("Run name", label, "You can rename it later."),
-        field(
-          "Judge",
-          h("label", { class: "check" }, judge, " Score each unit with the Gemini judge"),
-          "Off scores with exact checks only and makes no judge calls.",
-        ),
-        h(
-          "details",
-          { class: "more" },
-          h("summary", {}, "More settings"),
-          field(
-            "Extractor image",
-            imageSel,
-            "Rebuild on Setup after changing whimsync's extractor code.",
-          ),
-          field("Groups", groups),
-          field("Judge model", judgeModel),
-          field("Extraction model", model),
-          field("Timing repeats", perf, "Extra unscored parses per small case, for speed numbers."),
-        ),
-        summary,
-        startBtn,
-      ),
     ),
   );
 }
@@ -1517,19 +1749,31 @@ async function viewSetup() {
   const [imgs, status] = await Promise.all([get("/api/images"), get("/api/status")]);
   const root = h("input", {
     type: "text",
+    id: "setup-root",
     value: imgs.default_extractor_root,
-    class: "grow",
-    "aria-label": "whimsync checkout",
+    title: imgs.default_extractor_root,
   });
   const tag = h("input", {
     type: "text",
-    placeholder: "default: commit[-dirty-hash]",
-    "aria-label": "Image tag",
+    id: "setup-tag",
+    placeholder: "the commit, by default",
   });
+  const latest = imgs.images[0];
+  const check = (ok, title, text) =>
+    h(
+      "li",
+      { class: `check-row ${ok ? "ok" : "todo"}` },
+      h("span", { class: "check-mark", "aria-hidden": "true" }, ok ? "✓" : "!"),
+      h("div", {}, h("b", {}, title), h("p", { class: "muted small" }, text)),
+    );
+  const shortPath = (p) => {
+    const parts = (p || "").split(/[\\/]/).filter(Boolean);
+    return parts.length > 2 ? `…/${parts.slice(-2).join("/")}` : p;
+  };
   mount(
     $app,
     h(
-      "div",
+      "header",
       { class: "page-head" },
       h(
         "div",
@@ -1538,106 +1782,125 @@ async function viewSetup() {
         h(
           "p",
           { class: "lede" },
-          "Runs use a Docker image of whimsync's extractor. Rebuild it whenever the extractor code changes.",
+          "Runs parse documents with a Docker image built from your whimsync checkout. Rebuild it after every extractor change you want to measure.",
         ),
       ),
     ),
     h(
       "div",
-      { class: "stat-grid" },
+      { class: "stack" },
       h(
-        "div",
-        { class: "card stat" },
-        h("div", { class: "label" }, "Gemini API key"),
-        h("div", { class: "value" }, status.gemini_key ? "set" : "missing"),
-        h("div", { class: "sub" }, "whimsync-evals/.env"),
-      ),
-      h(
-        "div",
-        { class: "card stat" },
-        h("div", { class: "label" }, "Judge model"),
-        h("div", { class: "value", style: "font-size:16px" }, status.judge_model),
-      ),
-      h(
-        "div",
-        { class: "card stat" },
-        h("div", { class: "label" }, "Extractor images"),
-        h("div", { class: "value" }, imgs.images.length),
-      ),
-    ),
-    h(
-      "div",
-      { class: "card pad", style: "margin-top:14px" },
-      h("h3", { style: "margin-top:0" }, "Build an extractor image"),
-      h(
-        "p",
-        { class: "muted small" },
-        "Builds whimsync-extractor-eval:<commit> from apps/extractor/Dockerfile.eval. Rebuild whenever the extractor code changes; uncommitted changes get a -dirty-<hash> tag.",
-      ),
-      h(
-        "div",
-        { class: "toolbar" },
-        field("whimsync checkout", root),
-        field("Tag (optional)", tag),
+        "section",
+        { class: "card pad" },
+        h("h2", {}, "Ready to run?"),
         h(
-          "button",
-          {
-            class: "primary",
-            onclick: () =>
-              startJob(
-                "POST",
-                "/api/images/build",
-                { extractor_root: root.value.trim() || null, tag: tag.value.trim() || null },
-                "Build queued",
-              ),
-          },
-          "Build image",
+          "ul",
+          { class: "check-list" },
+          check(
+            imgs.images.length > 0,
+            "Extractor image",
+            latest
+              ? `Newest is ${latest.tag}, built ${fmtDate(latest.built_at)}.`
+              : "None yet. Build one below.",
+          ),
+          check(
+            status.gemini_key,
+            "Gemini API key",
+            status.gemini_key
+              ? "Found in whimsync-evals/.env."
+              : "Add GEMINI_API_KEY to whimsync-evals/.env, then restart the UI. Without it only native parsing works and the judge is off.",
+          ),
+          check(true, "Judge model", status.judge_model),
         ),
       ),
-    ),
-    h(
-      "div",
-      { class: "card", style: "margin-top:14px" },
-      imgs.images.length
-        ? h(
+      h(
+        "section",
+        { class: "card pad" },
+        h("h2", {}, "Build an image"),
+        h(
+          "p",
+          { class: "lede" },
+          "Builds from apps/extractor/Dockerfile.eval in the checkout. Uncommitted changes get their own tag, so before and after edits can be compared.",
+        ),
+        h(
+          "div",
+          { class: "build-form" },
+          h(
             "div",
-            { class: "table-wrap" },
-            h(
-              "table",
-              {},
-              h(
-                "thead",
-                {},
-                h(
-                  "tr",
-                  {},
-                  ["Tag", "Commit", "Built", "Digest", "Checkout"].map((x) => h("th", {}, x)),
+            { class: "field" },
+            h("label", { class: "field-label", for: "setup-root" }, "whimsync checkout"),
+            root,
+          ),
+          h(
+            "div",
+            { class: "field" },
+            h("label", { class: "field-label", for: "setup-tag" }, "Tag (optional)"),
+            tag,
+          ),
+          h(
+            "button",
+            {
+              class: "primary",
+              onclick: () =>
+                startJob(
+                  "POST",
+                  "/api/images/build",
+                  { extractor_root: root.value.trim() || null, tag: tag.value.trim() || null },
+                  "Build queued",
                 ),
-              ),
+            },
+            "Build image",
+          ),
+        ),
+      ),
+      h(
+        "section",
+        { class: "card" },
+        h("h2", { class: "card-title" }, "Images"),
+        imgs.images.length
+          ? h(
+              "div",
+              { class: "table-wrap" },
               h(
-                "tbody",
-                {},
-                imgs.images.map((i, idx) =>
+                "table",
+                { class: "doc-table" },
+                h(
+                  "thead",
+                  {},
                   h(
                     "tr",
                     {},
+                    ["Tag", "Built", "Checkout", "Digest"].map((x) => h("th", {}, x)),
+                  ),
+                ),
+                h(
+                  "tbody",
+                  {},
+                  imgs.images.map((i, idx) =>
                     h(
-                      "td",
-                      { class: "mono" },
-                      i.tag,
-                      idx === 0 ? [" ", badge("latest", "info")] : null,
-                      i.dirty ? [" ", badge("uncommitted changes", "warn")] : null,
+                      "tr",
+                      {},
+                      h(
+                        "td",
+                        {},
+                        h("span", { class: "mono" }, i.tag),
+                        idx === 0 ? [" ", badge("newest", "info")] : null,
+                        i.dirty ? [" ", badge("uncommitted changes", "warn")] : null,
+                      ),
+                      h("td", { class: "nowrap" }, fmtDate(i.built_at)),
+                      h(
+                        "td",
+                        { class: "mono small", title: i.extractor_root },
+                        shortPath(i.extractor_root),
+                      ),
+                      h("td", { class: "mono small muted" }, (i.digest || "").slice(7, 19)),
                     ),
-                    h("td", { class: "mono small" }, i.commit),
-                    h("td", { class: "small nowrap" }, fmtDate(i.built_at)),
-                    h("td", { class: "mono small" }, (i.digest || "").slice(0, 19)),
-                    h("td", { class: "mono small" }, i.extractor_root),
                   ),
                 ),
               ),
-            ),
-          )
-        : h("div", { class: "empty" }, "No images built yet."),
+            )
+          : h("p", { class: "muted pad-x" }, "No images built yet."),
+      ),
     ),
   );
 }
@@ -1734,12 +1997,17 @@ function runsHeader(runs) {
         const steps = [
           [s.images > 0, "Build the extractor image", "#/setup", "Setup"],
           [s.gemini_key, "Add GEMINI_API_KEY to whimsync-evals/.env", null, null],
-          [own.length > 0, "Add your own PDFs", "#/dataset?add=1", "Add PDFs"],
           [
-            own.length > 0 && own.every((c) => c.gold_status === "verified"),
-            "Correct their expected Markdown and mark it verified",
+            d.cases.length > 0,
+            "Add documents: your own PDFs, or generate the test documents",
+            "#/dataset?add=1",
+            "Add PDFs",
+          ],
+          [
+            own.every((c) => c.gold_status === "verified"),
+            "Review the expected output of your own PDFs and mark them verified",
             "#/dataset",
-            "Dataset",
+            "Documents",
           ],
           [runs.some((r) => r.kind === "extractor"), "Start a run", "#/new-run", "New run"],
         ];
@@ -1798,7 +2066,7 @@ function runsHeader(runs) {
         h(
           "p",
           { class: "lede" },
-          "Each run scores a set of documents on one or more tiers. Tick two or more runs to compare them side by side.",
+          "Each run parses documents with the extractor and scores the output. To see whether a change helped, press Compare with previous on the newer run.",
         ),
       ),
     ),

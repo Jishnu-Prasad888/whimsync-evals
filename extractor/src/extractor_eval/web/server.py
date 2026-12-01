@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
 from pydantic import BaseModel
 
-from .. import RESULTS_DIR, jobs, store
+from .. import RESULTS_DIR, changes, jobs, store
 from .. import compare as compare_mod
 from .. import dataset as ds
 from .. import metrics as catalog
@@ -300,6 +300,15 @@ def get_compare(ids: str, tiers: str | None = None, scope: str = "all") -> dict:
             [t for t in (tiers or "").split(",") if t] or None,
             scope,
         )
+    except store.RunNotFound as e:
+        raise HTTPException(404, str(e.args[0])) from e
+
+
+@app.get("/api/compare/changes")
+def get_changes(a_run: str, a_tier: str, b_run: str, b_tier: str) -> dict:
+    """What changed from column A to column B: code, models, prompts, settings, dataset."""
+    try:
+        return changes.describe(changes.column(a_run, a_tier), changes.column(b_run, b_tier))
     except store.RunNotFound as e:
         raise HTTPException(404, str(e.args[0])) from e
 

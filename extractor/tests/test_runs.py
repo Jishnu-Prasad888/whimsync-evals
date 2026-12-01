@@ -2,12 +2,13 @@
 and the HTTP API, all inside a temporary results tree (no Docker, no API calls)."""
 
 import json
+import subprocess
 
 import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from extractor_eval import compare, runner, store
+from extractor_eval import changes, compare, runner, store
 from extractor_eval import dataset as ds
 from extractor_eval import judge as judge_mod
 from extractor_eval.docker_runner import ContainerRun, Image
@@ -293,3 +294,77 @@ def test_http_api(env):
     assert client.get("/api/runs/nope").status_code == 404
     assert client.delete(f"/api/runs/{run_id}").status_code == 200
     assert client.get("/").status_code == 200
+
+
+def _git_repo(root):
+    def git(*args):
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            check=True,
+            capture_output=True,
+        )
+
+    src = root / "apps" / "extractor" / "src"
+    src.mkdir(parents=True)
+    git("init", "-q")
+    (src / "parser.py").write_text("a = 1\n")
+    git("add", ".")
+    git("commit", "-q", "-m", "first")
+    first = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    (src / "parser.py").write_text("a = 2\nb = 3\n")
+    git("commit", "-q", "-am", "fix(extractor): better parsing")
+    second = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    return first, second
+
+
+def test_changes_explain_code_settings_and_dataset(env, tmp_path, monkeypatch):
+    repo = tmp_path / "whimsync"
+    first, second = _git_repo(repo)
+    monkeypatch.setattr(changes, "DEFAULT_EXTRACTOR_ROOT", repo)
+    monkeypatch.setattr(changes.docker_runner, "list_images", lambda: [])
+
+    env["image"].tag = env["image"].commit = first
+    a = _run(env, "before").name
+    env["image"].tag = env["image"].commit = second
+    env["image"].digest = "sha256:y"
+    b = _run(env, "after").name
+
+    result = changes.describe(changes.column(a, "max"), changes.column(b, "max"))
+    code = result["code"]
+    assert code["available"] and code["direction"] == "forward"
+    assert [c["subject"] for c in code["commits"]] == ["fix(extractor): better parsing"]
+    assert code["files"] == [{"path": "src/parser.py", "added": 2, "deleted": 1}]
+    assert "dataset" in result["unchanged"] and "extractor code" not in result["unchanged"]
+
+    # swapped sides: the history is reported backwards
+    back = changes.describe(changes.column(b, "max"), changes.column(a, "max"))
+    assert back["code"]["direction"] == "backward"
+
+    # comparing tiers of one run names the tier change and no code change
+    tiers = changes.describe(changes.column(a, "balanced"), changes.column(a, "max"))
+    assert tiers["items"][0] == {
+        "area": "Tier",
+        "label": "Parsing tier",
+        "before": "balanced",
+        "after": "max",
+        "detail": "",
+    }
+    assert "extractor code" in tiers["unchanged"]
+
+    with pytest.raises(ValueError):
+        changes.column(a, "nope")
+
+
+def test_compare_changes_endpoint(env):
+    from extractor_eval.web.server import app
+
+    a = _run(env, "x").name
+    r = TestClient(app).get(
+        "/api/compare/changes",
+        params={"a_run": a, "a_tier": "balanced", "b_run": a, "b_tier": "max"},
+    )
+    assert r.status_code == 200 and r.json()["items"][0]["area"] == "Tier"
