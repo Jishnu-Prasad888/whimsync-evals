@@ -156,6 +156,7 @@ def summary(run_id: str) -> dict:
             "created_at": _claims_time(data.get("timestamp")),
             "status": "complete",
             "model": data.get("model"),
+            "judge_model": (data.get("judge") or {}).get("model"),
             "commit": data.get("gitSha"),
             "tiers": [],
             "cases": len(data.get("episodes") or {}),

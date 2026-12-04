@@ -6,16 +6,20 @@
  * Pipeline: fixtures (validated) -> jobs (episode x run) -> runner (extract with
  * retry, embed, score) -> store (checkpoint + results JSON) -> summary.
  * The code under test is whimsync's `executeStructuredExtraction` (LLM_MODEL);
- * claim matching uses `generateTextEmbeddingsBatch` (EMBEDDING_MODEL). No
- * database or Redis is touched. Compare/report: `bun run claims:compare|report`.
+ * claim matching uses `generateTextEmbeddingsBatch` (EMBEDDING_MODEL). Unless
+ * `--no-judge` is given, an LLM judge (JUDGE_MODEL) also labels each extraction
+ * (compound, noise, unsupported, valid extra; see src/judge.ts). No database or
+ * Redis is touched. Compare/report: `bun run claims:compare|report`.
  */
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { getAiClient } from "@whimsync/worker/services/aiClient";
 import { generateTextEmbeddingsBatch } from "@whimsync/worker/services/embeddingService";
 import { executeStructuredExtraction } from "@whimsync/worker/services/llmService";
 import { catalogFor } from "./src/catalog";
 import { loadAllEpisodes, selectEpisodes } from "./src/fixtures";
 import { classifyError, pool, RateLimiter } from "./src/gemini";
+import { createClaimJudge, type JudgeModel, PROMPT_VERSION } from "./src/judge";
 import type { BenchEpisode } from "./src/metrics";
 import { finalPath, gitSha, ResultStore, utcTimestamp } from "./src/results";
 import { createRunner, type EpisodeRun, runKey } from "./src/runner";
@@ -27,6 +31,9 @@ const WHIMSYNC_ROOT = resolve(SUITE_DIR, "../../whimsync");
 const KIND = "claim-extractor";
 /** Fixed clock for candidate claims so prompts are identical across runs. */
 const CANDIDATE_RECORDED_AT = new Date("2026-01-01T00:00:00Z");
+/** Same defaults as the extractor suite's judge (extractor-eval config.py). */
+const DEFAULT_JUDGE_MODEL = "gemini-3.8-flash";
+const DEFAULT_JUDGE_RPM = "12";
 
 const log = (message: string) => console.error(`[bench] ${message}`);
 const csv = (value: string) =>
@@ -50,6 +57,9 @@ function parseConfig() {
       fixtures: { type: "string", default: join(SUITE_DIR, "fixtures", "episodes") },
       resume: { type: "string" },
       "no-output": { type: "boolean", default: false },
+      "no-judge": { type: "boolean", default: false },
+      "judge-model": { type: "string" },
+      "judge-rpm": { type: "string" },
     },
   });
   return {
@@ -65,6 +75,12 @@ function parseConfig() {
     fixtures: resolve(values.fixtures),
     resume: values.resume ? resolve(values.resume) : undefined,
     storeOutput: !values["no-output"],
+    judge: !values["no-judge"],
+    judgeModel: values["judge-model"] ?? process.env.JUDGE_MODEL ?? DEFAULT_JUDGE_MODEL,
+    judgeRpm: Math.max(
+      0,
+      Number.parseFloat(values["judge-rpm"] ?? process.env.JUDGE_RPM ?? DEFAULT_JUDGE_RPM),
+    ),
   };
 }
 
@@ -73,6 +89,23 @@ function missingEnv(): string | null {
     if (!process.env[key]) return key;
   }
   return null;
+}
+
+/** One judge request through whimsync's Gemini client, at temperature 0. */
+function geminiJudge(model: string): JudgeModel {
+  return async (prompt, schema) => {
+    const response = await getAiClient().models.generateContent({
+      model,
+      contents: prompt,
+      config: {
+        responseMimeType: "application/json",
+        responseJsonSchema: schema,
+        temperature: 0,
+      },
+    });
+    if (!response.text) throw new Error("Received empty text response from the judge.");
+    return response.text;
+  };
 }
 
 async function main(): Promise<number> {
@@ -117,6 +150,14 @@ async function main(): Promise<number> {
     simThreshold: config.simThreshold,
     maxRetries: config.retries,
     limiter: new RateLimiter(config.rpm),
+    judge: config.judge
+      ? createClaimJudge({
+          generate: geminiJudge(config.judgeModel),
+          model: config.judgeModel,
+          maxRetries: config.retries,
+          limiter: new RateLimiter(config.judgeRpm),
+        })
+      : undefined,
     log,
   });
 
@@ -127,7 +168,8 @@ async function main(): Promise<number> {
     .filter((j) => !store.isDone(runKey({ episodeId: j.episode.id, run: j.run })));
   log(
     `model=${process.env.LLM_MODEL} episodes=${episodes.length} runs=${config.runs} ` +
-      `jobs=${jobs.length} threshold=${config.simThreshold} rpm=${config.rpm || "unlimited"}`,
+      `jobs=${jobs.length} threshold=${config.simThreshold} rpm=${config.rpm || "unlimited"} ` +
+      `judge=${config.judge ? `${config.judgeModel}@${config.judgeRpm || "unlimited"}rpm` : "off"}`,
   );
 
   // Preflight: fail fast on credential/model errors instead of burning through every job.
@@ -175,6 +217,9 @@ async function main(): Promise<number> {
       simThreshold: config.simThreshold,
       runs: config.runs,
       rpm: config.rpm || null,
+      judge: config.judge
+        ? { model: config.judgeModel, promptVersion: PROMPT_VERSION, temperature: 0 }
+        : null,
       config,
       catalog: catalogFor(Object.keys(summary)),
       // Snapshot of inputs/expectations so reports stay correct if fixtures change later.

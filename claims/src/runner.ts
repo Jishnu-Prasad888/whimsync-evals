@@ -3,10 +3,13 @@
  * embedding of predicted/expected claims for matching, then scoring.
  *
  * The extractor and embedder are injected (`Extractor`, `Embedder`), so tests and
- * alternative models can swap them without touching the runner.
+ * alternative models can swap them without touching the runner. An optional
+ * `judge` labels the extraction with an LLM (see judge.ts); a judge failure is
+ * recorded on the row and never fails the episode.
  */
 import type { CognitiveExtractionResult } from "@whimsync/core";
 import { errorMessage, type RateLimiter, withRetry } from "./gemini";
+import { type ClaimJudge, type JudgeMetrics, type JudgeRecord, judgeMetrics } from "./judge";
 import { type BenchEpisode, type EpisodeMetrics, scoreEpisode } from "./metrics";
 
 export interface EpisodeRun {
@@ -18,6 +21,8 @@ export interface EpisodeRun {
   error?: string;
   result?: CognitiveExtractionResult;
   metrics?: EpisodeMetrics;
+  judge?: JudgeRecord;
+  judgeMetrics?: JudgeMetrics;
 }
 
 export type Extractor = (episode: BenchEpisode) => Promise<CognitiveExtractionResult>;
@@ -30,6 +35,7 @@ export interface RunnerOptions {
   maxRetries: number;
   /** Paces extraction calls (the LLM model's quota). */
   limiter?: RateLimiter;
+  judge?: ClaimJudge;
   log?: (message: string) => void;
 }
 
@@ -71,10 +77,12 @@ export function createRunner(options: RunnerOptions) {
               `(${attempt}/${options.maxRetries})`,
           ),
       });
-      const [predClaimEmbeddings, refClaimEmbeddings] = await Promise.all([
+      const [predClaimEmbeddings, refClaimEmbeddings, judge] = await Promise.all([
         embed(result.claims.map((c) => c.content)),
         embed(episode.expected.claims.map((c) => c.content)),
+        options.judge?.(episode, result),
       ]);
+      if (judge?.error) options.log?.(`${episode.id}: judge failed: ${judge.error}`);
       return {
         episodeId: episode.id,
         run,
@@ -87,6 +95,12 @@ export function createRunner(options: RunnerOptions) {
           predClaimEmbeddings,
           refClaimEmbeddings,
           simThreshold: options.simThreshold,
+        }),
+        ...(judge && {
+          judge,
+          judgeMetrics: judge.verdict
+            ? judgeMetrics(judge.verdict, episode.expected.claims.length)
+            : undefined,
         }),
       };
     } catch (err) {

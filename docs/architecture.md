@@ -23,7 +23,7 @@ How the evaluation works (Docker boundary, artifacts, scoring, results) is in [f
 
 ## `claims/` (TypeScript, Bun)
 
-The claim-extractor benchmark. It imports whimsync's worker code through tsconfig paths and writes `claims/results/*.json`. `store.py` and `compare.py` read those files directly.
+The claim-extractor benchmark. It imports whimsync's worker code through tsconfig paths and writes `claims/results/*.json`. `src/judge.ts` is its LLM judge: it labels each extraction's claims and entity triples (compound, noise, unsupported, valid extra). `store.py` and `compare.py` read those files directly.
 
 ## whimsync side (`apps/extractor/`)
 

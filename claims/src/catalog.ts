@@ -32,6 +32,11 @@ const ratio = (key: string, label: string, description: string): MetricSpec => (
   description,
 });
 
+const lowerRatio = (key: string, label: string, description: string): MetricSpec => ({
+  ...ratio(key, label, description),
+  better: "lower",
+});
+
 export const CATALOG: MetricSpec[] = [
   ratio("claim_precision", "Claim precision", "Predicted claims matching an expected one"),
   ratio("claim_recall", "Claim recall", "Expected claims that were extracted"),
@@ -63,6 +68,46 @@ export const CATALOG: MetricSpec[] = [
     summary: true,
     description: "Extractions that errored",
   },
+  ratio(
+    "judge_claim_precision",
+    "Judge claim precision",
+    "LLM judge: predicted claims that match, merge, partly cover an expected claim or are valid extras",
+  ),
+  ratio(
+    "judge_claim_recall",
+    "Judge claim recall",
+    "LLM judge: expected claims fully covered (alone or inside a compound claim)",
+  ),
+  lowerRatio(
+    "compound_claim_rate",
+    "Compound claims",
+    "LLM judge: predicted claims that merge two or more expected facts",
+  ),
+  lowerRatio(
+    "noise_claim_rate",
+    "Noise claims",
+    "LLM judge: predicted claims that are small talk, questions or transient remarks",
+  ),
+  lowerRatio(
+    "unsupported_claim_rate",
+    "Unsupported claims",
+    "LLM judge: predicted claims the conversation doesn't state, or that drop a hedge",
+  ),
+  {
+    key: "valid_extra_claim_rate",
+    label: "Valid extra claims",
+    better: "none",
+    unit: "ratio",
+    tolerance: "absolute",
+    summary: true,
+    description: "LLM judge: correct claims the fixture doesn't list (fixture gaps, not errors)",
+  },
+  ratio(
+    "judge_entity_precision",
+    "Judge entity precision",
+    "LLM judge: predicted triples that match or are valid but unlisted",
+  ),
+  lowerRatio("judge_failure_rate", "Judge failures", "Judge calls that errored or were invalid"),
   ...(["p50", "p95"] as const).map(
     (p): MetricSpec => ({
       key: `latency_${p}_ms`,

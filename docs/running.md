@@ -215,6 +215,14 @@ bun run eval -- compare claims:<A> claims:<B>
 
 This suite calls whimsync's extraction code directly from `../whimsync` and writes to `claims/results/`. Its runs show up in the same results list and comparisons.
 
+By default, each episode also gets one judge call (`JUDGE_MODEL`, paced by `JUDGE_RPM`). The judge labels every predicted claim and entity triple, which shows what embedding matching misses: compound claims that merge several expected facts, small talk stored as claims, unsupported claims, and correct claims or triples the fixture doesn't list. A failed judge call is reported on its own and doesn't fail the episode.
+
+| Flag | Effect |
+|---|---|
+| `--no-judge` | Skip the judge (embedding, entity, mutation and evidence metrics still run) |
+| `--judge-model` | Judge model. The default comes from `JUDGE_MODEL`. |
+| `--judge-rpm` | Max judge requests started per minute. The default comes from `JUDGE_RPM` (12). |
+
 ## 11. Troubleshooting
 
 | Symptom | Fix |

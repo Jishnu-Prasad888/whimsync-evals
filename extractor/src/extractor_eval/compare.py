@@ -200,7 +200,15 @@ def _compare_claims(run_ids: list[str]) -> dict:
     settings = [
         {
             k: d.get(k)
-            for k in ("model", "embeddingModel", "simThreshold", "runs", "gitSha", "evalsSha")
+            for k in (
+                "model",
+                "embeddingModel",
+                "simThreshold",
+                "judge",
+                "runs",
+                "gitSha",
+                "evalsSha",
+            )
         }
         for d in data
     ]

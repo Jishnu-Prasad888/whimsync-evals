@@ -28,7 +28,7 @@ The parser runs **inside a Docker image** built from a whimsync checkout (`apps/
 | `GEMINI_API_KEY` | VLM tiers, judge, claims | Passed into the container by name, never on the command line. |
 | `GEMINI_MODEL` | extraction | VLM model the tiers use (override per run with `--model`). |
 | `VLM_RPM`, `VLM_CONCURRENCY`, `VLM_MAX_RETRIES` | extraction | Forwarded to the container. Use `VLM_RPM=12` on free-tier keys. |
-| `JUDGE_MODEL`, `JUDGE_RPM`, `JUDGE_TEMPERATURE` | judge | Defaults: `gemini-3.8-flash`, 12, 0. |
+| `JUDGE_MODEL`, `JUDGE_RPM`, `JUDGE_TEMPERATURE` | judge, claims judge | Defaults: `gemini-3.8-flash`, 12, 0. The claims judge reads `JUDGE_MODEL` and `JUDGE_RPM` and always runs at temperature 0. |
 | `LLM_MODEL`, `EMBEDDING_MODEL` | claims | Model under test, and the model that matches claims. |
 
 ---
@@ -128,6 +128,8 @@ bun run eval -- compare claims:<A> claims:<B>     # or select both in the UI
 ```
 
 The suite calls whimsync's `executeStructuredExtraction` directly (it needs the sibling `../whimsync` checkout). Metrics: claim P/R/F1 (embedding-matched), kind accuracy, entity triples, mutation accuracy, evidence validity, referential integrity, noise clean rate and latency, each as mean ± std over `--runs`.
+
+An LLM judge (`claims/src/judge.ts`) also labels every predicted claim as `matches`, `compound`, `partial`, `valid_extra`, `noise` or `unsupported`, and every predicted entity triple as `matches`, `valid_extra` or `invalid`. It reports judge claim precision and recall, compound, noise and unsupported claim rates, valid extras, and judge entity precision, next to the embedding metrics. Skip it with `--no-judge`; override the model with `--judge-model` and pacing with `--judge-rpm`.
 
 ## Tests
 

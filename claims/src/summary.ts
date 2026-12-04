@@ -1,8 +1,10 @@
 /**
  * Aggregation: per-episode metrics -> one summary per run -> mean ± std across runs.
  * Claim/entity P/R/F1 are micro-averaged (pooled counts); ratios are macro means.
+ * Judge metrics are pooled over the label counts of every judged episode.
  */
 import { catalogFor, formatValue } from "./catalog";
+import type { JudgeMetrics } from "./judge";
 import { type BenchEpisode, type EpisodeMetrics, mean, percentile, prf, std } from "./metrics";
 import type { EpisodeRun } from "./runner";
 
@@ -52,6 +54,8 @@ export function summarizeRun(rows: EpisodeRun[], episodes: Map<string, BenchEpis
     latency_p95_ms: percentile(latencies, 95),
   };
 
+  Object.assign(summary, judgeSummary(ok));
+
   // Per-tag claim F1 for slicing regressions (e.g. tag:mutation:claim_f1).
   const tags = [...new Set(ok.flatMap((r) => episodes.get(r.episodeId)?.tags ?? []))].sort();
   for (const tag of tags) {
@@ -61,6 +65,35 @@ export function summarizeRun(rows: EpisodeRun[], episodes: Map<string, BenchEpis
     ).f1;
   }
   return summary;
+}
+
+/** Judge rates pooled over label counts; empty when no episode was judged. */
+export function judgeSummary(rows: EpisodeRun[]): RunSummary {
+  const attempted = rows.filter((r) => r.judge);
+  if (!attempted.length) return {};
+  const judged = attempted.map((r) => r.judgeMetrics).filter((j) => j !== undefined);
+  const sum = (f: (j: JudgeMetrics) => number) => judged.reduce((a, j) => a + f(j), 0);
+  const nPred = sum((j) => j.counts.nPred);
+  const nRef = sum((j) => j.counts.nRef);
+  const nEnt = sum((j) => j.entityCounts.nPred);
+  const rate = (n: number, d: number) => (d ? n / d : null);
+  const c = (label: keyof JudgeMetrics["counts"]) => sum((j) => j.counts[label]);
+  return {
+    judge_claim_precision: rate(
+      c("matches") + c("compound") + c("partial") + c("valid_extra"),
+      nPred,
+    ),
+    judge_claim_recall: rate(c("covered"), nRef),
+    compound_claim_rate: rate(c("compound"), nPred),
+    noise_claim_rate: rate(c("noise"), nPred),
+    unsupported_claim_rate: rate(c("unsupported"), nPred),
+    valid_extra_claim_rate: rate(c("valid_extra"), nPred),
+    judge_entity_precision: rate(
+      sum((j) => j.entityCounts.matches + j.entityCounts.valid_extra),
+      nEnt,
+    ),
+    judge_failure_rate: (attempted.length - judged.length) / attempted.length,
+  };
 }
 
 export function combineRuns(perRun: RunSummary[]): CombinedSummary {
@@ -102,6 +135,11 @@ export function formatSummary(combined: CombinedSummary, rows: EpisodeRun[]): st
   if (confusion.length) {
     lines.push("", "Mutation confusion (expected->predicted, all runs):");
     for (const [k, v] of confusion) lines.push(`  ${k.padEnd(16)} ${v}`);
+  }
+  const judgeErrors = rows.filter((r) => r.judge?.error);
+  if (judgeErrors.length) {
+    lines.push("", `${judgeErrors.length} judge call(s) failed (episodes still scored):`);
+    for (const e of judgeErrors) lines.push(`  ${e.episodeId} (run ${e.run}): ${e.judge?.error}`);
   }
   const errors = rows.filter((r) => r.error);
   if (errors.length) {
