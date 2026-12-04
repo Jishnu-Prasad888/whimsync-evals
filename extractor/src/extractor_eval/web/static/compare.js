@@ -4,7 +4,7 @@
 
 "use strict";
 
-/* global h, get, overallScore, enc, fmt, fmtDelta, spec, verdict, seg, setHashParams, metricRowsTable,
+/* global h, get, overallScore, pct, patchTone, startJob, enc, fmt, fmtDelta, spec, verdict, seg, setHashParams, metricRowsTable,
    metricCell, runLink, fmtDate, commentsPanel, local, selection, $app, mount */
 
 // The judge isn't perfectly repeatable even at temperature 0: average differences
@@ -60,23 +60,6 @@ function weight(r) {
     : Math.abs(r.delta) / (0.25 * Math.max(Math.abs(r.before), 1e-9));
 }
 
-function deltaChip(key, r, unitOverride) {
-  const cls = r.verdict === "better" ? "good" : r.verdict === "worse" ? "bad" : "flat";
-  const arrow = r.verdict === "better" ? "▲" : r.verdict === "worse" ? "▼" : "";
-  const text =
-    r.delta == null
-      ? "no data"
-      : r.verdict === "same"
-        ? "no change"
-        : fmtDelta(key, r.delta, unitOverride);
-  return h(
-    "span",
-    { class: `delta-chip ${cls}` },
-    arrow ? h("span", { "aria-hidden": "true" }, arrow + " ") : null,
-    text,
-  );
-}
-
 function verdictSentence(improved, worse, labels) {
   const solidUp = improved.filter((r) => !maybeNoise(r));
   const solidDown = worse.filter((r) => !maybeNoise(r));
@@ -112,29 +95,6 @@ function verdictSentence(improved, worse, labels) {
   };
 }
 
-/** The run overview's overall score, for both sides, as a dashboard row. */
-function overallRow(data, a, b) {
-  const metricsOf = (i) => Object.fromEntries(data.rows.map((r) => [r.key, r.values[i]]));
-  const before = overallScore(metricsOf(a))?.value ?? null;
-  const after = overallScore(metricsOf(b))?.value ?? null;
-  if (before == null && after == null) return null;
-  const s = { better: "higher", unit: "ratio" };
-  return {
-    row: {
-      key: "overall_score",
-      label: "Overall score",
-      better: "higher",
-      unit: "ratio",
-      description: "Average of the quality metrics each run measured (judge counted as score / 5)",
-    },
-    before,
-    after,
-    verdict: verdict("overall_score", before, after, s),
-    delta: before != null && after != null ? after - before : null,
-    overall: true,
-  };
-}
-
 function columnPicker(label, columns, index, onPick) {
   const id = `pick-${label.toLowerCase()}`;
   return h(
@@ -146,97 +106,6 @@ function columnPicker(label, columns, index, onPick) {
       { id, onchange: (e) => onPick(Number(e.target.value)) },
       columns.map((c, i) => h("option", { value: i, selected: i === index }, c.label)),
     ),
-  );
-}
-
-function scorecard(r, isClaims) {
-  const key = r.row.key;
-  const unit = isClaims ? rowSpec(r.row).unit : undefined;
-  return h(
-    "div",
-    {
-      class: `scorecard ${r.verdict}${r.overall ? " overall" : ""}`,
-      title: r.row.description || "",
-    },
-    h(
-      "div",
-      { class: "sc-label" },
-      r.row.label,
-      r.row.better === "lower" ? h("span", { class: "sc-hint" }, "lower is better") : null,
-    ),
-    h("div", { class: "sc-value" }, fmt(key, r.after, unit)),
-    h(
-      "div",
-      { class: "sc-foot" },
-      deltaChip(key, r, unit),
-      h("span", { class: "muted" }, ` was ${fmt(key, r.before, unit)}`),
-    ),
-  );
-}
-
-function changeList(title, tone, list, isClaims, emptyText, onPick, pickable) {
-  return h(
-    "section",
-    { class: `card pad change-col ${tone}` },
-    h(
-      "h2",
-      {},
-      title,
-      h(
-        "span",
-        {
-          class: "count",
-          title: "Changes beyond tolerance; likely-noise judge changes are listed but not counted",
-        },
-        String(list.filter((r) => !maybeNoise(r)).length),
-      ),
-    ),
-    list.length
-      ? h(
-          "ul",
-          { class: "metric-list" },
-          list.map((r) => {
-            const unit = isClaims ? rowSpec(r.row).unit : undefined;
-            const canPick = pickable.includes(r.row.key);
-            return h(
-              "li",
-              canPick
-                ? {
-                    class: "pickable",
-                    tabindex: "0",
-                    title: "Show which cases moved on this metric",
-                    onclick: () => onPick(r.row.key),
-                    onkeydown: (e) => (e.key === "Enter" || e.key === " ") && onPick(r.row.key),
-                  }
-                : {},
-              h(
-                "div",
-                { class: "ml-name" },
-                h("span", { title: r.row.description || "" }, r.row.label),
-                isClaims ? null : h("span", { class: "ml-group" }, spec(r.row.key).group),
-              ),
-              h(
-                "div",
-                { class: "ml-values" },
-                h("span", { class: "muted" }, fmt(r.row.key, r.before, unit)),
-                h("span", { class: "arrow", "aria-label": "to" }, "→"),
-                h("b", {}, fmt(r.row.key, r.after, unit)),
-                deltaChip(r.row.key, r, unit),
-                maybeNoise(r)
-                  ? h(
-                      "span",
-                      {
-                        class: "noise-tag",
-                        title: `Judge averages move by up to ~${JUDGE_NOISE} between identical runs`,
-                      },
-                      "may be noise",
-                    )
-                  : null,
-              ),
-            );
-          }),
-        )
-      : h("p", { class: "muted" }, emptyText),
   );
 }
 
@@ -367,7 +236,7 @@ function datasetBlock(d, labels) {
         ? h(
             "p",
             { class: "warn-text small" },
-            `The runs scored different cases (${d.common} in common). The totals aren't directly comparable; use the per-case table below.`,
+            `The runs scored different cases (${d.common} in common). The totals aren't directly comparable; compare the common documents (toggle at the top).`,
           )
         : null,
       h("ul", { class: "plain" }, parts),
@@ -450,136 +319,315 @@ function settingsDiff(data, a, b, labels) {
   );
 }
 
-// ---- per-case movers ----
+// ---- difference views ----
 
-/** The unit metric on which the most cases changed beyond tolerance. */
-function busiestMetric(data, a, b) {
-  let best = data.unit_metrics[0];
-  let bestCount = 0;
-  for (const m of data.unit_metrics) {
-    const s = data.kind === "claims" ? { better: "higher", unit: "ratio" } : spec(m);
-    const count = data.units.filter((u) => {
-      const v = verdict(m, (u.values[m] || [])[a], (u.values[m] || [])[b], s);
-      return v === "better" || v === "worse";
-    }).length;
-    if (count > bestCount) [best, bestCount] = [m, count];
-  }
-  return best;
-}
+const GROUP_TITLES = {
+  stages: "Pipeline steps",
+  quality: "Text, structure and tables",
+  links: "Links",
+  judge: "Judge",
+  routing: "Routing",
+  operational: "Speed, tokens and cost",
+  performance: "Speed (repeated parses)",
+};
+const GROUP_ORDER = Object.keys(GROUP_TITLES);
 
-function movers(data, a, b, metric, onMetric, ids, tiers) {
-  const isClaims = data.kind === "claims";
-  const s = isClaims ? { better: "higher", unit: "ratio" } : spec(metric);
-  const list = data.units
-    .map((u) => {
-      const vals = u.values[metric] || [];
-      const before = vals[a];
-      const after = vals[b];
-      return {
-        u,
-        before,
-        after,
-        delta: before != null && after != null ? after - before : null,
-        verdict: verdict(metric, before, after, s),
-      };
-    })
-    .filter((m) => m.before != null || m.after != null);
-  const changed = list.filter((m) => m.verdict === "better" || m.verdict === "worse");
-  changed.sort((x, y) => Math.abs(y.delta) - Math.abs(x.delta));
-  const same = list.length - changed.length;
-  const maxAbs = Math.max(...changed.map((m) => Math.abs(m.delta)), 1e-9);
-  const unitHref = (u) =>
-    `#/compare/unit?ids=${enc(ids.join(","))}&case=${enc(u.case)}&unit=${enc(u.unit)}&tiers=${enc(tiers)}`;
-
+/** Before and after control strips, step aligned, with the change under each step. */
+function stepCompare(colA, colB) {
+  const sa = colA.strip || [];
+  const sb = colB.strip || [];
+  if (!sa.length && !sb.length) return null;
+  const steps = (sa.length ? sa : sb).map((s, i) => ({ s, va: sa[i]?.value, vb: sb[i]?.value }));
+  const cell = (v) =>
+    h("span", {
+      class: `patch tone-${patchTone(v)}`,
+      style: v == null ? "" : `--density:${Math.round(Math.max(0.08, v) * 100)}%`,
+      title: v == null ? "not scored" : pct(v),
+    });
+  const unscored = [
+    [colA, sa],
+    [colB, sb],
+  ].filter(([, st]) => st.every((x) => x.value == null));
   return h(
     "section",
-    { class: "card pad", id: "cases-moved" },
+    { class: "card pad step-compare" },
     h(
       "div",
       { class: "section-head" },
-      h("h2", {}, isClaims ? "Episodes that moved" : "Cases that moved"),
-      isClaims
-        ? null
-        : h(
-            "label",
-            { class: "inline-field" },
-            "Metric ",
-            h(
-              "select",
-              { onchange: (e) => onMetric(e.target.value) },
-              data.unit_metrics.map((m) =>
-                h("option", { value: m, selected: m === metric }, spec(m).label),
-              ),
-            ),
-          ),
+      h("h2", {}, "Pipeline, step by step"),
+      h("span", { class: "small muted" }, "Darker patch = higher score. Hatched = not scored."),
+    ),
+    unscored.map(([c]) =>
+      h(
+        "p",
+        { class: "notice step-missing" },
+        `${c.name} (${c.tier}) was scored before pipeline steps were recorded. `,
+        h(
+          "button",
+          {
+            class: "small",
+            onclick: () =>
+              startJob("POST", `/api/runs/${enc(c.run)}/rescore`, null, "Rescore started"),
+          },
+          "Rescore it",
+        ),
+        " (from saved outputs, no API calls), then reload.",
+      ),
     ),
     h(
-      "p",
-      { class: "lede" },
-      changed.length
-        ? `${changed.length} of ${list.length} changed beyond tolerance; ${same} stayed the same. Open one to see both outputs side by side.`
-        : `All ${list.length} stayed within tolerance on this metric.`,
+      "div",
+      { class: "sc-grid" },
+      h("span", { class: "sc-side" }, "Before"),
+      steps.map((x) => cell(x.va)),
+      h("span", { class: "sc-side" }, "After"),
+      steps.map((x) => cell(x.vb)),
+      h("span"),
+      steps.map((x, i) => {
+        const d = x.va != null && x.vb != null ? x.vb - x.va : null;
+        const tone = d == null || Math.abs(d) < 0.02 ? "same" : d > 0 ? "better" : "worse";
+        return h(
+          "a",
+          {
+            class: `sc-step ${tone}`,
+            href: runLink(colB.run) + `?tab=pipeline&tier=${enc(colB.tier)}`,
+            title: `Open ${colB.name} at step ${i + 1}`,
+          },
+          h("span", { class: "sc-n" }, `${i + 1}. ${x.s.title.replace(/^\d+\.\s*/, "")}`),
+          h(
+            "span",
+            { class: "sc-vals num" },
+            x.va == null && x.vb == null
+              ? h("span", { class: "faint" }, "not scored")
+              : [
+                  h("span", { class: "muted" }, x.va == null ? "–" : pct(x.va)),
+                  " → ",
+                  h("b", {}, x.vb == null ? "–" : pct(x.vb)),
+                ],
+          ),
+          d == null || tone === "same"
+            ? h("span", { class: "sc-d faint" }, d == null ? "" : "same")
+            : h("span", { class: `sc-d delta-text ${tone}` }, fmtDelta("x", d)),
+        );
+      }),
     ),
-    changed.length
+  );
+}
+
+/** Every metric as Before | After | Change, with a bar that grows right when better. */
+function diffTable(pr, filter, onFilter, recomputed) {
+  const rows = pr.filter((r) => r.before != null || r.after != null);
+  const visible = rows.filter((r) =>
+    filter === "all"
+      ? true
+      : filter === "better"
+        ? r.verdict === "better"
+        : filter === "worse"
+          ? r.verdict === "worse"
+          : r.verdict === "better" || r.verdict === "worse",
+  );
+  const maxW = Math.max(...visible.map(weight), 1e-9);
+  const groups = {};
+  for (const r of visible) (groups[r.row.group || "metrics"] ||= []).push(r);
+  const ordered = Object.keys(groups).sort(
+    (x, y) => ((GROUP_ORDER.indexOf(x) + 99) % 99) - ((GROUP_ORDER.indexOf(y) + 99) % 99),
+  );
+  const count = (v) => rows.filter((r) => r.verdict === v).length;
+  const bar = (r) => {
+    if (r.verdict !== "better" && r.verdict !== "worse") return h("div", { class: "div-bar" });
+    const w = Math.max(6, Math.sqrt(weight(r) / maxW) * 50);
+    return h(
+      "div",
+      { class: "div-bar" },
+      h("span", { class: `div-fill ${r.verdict}`, style: `width:${w}%` }),
+    );
+  };
+  return h(
+    "section",
+    { class: "card pad diff" },
+    h(
+      "div",
+      { class: "section-head" },
+      h("h2", {}, "What moved"),
+      seg(
+        [
+          ["changed", `Changed (${count("better") + count("worse")})`],
+          ["worse", `Worse (${count("worse")})`],
+          ["better", `Better (${count("better")})`],
+          ["all", `All (${rows.length})`],
+        ],
+        filter,
+        onFilter,
+      ),
+    ),
+    recomputed
+      ? h(
+          "p",
+          { class: "small muted" },
+          "Per-page quality metrics (marked •) are averaged over the documents both runs scored. The rest are run totals.",
+        )
+      : null,
+    visible.length
       ? h(
           "div",
           { class: "table-wrap" },
           h(
             "table",
-            { class: "movers" },
+            { class: "diff-table" },
             h(
               "thead",
               {},
               h(
                 "tr",
                 {},
-                h("th", {}, isClaims ? "Episode" : "Case · unit"),
+                h("th", {}, "Metric"),
                 h("th", { class: "num" }, "Before"),
                 h("th", { class: "num" }, "After"),
-                h("th", { class: "bar-col" }, "Change"),
+                h("th", { class: "num" }, "Change"),
+                h("th", { class: "bar-head" }, h("span", {}, "worse"), h("span", {}, "better")),
               ),
             ),
-            h(
-              "tbody",
-              {},
-              changed.map((m) =>
-                h(
-                  "tr",
-                  { class: "clickable", onclick: () => (location.hash = unitHref(m.u)) },
-                  h(
-                    "td",
-                    {},
-                    h("a", { href: unitHref(m.u) }, m.u.case),
-                    m.u.unit ? h("span", { class: "muted" }, ` · ${m.u.unit}`) : null,
-                  ),
-                  h(
-                    "td",
-                    { class: "num muted" },
-                    fmt(metric, m.before, isClaims ? "ratio" : undefined),
-                  ),
-                  h("td", { class: "num" }, fmt(metric, m.after, isClaims ? "ratio" : undefined)),
-                  h(
-                    "td",
-                    { class: "bar-col" },
-                    h(
-                      "div",
-                      { class: `dbar ${m.verdict}` },
-                      h("span", {
-                        style: `width:${Math.max(4, (Math.abs(m.delta) / maxAbs) * 100)}%`,
-                      }),
-                    ),
-                    h(
-                      "span",
-                      { class: `delta-text ${m.verdict}` },
-                      fmtDelta(metric, m.delta, isClaims ? "ratio" : undefined),
-                    ),
-                  ),
-                ),
+            ordered.map((g) =>
+              h(
+                "tbody",
+                {},
+                h("tr", { class: "group-row" }, h("td", { colspan: "5" }, GROUP_TITLES[g] || g)),
+                groups[g]
+                  .sort((x, y) => weight(y) - weight(x))
+                  .map((r) => {
+                    const u = rowSpec(r.row).unit;
+                    const unit = u === "ms" ? "ms" : undefined;
+                    return h(
+                      "tr",
+                      { class: `dt-${r.verdict}` },
+                      h(
+                        "td",
+                        { title: r.row.description || "" },
+                        r.row.label,
+                        r.recomputed ? h("span", { class: "faint" }, " •") : null,
+                        r.row.better === "lower"
+                          ? h("small", { class: "muted" }, " lower is better")
+                          : null,
+                        maybeNoise(r) ? h("small", { class: "muted" }, " likely noise") : null,
+                      ),
+                      h("td", { class: "num muted" }, fmt(r.row.key, r.before, unit)),
+                      h("td", { class: "num" }, h("b", {}, fmt(r.row.key, r.after, unit))),
+                      h(
+                        "td",
+                        { class: `num delta-text ${r.verdict}` },
+                        r.delta == null
+                          ? "–"
+                          : r.verdict === "same"
+                            ? "same"
+                            : fmtDelta(r.row.key, r.delta, unit),
+                      ),
+                      h("td", { class: "bar-cell" }, bar(r)),
+                    );
+                  }),
               ),
             ),
           ),
         )
-      : null,
+      : h(
+          "p",
+          { class: "muted" },
+          filter === "worse"
+            ? "Nothing got worse."
+            : filter === "better"
+              ? "Nothing got better."
+              : "Nothing changed beyond its tolerance.",
+        ),
+  );
+}
+
+/** One row per document unit both sides scored: each key metric's change at a glance. */
+function perDocument(data, a, b, runIds, tiers, isClaims) {
+  const metrics = data.unit_metrics.filter((m) =>
+    data.units.some((u) => (u.values[m] || [])[a] != null && (u.values[m] || [])[b] != null),
+  );
+  const units = data.units.filter((u) =>
+    metrics.some((m) => (u.values[m] || [])[a] != null && (u.values[m] || [])[b] != null),
+  );
+  if (!units.length) return null;
+  const sOf = (m) => (isClaims ? { better: "higher", unit: "ratio" } : spec(m));
+  const unitHref = (u) =>
+    `#/compare/unit?ids=${enc(runIds.join(","))}&case=${enc(u.case)}&unit=${enc(u.unit)}&tiers=${enc(tiers)}`;
+  const score = (u) =>
+    metrics.reduce((n, m) => {
+      const v = u.values[m] || [];
+      return n + (v[a] != null && v[b] != null ? Math.abs(v[b] - v[a]) : 0);
+    }, 0);
+  return h(
+    "section",
+    { class: "card pad per-doc" },
+    h(
+      "div",
+      { class: "section-head" },
+      h("h2", {}, isClaims ? "By episode" : "By document"),
+      h(
+        "span",
+        { class: "small muted" },
+        "Biggest movers first. Open a row to see both outputs side by side.",
+      ),
+    ),
+    h(
+      "div",
+      { class: "table-wrap" },
+      h(
+        "table",
+        { class: "doc-diff" },
+        h(
+          "thead",
+          {},
+          h(
+            "tr",
+            {},
+            h("th", {}, isClaims ? "Episode" : "Document · unit"),
+            metrics.map((m) =>
+              h("th", { class: "num", title: spec(m).description || "" }, spec(m).label),
+            ),
+          ),
+        ),
+        h(
+          "tbody",
+          {},
+          units
+            .sort((x, y) => score(y) - score(x))
+            .map((u) =>
+              h(
+                "tr",
+                { class: "clickable", onclick: () => (location.hash = unitHref(u)) },
+                h(
+                  "td",
+                  {},
+                  h("a", { href: unitHref(u) }, u.case),
+                  u.unit ? h("span", { class: "muted" }, ` · ${u.unit}`) : null,
+                ),
+                metrics.map((m) => {
+                  const v = u.values[m] || [];
+                  if (v[a] == null || v[b] == null) return h("td", { class: "num faint" }, "–");
+                  const vd = verdict(m, v[a], v[b], sOf(m));
+                  const unit = isClaims ? "ratio" : undefined;
+                  return h(
+                    "td",
+                    {
+                      class: `num cell-${vd}`,
+                      title: `${fmt(m, v[a], unit)} → ${fmt(m, v[b], unit)}`,
+                    },
+                    h("span", { class: "cell-after" }, fmt(m, v[b], unit)),
+                    vd === "better" || vd === "worse"
+                      ? h(
+                          "span",
+                          { class: `cell-d delta-text ${vd}` },
+                          fmtDelta(m, v[b] - v[a], unit),
+                        )
+                      : h("span", { class: "cell-d faint" }, "same"),
+                  );
+                }),
+              ),
+            ),
+        ),
+      ),
+    ),
   );
 }
 
@@ -616,11 +664,17 @@ async function viewCompare(params) {
   const clamp = (v, d) => (Number.isInteger(v) && v >= 0 && v < cols.length ? v : d);
   const a = clamp(Number.parseInt(params.get("a"), 10), defA);
   const b = clamp(Number.parseInt(params.get("b"), 10), defB);
-  let metric = params.get("metric");
-  if (!data.unit_metrics.includes(metric)) metric = busiestMetric(data, a, b);
 
   const go = (patch) => {
-    const cur = { ids: ids.join(","), scope, tiers: tiersParam, a, b, metric, focus: "" };
+    const cur = {
+      ids: ids.join(","),
+      scope,
+      tiers: tiersParam,
+      a,
+      b,
+      docs: params.get("docs") || "",
+      show: params.get("show") || "",
+    };
     setHashParams("#/compare", { ...cur, ...patch });
   };
   const labels = {
@@ -702,59 +756,114 @@ async function viewCompare(params) {
     return;
   }
 
-  const pr = pairRows(data, a, b);
+  // ---- which documents each side scored ----
+  const casesA = new Set(cols[a].cases || []);
+  const casesB = new Set(cols[b].cases || []);
+  const common = [...casesA].filter((c) => casesB.has(c));
+  const onlyA = [...casesA].filter((c) => !casesB.has(c));
+  const onlyB = [...casesB].filter((c) => !casesA.has(c));
+  const setsDiffer = !isClaims && (onlyA.length > 0 || onlyB.length > 0);
+  const docs = setsDiffer ? params.get("docs") || "common" : "all";
+
+  // In "common documents" mode, per-unit metrics are re-averaged over the units both
+  // sides scored, so a document only one side has can't move the totals.
+  const pr = pairRows(data, a, b).map((r) => {
+    if (docs !== "common" || !data.unit_metrics.includes(r.row.key)) return r;
+    const both = data.units
+      .filter((u) => casesA.has(u.case) && casesB.has(u.case))
+      .map((u) => u.values[r.row.key] || [])
+      .filter((v) => v[a] != null && v[b] != null);
+    if (!both.length) return { ...r, before: null, after: null, delta: null, verdict: "n/a" };
+    const before = both.reduce((n, v) => n + v[a], 0) / both.length;
+    const after = both.reduce((n, v) => n + v[b], 0) / both.length;
+    return {
+      ...r,
+      before,
+      after,
+      delta: after - before,
+      verdict: verdict(r.row.key, before, after, rowSpec(r.row)),
+      recomputed: true,
+    };
+  });
   const sampled = data.units.filter((u) =>
     Object.values(u.values).some((v) => v[a] != null && v[b] != null),
   ).length;
   const improved = pr.filter((r) => r.verdict === "better").sort((x, y) => weight(y) - weight(x));
   const worse = pr.filter((r) => r.verdict === "worse").sort((x, y) => weight(y) - weight(x));
+  const same = pr.filter((r) => r.verdict === "same");
   const sentence = verdictSentence(improved, worse, labels);
-  const pickMetric = (m) => go({ metric: m, focus: "cases" });
-  const headline = isClaims
-    ? pr.slice(0, 6)
-    : [
-        overallRow(data, a, b),
-        ...pr.filter((r) => r.row.headline && (r.before != null || r.after != null)),
-      ].filter(Boolean);
+  const overall = isClaims
+    ? null
+    : (() => {
+        const metricsOf = (side) =>
+          Object.fromEntries(pr.map((r) => [r.row.key, side === "a" ? r.before : r.after]));
+        const before = overallScore(metricsOf("a"))?.value ?? null;
+        const after = overallScore(metricsOf("b"))?.value ?? null;
+        return before == null || after == null ? null : { before, after, d: after - before };
+      })();
 
-  const verdictCard = h(
+  const docsBanner = setsDiffer
+    ? h(
+        "section",
+        { class: "notice warn docs-banner" },
+        h(
+          "div",
+          {},
+          h("b", {}, "These runs scored different documents. "),
+          `Before: ${casesA.size}, After: ${casesB.size}, ${common.length} in common.`,
+          onlyA.length ? h("div", { class: "small" }, "Only in Before: ", onlyA.join(", ")) : null,
+          onlyB.length ? h("div", { class: "small" }, "Only in After: ", onlyB.join(", ")) : null,
+        ),
+        seg(
+          [
+            ["common", `Compare the ${common.length} common`],
+            ["all", "Compare everything"],
+          ],
+          docs,
+          (d) => go({ docs: d }),
+        ),
+      )
+    : null;
+
+  const verdictLine = h(
     "section",
-    { class: `verdict-banner ${sentence.tone}`, role: "status" },
-    h("div", { class: "vb-title" }, sentence.title),
-    h("div", { class: "vb-text" }, sentence.text),
+    { class: `verdict-line ${sentence.tone}`, role: "status" },
+    h("h2", {}, sentence.title),
+    overall
+      ? h(
+          "span",
+          { class: "vl-overall" },
+          "Overall ",
+          h("span", { class: "muted num" }, pct(overall.before)),
+          " → ",
+          h("b", { class: "num" }, pct(overall.after)),
+          " ",
+          h(
+            "span",
+            {
+              class: `delta-text ${overall.d > 0.005 ? "better" : overall.d < -0.005 ? "worse" : "same"}`,
+            },
+            fmtDelta("x", overall.d),
+          ),
+        )
+      : null,
     h(
-      "div",
-      { class: "vb-counts" },
-      h("span", { class: "good" }, `${improved.filter((r) => !maybeNoise(r)).length} improved`),
-      h("span", { class: "bad" }, `${worse.filter((r) => !maybeNoise(r)).length} worse`),
-      [...improved, ...worse].some(maybeNoise)
-        ? h(
-            "span",
-            { class: "flat" },
-            `${[...improved, ...worse].filter(maybeNoise).length} likely noise`,
-          )
-        : null,
-      h("span", { class: "flat" }, `${pr.filter((r) => r.verdict === "same").length} unchanged`),
-      sampled < SMALL_SAMPLE
-        ? h(
-            "span",
-            { class: "sample-note" },
-            `Based on ${sampled} scored unit${sampled === 1 ? "" : "s"}: one case can swing an average, so rerun or add cases to confirm.`,
-          )
-        : null,
-      h(
-        "a",
-        {
-          href: "#what-changed",
-          class: "small",
-          onclick: (e) => {
-            e.preventDefault();
-            document.getElementById("what-changed")?.scrollIntoView({ behavior: "smooth" });
-          },
-        },
-        "See what changed",
-      ),
+      "span",
+      { class: "vl-counts" },
+      h("b", { class: "good-text" }, `${improved.length} better`),
+      h("b", { class: "bad-text" }, `${worse.length} worse`),
+      h("span", { class: "muted" }, `${same.length} same`),
     ),
+    sampled < SMALL_SAMPLE
+      ? h(
+          "p",
+          { class: "small muted" },
+          `Based on ${sampled} scored unit${sampled === 1 ? "" : "s"}: one document can swing an average.`,
+          [...improved, ...worse].some(maybeNoise)
+            ? ` Judge moves under ${JUDGE_NOISE} are within its normal variation.`
+            : "",
+        )
+      : null,
   );
 
   const changesHost = h(
@@ -762,115 +871,50 @@ async function viewCompare(params) {
     { class: "changes-host" },
     h("div", { class: "card pad muted" }, "Loading what changed…"),
   );
+  const runIds = [...new Set([cols[a].run, cols[b].run])];
+  const commentsHost = h("div");
+  const filter = params.get("show") || "changed";
 
   const allMetrics = h(
     "details",
     { class: "card pad all-metrics" },
-    h("summary", {}, h("h2", {}, "All metrics, every column")),
+    h("summary", {}, h("h2", {}, "Every column, every metric")),
     h(
       "p",
       { class: "lede" },
-      `Each column is compared with the first one (${cols[0].label}). Hover a metric name for its definition.`,
+      `Each column is compared with the first one (${cols[0].label}), over all documents.`,
     ),
-    isClaims
-      ? h(
-          "div",
-          { class: "table-wrap" },
-          h(
-            "table",
-            {},
-            h(
-              "thead",
-              {},
-              h(
-                "tr",
-                {},
-                h("th", {}, "Metric"),
-                cols.map((c) => h("th", { class: "num" }, c.label)),
-              ),
-            ),
-            h(
-              "tbody",
-              {},
-              data.rows.map((r) =>
-                h(
-                  "tr",
-                  {},
-                  h("td", { title: r.description }, r.label),
-                  r.values.map((v, i) =>
-                    metricCell(r.key, v, r.values[0], i === 0, rowSpec(r), rowSpec(r).unit),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        )
-      : metricRowsTable(
-          cols,
-          (i, k) => data.rows.find((r) => r.key === k).values[i],
-          data.rows.map((r) => r.key),
-          { grouped: true },
-        ),
+    metricRowsTable(
+      cols,
+      (i, k) => data.rows.find((r) => r.key === k).values[i],
+      data.rows.map((r) => r.key),
+      { grouped: !isClaims },
+    ),
   );
-
-  const runIds = [...new Set([cols[a].run, cols[b].run])];
-  const commentsHost = h("div");
 
   mount(
     $app,
     h(
       "div",
-      { class: "dashboard" },
+      { class: "dashboard compare2" },
       header,
-      verdictCard,
-      headline.length
-        ? h(
-            "section",
-            { class: "scorecards", "aria-label": "Headline metrics" },
-            headline.map((r) => scorecard(r, isClaims)),
-          )
-        : null,
-      h(
-        "div",
-        { class: "two-col changes" },
-        changeList(
-          "Improved",
-          "good",
-          improved,
-          isClaims,
-          "Nothing improved beyond its tolerance.",
-          pickMetric,
-          data.unit_metrics,
-        ),
-        changeList(
-          "Got worse",
-          "bad",
-          worse,
-          isClaims,
-          "Nothing got worse.",
-          pickMetric,
-          data.unit_metrics,
-        ),
-      ),
-      changesHost,
-      movers(
+      docsBanner,
+      verdictLine,
+      isClaims ? null : stepCompare(cols[a], cols[b]),
+      diffTable(pr, filter, (f) => go({ show: f }), docs === "common"),
+      perDocument(
         data,
         a,
         b,
-        metric,
-        (m) => {
-          go({ metric: m });
-        },
         runIds,
         [cols[a].tier, cols[b].tier].filter(Boolean).join(","),
+        isClaims,
       ),
+      changesHost,
       allMetrics,
       commentsHost,
     ),
   );
-
-  if (params.get("focus") === "cases")
-    document.getElementById("cases-moved")?.scrollIntoView({ block: "start" });
 
   // slower parts: git history and comments
   if (isClaims) {
