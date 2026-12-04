@@ -604,7 +604,7 @@ function traceView(t) {
         "div",
         { style: "margin-bottom:6px" },
         h("b", {}, `p${p.page_number} `),
-        badge(p.route, p.route === "vlm" ? "info" : ""),
+        engineChip(p.route),
         p.vlm_failed ? [" ", badge("VLM failed → native", "bad")] : null,
         " ",
         h(
@@ -721,8 +721,6 @@ async function viewRuns(params) {
 
   const RUN_SCORES = [
     ["text_similarity", "Text"],
-    ["table_cell_accuracy", "Tables"],
-    ["link_recall", "Links"],
     ["judge_overall", "Judge"],
     ["duration_seconds", "Time / doc"],
   ];
@@ -763,6 +761,21 @@ async function viewRuns(params) {
           "span",
           { class: `overall-chip ${g.tone}`, title: `Overall score: ${g.label}` },
           overall ? pct(overall.value) : "–",
+        ),
+        h(
+          "a",
+          {
+            class: "strip-link",
+            href: runLink(r.id) + `?tab=pipeline&tier=${enc(t)}`,
+            title: "Pipeline steps 1–8",
+          },
+          controlStrip((r.strip || {})[t]),
+        ),
+        h(
+          "span",
+          { class: "score" },
+          h("small", {}, "Cost"),
+          costSummary((r.cost || {})[t]) || "–",
         ),
         RUN_SCORES.map(([k, label]) =>
           h(
@@ -1079,7 +1092,7 @@ async function viewRun(runId, params) {
   const { record, run, summary, scores } = data;
   let comments = data.comments;
   const tiers = Object.keys(summary || {});
-  const tab = params.get("tab") || "overview";
+  const tab = params.get("tab") || "pipeline";
   const allGroups = Object.keys(await get("/api/groups"));
 
   const header = h(
@@ -1108,6 +1121,18 @@ async function viewRun(runId, params) {
           h("span", {}, "code ", h("b", { class: "mono" }, run.image.tag)),
           h("span", {}, record.model || "default model"),
           h("span", {}, run.config.judge_model ? `judge ${run.config.judge_model}` : "no judge"),
+          tiers.map((t) =>
+            h(
+              "a",
+              {
+                class: "meta-cost",
+                href: runLink(runId) + "?tab=cost",
+                title: `${t} extraction cost`,
+              },
+              `${t} `,
+              costSummary(summary[t].cost),
+            ),
+          ),
           groupEditor(record, null, allGroups),
         ),
       ),
@@ -1149,10 +1174,12 @@ async function viewRun(runId, params) {
   );
 
   const tabs = [
-    ["overview", "Overview"],
+    ["pipeline", "Pipeline"],
+    ["overview", "Scores"],
     ["cases", "Cases"],
     ["routing", "Routing"],
-    ["operational", "Operational"],
+    ["cost", "Cost"],
+    ["operational", "Speed & tokens"],
     ["settings", "Settings"],
     ["comments", `Comments (${comments.length})`],
   ];
@@ -1182,6 +1209,8 @@ async function viewRun(runId, params) {
         runId +
         "`.",
     );
+  else if (tab === "pipeline") body = runPipeline(runId, summary, scores, tiers, params);
+  else if (tab === "cost") body = runCost(runId, summary, tiers);
   else if (tab === "overview") body = runOverview(summary, tiers);
   else if (tab === "cases") body = runCases(runId, scores, tiers, comments);
   else if (tab === "routing") body = runRouting(runId, summary, scores, tiers);
@@ -2142,10 +2171,9 @@ async function renderSideBySide({
         const t = c.tier;
         const routes = t
           ? t.trace_pages.map((p) =>
-              badge(
-                `p${p.page_number} ${p.route}${p.vlm_failed ? " (VLM failed)" : ""}`,
-                p.vlm_failed ? "bad" : p.route === "vlm" ? "info" : "",
-              ),
+              p.vlm_failed
+                ? badge(`p${p.page_number} ${ENGINE_LABEL[p.route] || p.route} (VLM failed)`, "bad")
+                : engineChip(p.route, `p${p.page_number}`),
             )
           : null;
         const head = h(
