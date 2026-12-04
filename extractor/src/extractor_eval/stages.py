@@ -170,6 +170,7 @@ def case_stages(
         "case": case.id,
         "tier": tier,
         "measured": bool(pages),
+        "policy": policy,
         "pages": page_rows,
         "figures": {
             k: meta.get(k)
@@ -359,6 +360,8 @@ def aggregate(stages: list[dict | None]) -> dict:
     return {
         "measured": True,
         "stages": STAGES,
+        # The reason -> engine policy the plan was rebuilt with.
+        "policy": stages[0].get("policy") or reason_policy(""),
         "complexity": _complexity(rows),
         "plan": _plan(rows),
         "figures": {
@@ -408,3 +411,33 @@ def headline(summary: dict) -> dict:
             else None
         ),
     }
+
+
+def strip(summary: dict) -> list[dict]:
+    """One 0-1 health value per step (None = not measured or nothing to score).
+
+    This is what the UI's control strip shades. Figures have no gold labels, so step 3
+    reports counts only and never gets a score.
+    """
+    measured = bool(summary.get("measured"))
+    values: dict[str, float | None] = {}
+    if measured:
+        values["complexity"] = summary["complexity"].get("exact_match")
+        values["plan"] = summary["plan"].get("accuracy")
+        values["lanes"] = summary["lanes"].get("kept_plan")
+        values["digital"] = (summary["digital"].get("quality") or {}).get("text_similarity")
+        paid = [
+            (q["text_similarity"], q["units"])
+            for q in (summary["paid"].get("quality") or {}).values()
+            if q and q.get("text_similarity") is not None
+        ]
+        weight = sum(n for _, n in paid)
+        values["paid"] = sum(v * n for v, n in paid) / weight if weight else None
+        ratio = headline(summary).get("fallback_page_ratio")
+        values["fallbacks"] = 1 - ratio if ratio is not None else None
+        merge = summary["merge"]
+        values["merge"] = _mean(
+            merge.get(k)
+            for k in ("reading_order", "heading_sequence", "markdown_valid", "link_recall")
+        )
+    return [{"id": sid, "title": title, "value": values.get(sid)} for sid, title, _ in STAGES]

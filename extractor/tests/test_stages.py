@@ -152,3 +152,13 @@ def test_headline_numbers():
     assert h["lane_kept_plan"] == 3 / 5
     assert h["fallback_page_ratio"] == 1 / 5
     assert stages.headline(_summary("max"))["plan_accuracy"] is None
+
+
+def test_strip_one_value_per_step():
+    s = stages.strip(_summary())
+    assert [x["id"] for x in s] == [sid for sid, _, _ in stages.STAGES]
+    v = {x["id"]: x["value"] for x in s}
+    assert v["plan"] == 0.75
+    assert v["figures"] is None
+    assert v["fallbacks"] == 0.8
+    assert all(x["value"] is None for x in stages.strip({"measured": False}))

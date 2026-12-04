@@ -206,10 +206,13 @@ def price(usage: dict | None, prices: dict | None = None) -> dict:
             usd = _token_usd(e, prices["gemini"].get(model))
             if usd is None and (e["input_tokens"] or e["output_tokens"]):
                 missing.append(f"gemini:{model}")
+            rate = prices["gemini"].get(model) or {}
             rows.append(
                 {
                     "model": model,
                     **e,
+                    "input_per_million": rate.get("input_per_million"),
+                    "output_per_million": rate.get("output_per_million"),
                     "usd": usd if (e["input_tokens"] or e["output_tokens"]) else 0.0,
                 }
             )
@@ -244,6 +247,7 @@ def price(usage: dict | None, prices: dict | None = None) -> dict:
         "llamaparse": lp_rows,
         "judge": judge_rows,
         "missing_prices": sorted(set(missing)),
+        "pricing_file": prices.get("source"),
     }
 
 

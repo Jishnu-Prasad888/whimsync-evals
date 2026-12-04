@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
 from pydantic import BaseModel
 
-from .. import RESULTS_DIR, changes, costs, jobs, store
+from .. import RESULTS_DIR, changes, costs, jobs, stages, store
 from .. import compare as compare_mod
 from .. import dataset as ds
 from .. import metrics as catalog
@@ -131,6 +131,8 @@ def get_run(run_id: str) -> dict:
     run_dir = store.run_dir(run_id)
     out["run"] = read_json(run_dir / "run.json")
     out["summary"] = costs.load_summary(run_dir)
+    for tier_summary in out["summary"].values():
+        tier_summary["strip"] = stages.strip(tier_summary.get("stages") or {})
     out["scores"] = {
         tier: [
             {k: v for k, v in s.items() if k != "units"}
