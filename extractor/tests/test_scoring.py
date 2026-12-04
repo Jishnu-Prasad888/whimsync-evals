@@ -174,6 +174,14 @@ def test_llamaparse_route_counts_as_visual():
     assert routing.route_counts(trace) == {"native": 1, "vlm": 0, "llamaparse": 2, "empty": 0}
 
 
+@pytest.mark.parametrize(
+    "reason", ["vector-graphic", "dense-vector-table", "sparse-vector", "sparse-raster"]
+)
+def test_router_reasons_are_valid_labels(reason):
+    label = PageLabel(expected_route="vlm_required", expected_classifier_reasons=[reason])
+    assert label.expected_classifier_reasons == [reason]
+
+
 def test_unknown_classifier_reason_is_rejected():
     with pytest.raises(ValueError, match="unknown classifier reasons"):
         PageLabel(expected_route="vlm_required", expected_classifier_reasons=["chinese"])

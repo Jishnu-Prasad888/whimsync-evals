@@ -20,13 +20,18 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from . import DATASET_PATH, PROJECT_DIR
 from .config import read_json, write_json
 
-# The classifier's reason names (apps/extractor/src/parsing/complexity.py).
+# The classifier's reason names (whimsync apps/extractor/src/parsing/complexity.py,
+# routed by parsing/router.py). Synced with whimsync main at fbb73a7.
 CLASSIFIER_REASONS = {
     "scanned",
     "garbled",
     "no-text",
     "sparse-text",
+    "sparse-vector",
+    "sparse-raster",
     "vector-table",
+    "dense-vector-table",
+    "vector-graphic",
     "embedded-images",
     "empty",
 }

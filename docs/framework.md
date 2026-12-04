@@ -69,7 +69,21 @@ A scoring **unit** is one gold page (`p001`) or one range (its id).
 ```
 
 - **`expected_route`**: `vlm_required`, `native_acceptable` or `either_acceptable`.
-- **`expected_classifier_reasons`**: only the classifier's own names, which are validated: `scanned`, `garbled`, `no-text`, `sparse-text`, `vector-table`, `embedded-images`, `empty`.
+- **`expected_classifier_reasons`**: only the classifier's own names, which are validated. The engine is the balanced tier's default text engine for that reason (whimsync `parsing/router.py`; a page with several reasons takes the most expensive one):
+
+  | Reason | Default engine | Meaning |
+  |---|---|---|
+  | `empty` | none | Nothing to parse |
+  | `garbled` | LlamaParse | Text layer is unreliable |
+  | `scanned` | LlamaParse | The page is one image |
+  | `no-text` | LlamaParse | Tiled scans or outlined text |
+  | `sparse-text` | LlamaParse | Little text, lots of imagery |
+  | `sparse-vector` | LlamaParse | Little text, mostly vector drawings |
+  | `sparse-raster` | PyMuPDF | Little text, mostly raster images |
+  | `vector-graphic` | LlamaParse | Charts or diagrams drawn as vectors |
+  | `dense-vector-table` | LlamaParse | Large ruled table |
+  | `vector-table` | PyMuPDF | Ruled table that native extraction handles |
+  | `embedded-images` | PyMuPDF | Photos, screenshots, figures (enriched separately) |
 - **`tags`**: free-form human labels (`chinese`, `financial_table`, `footer`, …) that the classifier doesn't know. Failures are grouped by them.
 - **`required_phrases`**: key text that must appear, such as a footer or signature line.
 
