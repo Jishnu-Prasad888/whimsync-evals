@@ -7,7 +7,7 @@ import os
 from collections.abc import Callable
 from pathlib import Path
 
-from . import costs, deterministic, links, routing
+from . import costs, deterministic, links, routing, stages
 from .config import read_json
 from .dataset import Case, Unit, sha256_text
 
@@ -137,6 +137,7 @@ def score_case_tier(
         "operational": operational(result, container, trace, judge_records),
         "units": units,
         "routing": routing.page_outcomes(case, trace),
+        "stages": stages.case_stages(case, tier, trace, result, units),
         "fingerprint": fingerprint(result),
     }
 

@@ -163,6 +163,23 @@ From these it reports:
 - `reason_agreement`: share of pages where the classifier's reasons match `expected_classifier_reasons`;
 - failures grouped by classifier reason and by tag.
 
+### Pipeline stages (`stages.py`)
+
+Each (case, tier) is also broken down along whimsync's own pipeline, so a regression can be pinned to the step that caused it and the steps can be tested and fixed in order. Everything comes from `trace.json` and `result.json`'s `strategy_metadata`; a step the artifacts don't cover (an older extractor, or balanced-only steps on the max tier) reads as not measured.
+
+| Step | What is measured | Headline metric |
+|---|---|---|
+| 1. Per-page complexity | Classifier reasons vs labelled reasons: per-reason precision/recall/F1, confusions (expected → got), and the signals (coverage, text length) of every misclassified page | `classifier_exact_match` |
+| 2. Routing plan | The engine whimsync's planner picks from the reasons (`router.py` policy plus `PARSE_ROUTE_POLICY`), scored against the page's route label before any lane changes it | `plan_accuracy` |
+| 3. Figure extraction | Figures found, sent, described, deduplicated, filtered, cached (whimsync's figure counters) | |
+| 4. Lanes & cost guards | Planned engine vs the lane each page ended in, with the cause of every change (cost guard, LlamaParse unavailable/failed, short-output re-route, safety net) | `lane_kept_plan` |
+| 5. Digital lane | Native pages, short-output re-routes, quality of native pages | |
+| 6. Paid lanes | LlamaParse and VLM pages, cached and failed pages, quality per lane | |
+| 7. Fallbacks | VLM second pass, digital safety net, cost-guard degradations | `fallback_page_ratio` |
+| 8. Merge & links | Reading order, heading sequence, Markdown validity, empty output, links | |
+
+Steps 2 and 4 need labelled pages (`expected_route`); step 1 needs `expected_classifier_reasons`. Re-score older runs (`rescore <run>`) to add stages to them.
+
 ### Operational and performance
 
 Each (case, tier) records:

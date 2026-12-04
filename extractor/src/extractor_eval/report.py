@@ -9,7 +9,7 @@ units whose gold is human-verified (`gold_status: verified`), because draft gold
 from collections import defaultdict
 from statistics import fmean, median
 
-from . import costs, routing
+from . import costs, routing, stages
 from . import metrics as catalog
 
 QUALITY_GROUPS = ("quality", "links", "judge")
@@ -82,6 +82,7 @@ def summarize_tier(scores: list[dict], perf: dict[str, list[float]]) -> dict:
     }
 
     route = routing.aggregate([o for s in scores for o in s["routing"]])
+    stage_summary = stages.aggregate([s.get("stages") for s in scores])
     judged = [u["judge"] for u in units_all if u.get("judge")]
     quality_all = _quality(units_all)
     return {
@@ -101,6 +102,7 @@ def summarize_tier(scores: list[dict], perf: dict[str, list[float]]) -> dict:
             },
             **operational,
             **perf_totals,
+            **stages.headline(stage_summary),
         },
         "metrics_verified": _quality(units_verified) if units_verified else {},
         "by_case": {
@@ -122,6 +124,7 @@ def summarize_tier(scores: list[dict], perf: dict[str, list[float]]) -> dict:
             for suite, units in sorted(by_suite.items())
         },
         "routing": route,
+        "stages": stage_summary,
         # Raw usage; dollars are applied when the summary is read (costs.apply).
         "usage": costs.merge([o.get("usage") for o in ops]),
         "operational_by_case": {s["case"]: s["operational"] for s in scores},

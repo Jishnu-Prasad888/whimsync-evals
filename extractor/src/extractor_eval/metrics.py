@@ -205,6 +205,32 @@ CATALOG: list[Metric] = [
         "routing",
         description="Classifier reasons equal the labelled reasons",
     ),
+    # pipeline stages (stages.py)
+    Metric(
+        "classifier_exact_match",
+        "Classifier exact match",
+        "stages",
+        description="Step 1: labelled pages whose classifier reasons equal the labels",
+    ),
+    Metric(
+        "plan_accuracy",
+        "Plan accuracy",
+        "stages",
+        description="Step 2: planned engine (free vs paid) agrees with the page's route label",
+    ),
+    Metric(
+        "lane_kept_plan",
+        "Lanes kept plan",
+        "stages",
+        description="Step 4: pages that ended in the lane they were planned for",
+    ),
+    Metric(
+        "fallback_page_ratio",
+        "Fallback page ratio",
+        "stages",
+        better="lower",
+        description="Step 7: pages rescued by the VLM second pass or the digital safety net",
+    ),
     # operational
     Metric("success_rate", "Success rate", "operational", headline=True),
     Metric(
