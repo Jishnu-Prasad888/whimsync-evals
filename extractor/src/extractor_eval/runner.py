@@ -26,7 +26,14 @@ from pathlib import Path
 
 from . import DATASET_PATH, REPO_DIR, RUNS_DIR, report, scoring
 from . import judge as judge_mod
-from .config import CONTAINER_ENV, JUDGE_CONCURRENCY, JUDGE_TEMPERATURE, read_json, write_json
+from .config import (
+    CONTAINER_ENV,
+    JUDGE_CONCURRENCY,
+    JUDGE_TEMPERATURE,
+    SECRET_ENV,
+    read_json,
+    write_json,
+)
 from .dataset import Case, problems, sha256_file, sha256_text
 from .docker_runner import Image, run_container
 
@@ -57,8 +64,11 @@ def _evals_commit() -> str | None:
 def _container_settings(model: str | None) -> dict:
     """Non-secret extraction settings that go into the container."""
     settings = {
-        k.lower(): os.environ[k] for k in CONTAINER_ENV if k in os.environ and k != "GEMINI_API_KEY"
+        k.lower(): os.environ[k] for k in CONTAINER_ENV if k in os.environ and k not in SECRET_ENV
     }
+    # Record whether the LlamaParse lane can run, never the key itself.
+    if "LLAMA_CLOUD_API_KEY" in os.environ:
+        settings["llamaparse_key_set"] = bool(os.environ["LLAMA_CLOUD_API_KEY"])
     if model:
         settings["gemini_model"] = model
     return settings

@@ -14,15 +14,50 @@ from . import PROJECT_DIR, REPO_DIR
 load_dotenv(REPO_DIR / ".env")
 
 # Environment variables forwarded into the extractor container (by name only, so
-# secret values never appear on the docker command line).
+# secret values never appear on the docker command line). Each is passed only when
+# set in the evaluator's environment. Synced with whimsync apps/extractor/src/config.py
+# at fbb73a7.
 CONTAINER_ENV = (
+    # Gemini (full-page VLM, figure enrichment)
     "GEMINI_API_KEY",
     "GEMINI_MODEL",
+    "VLM_BALANCED_MODEL",
     "VLM_CONCURRENCY",
     "VLM_MAX_RETRIES",
     "VLM_DELAY_SECONDS",
     "VLM_RPM",
+    "VLM_BATCH_MAX_CROPS",
+    "VLM_BATCH_TOKEN_BUDGET",
+    "VLM_MEDIA_RESOLUTION_RASTER",
+    "VLM_MEDIA_RESOLUTION_VECTOR",
+    # Balanced-tier router and its cost guards
+    "PARSE_MAX_PAID_PAGES",
+    "PARSE_MAX_CROPS",
+    "PARSE_ROUTE_POLICY",
+    # LlamaParse lane
+    "LLAMA_CLOUD_API_KEY",
+    "LLAMAPARSE_BASE_URL",
+    "LLAMAPARSE_TIER",
+    "LLAMAPARSE_VERSION",
+    "LLAMAPARSE_CONCURRENCY",
+    "LLAMAPARSE_CHUNK_PAGES",
+    "LLAMAPARSE_MAX_RETRIES",
+    "LLAMAPARSE_POLL_SECONDS",
+    "LLAMAPARSE_JOB_TIMEOUT_SECONDS",
+    "LLAMAPARSE_COST_PER_PAGE",
+    # Embedded-image filters
+    "IMAGE_MIN_SIDE_PX",
+    "IMAGE_MIN_AREA_PX",
+    "IMAGE_MAX_ASPECT",
+    "IMAGE_FURNITURE_PAGE_RATIO",
+    "IMAGE_FURNITURE_MIN_PAGES",
+    "IMAGE_MAX_EDGE_PX",
+    "IMAGE_JPEG_QUALITY",
+    "IMAGE_MAX_BYTES",
 )
+
+# Forwarded into the container but never written to run.json or shown in the UI.
+SECRET_ENV = frozenset({"GEMINI_API_KEY", "LLAMA_CLOUD_API_KEY"})
 
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gemini-3.8-flash")
 JUDGE_TEMPERATURE = float(os.environ.get("JUDGE_TEMPERATURE", "0"))
