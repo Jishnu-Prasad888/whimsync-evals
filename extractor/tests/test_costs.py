@@ -30,7 +30,7 @@ def test_usage_splits_tokens_by_model_and_counts_llamaparse_pages():
         "output_tokens": 100_000,
     }
     assert u["gemini"]["lite-model"]["calls"] == 1
-    assert u["llamaparse"] == {"pages": 4, "tier": None}
+    assert u["llamaparse"] == {"pages": 4, "cached_pages": 0, "tier": None}
     assert u["judge"]["judge-model"]["input_tokens"] == 1_000_000
 
 
@@ -82,3 +82,14 @@ def test_pricing_file_is_read_from_env(tmp_path, monkeypatch):
     prices = costs.pricing()
     assert prices["gemini"]["m"]["output_per_million"] == 2.0
     assert prices["llamaparse"]["tiers"] == {"agentic": 0.01}
+
+
+def test_cached_llamaparse_pages_are_not_billed():
+    result = {
+        "total_pages": 5,
+        "llamaparse_page_count": 5,
+        "strategy_metadata": {"llamaparse_pages": 5, "llamaparse_cached_pages": 3},
+    }
+    u = costs.usage_from(result, None)
+    assert u["llamaparse"]["pages"] == 2
+    assert costs.price(u, PRICES)["llamaparse_usd"] == 0.01

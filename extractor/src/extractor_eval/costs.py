@@ -132,10 +132,19 @@ def usage_from(
                 response.get("input_tokens"),
                 response.get("output_tokens"),
             )
-    pages = result.get("llamaparse_page_count") or 0
+    # Billed LlamaParse pages: whimsync caches parsed pages, and a cached page is not
+    # billed again (strategy_metadata.llamaparse_cached_pages).
+    meta = result.get("strategy_metadata") or {}
+    pages = meta.get("llamaparse_pages", result.get("llamaparse_page_count")) or 0
+    cached = meta.get("llamaparse_cached_pages") or 0
+    pages = max(pages - cached, 0)
     return {
         "gemini": gemini,
-        "llamaparse": {"pages": pages, "tier": llamaparse_tier if pages else None},
+        "llamaparse": {
+            "pages": pages,
+            "cached_pages": cached,
+            "tier": llamaparse_tier if pages else None,
+        },
         "judge": judge,
         "pages": result.get("total_pages") or 0,
     }
