@@ -59,7 +59,7 @@ The evaluator then scores each **unit** (a gold page, or a quality range of page
 | Links | Exact `[anchor](url)` precision/recall and URL recall against `expected/links.json`. Never judged by an LLM. |
 | Gemini judge | Page image(s), gold and candidate go to a fixed rubric with a strict JSON schema, which scores text, reading order, tables and visuals (1–5) and lists critical errors. Each request and response is saved. |
 | Routing | `vlm_required` pages parsed natively (**false native**, critical) and `native_acceptable` pages sent to the VLM (**false VLM**, cost). Results are grouped by classifier reason and tag. |
-| Operational | Status, parse seconds, VLM page ratio, VLM failures, retries, tokens and cost (`pricing.json`), plus perf median/min/max |
+| Operational | Status, parse seconds, VLM and LlamaParse page ratios, VLM failures, retries, tokens, and cost by engine (Gemini per model, LlamaParse per page, judge) from `extractor/pricing.toml`, plus perf median/min/max |
 
 ### Dataset
 

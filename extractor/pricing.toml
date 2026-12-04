@@ -1,0 +1,25 @@
+# Prices used to turn recorded usage into cost, in USD.
+#
+# Results store usage (tokens per model, LlamaParse pages per tier), never dollars,
+# so editing this file updates every run in the UI and CLI without rescoring.
+# A model or tier with no price is shown as "price missing", never as $0.
+# Point EVAL_PRICING_FILE at another file to use different prices.
+
+[gemini]
+# Gemini models, USD per million tokens. Add every model your runs use: GEMINI_MODEL
+# (max tier, full-page VLM), VLM_BALANCED_MODEL (balanced figure enrichment) and
+# JUDGE_MODEL. Copy current rates from https://ai.google.dev/pricing.
+#
+# "gemini-3.5-flash" = { input_per_million = 0.0, output_per_million = 0.0 }
+# "gemini-3.1-flash-lite" = { input_per_million = 0.0, output_per_million = 0.0 }
+# "gemini-3.8-flash" = { input_per_million = 0.0, output_per_million = 0.0 }
+
+[llamaparse]
+# Tier used when a run didn't record LLAMAPARSE_TIER (whimsync's default).
+default_tier = "cost_effective"
+
+[llamaparse.tiers]
+# USD per page, by LlamaParse tier (LLAMAPARSE_TIER). Add a line per tier you run.
+# 0.0045 is whimsync's own LLAMAPARSE_COST_PER_PAGE default for cost_effective;
+# check it against your LlamaParse plan.
+cost_effective = 0.0045

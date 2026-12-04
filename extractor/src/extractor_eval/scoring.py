@@ -3,11 +3,12 @@ Scores one (case, tier) container output: deterministic checks, links, routing a
 (optionally) the Gemini judge per unit, plus operational facts from result.json.
 """
 
+import os
 from collections.abc import Callable
 from pathlib import Path
 
-from . import deterministic, links, routing
-from .config import cost_usd, read_json
+from . import costs, deterministic, links, routing
+from .config import read_json
 from .dataset import Case, Unit, sha256_text
 
 
@@ -36,7 +37,19 @@ def judge_metrics(record: dict | None) -> dict:
     }
 
 
-def operational(result: dict | None, container: dict) -> dict:
+def operational(
+    result: dict | None,
+    container: dict,
+    trace: dict | None = None,
+    judge_records: list[dict | None] | None = None,
+) -> dict:
+    """Operational facts of one (case, tier). Cost is priced later from `usage`."""
+    usage = costs.usage_from(
+        result,
+        trace,
+        judge_records or [],
+        llamaparse_tier=os.environ.get("LLAMAPARSE_TIER") or None,
+    )
     result = result or {}
     pages = result.get("total_pages") or 0
     duration = result.get("duration_seconds")
@@ -50,14 +63,14 @@ def operational(result: dict | None, container: dict) -> dict:
         "total_pages": pages,
         "vlm_page_count": result.get("vlm_page_count"),
         "vlm_page_ratio": (result.get("vlm_page_count") or 0) / pages if pages else None,
+        "llamaparse_page_count": result.get("llamaparse_page_count"),
+        "routes": routing.route_counts(trace),
         "vlm_calls": result.get("vlm_calls"),
         "vlm_failures": result.get("vlm_failures"),
         "retries": result.get("retries"),
         "input_tokens": result.get("input_tokens"),
         "output_tokens": result.get("output_tokens"),
-        "cost_usd": cost_usd(
-            result.get("model"), result.get("input_tokens"), result.get("output_tokens")
-        ),
+        "usage": usage,
         "output_chars": result.get("output_chars"),
         "vlm_available": result.get("vlm_available"),
     }
@@ -76,6 +89,7 @@ def score_case_tier(
     expected_links = case.expected_links() if has_links else []
 
     units = []
+    judge_records: list[dict | None] = []
     for unit in case.units():
         gold_md = unit.gold_path.read_text(encoding="utf-8")
         candidate_md = candidate_for(unit, output_dir) if result else ""
@@ -88,6 +102,7 @@ def score_case_tier(
             metrics.update(link_score["metrics"])
             details["links"] = link_score["details"]
         judge_record = judge(unit, gold_md, candidate_md) if judge and result else None
+        judge_records.append(judge_record)
         metrics.update(judge_metrics(judge_record))
         units.append(
             {
@@ -119,7 +134,7 @@ def score_case_tier(
         "gold_status": case.gold_status,
         "labels_status": case.labels_status,
         "pdf_sha256": case.sha256,
-        "operational": operational(result, container),
+        "operational": operational(result, container, trace, judge_records),
         "units": units,
         "routing": routing.page_outcomes(case, trace),
         "fingerprint": fingerprint(result),

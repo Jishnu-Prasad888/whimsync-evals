@@ -19,7 +19,7 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import CLAIMS_RESULTS_DIR, RUNS_DIR
+from . import CLAIMS_RESULTS_DIR, RUNS_DIR, costs
 from .config import read_json, write_json
 
 CLAIMS_PREFIX = "claims:"
@@ -169,7 +169,7 @@ def summary(run_id: str) -> dict:
             "draft_gold": False,
         }
     run = read_json(results)
-    summ = read_json(results.parent / "summary.json", {}) or {}
+    summ = costs.load_summary(results.parent)
     return {
         "id": run_id,
         "kind": "extractor",

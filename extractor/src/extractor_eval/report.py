@@ -9,8 +9,8 @@ units whose gold is human-verified (`gold_status: verified`), because draft gold
 from collections import defaultdict
 from statistics import fmean, median
 
+from . import costs, routing
 from . import metrics as catalog
-from . import routing
 
 QUALITY_GROUPS = ("quality", "links", "judge")
 _QUALITY_KEYS = [m.key for m in catalog.CATALOG if m.group in QUALITY_GROUPS]
@@ -63,7 +63,10 @@ def summarize_tier(scores: list[dict], perf: dict[str, list[float]]) -> dict:
         "retries": _sum([o["retries"] for o in ops]),
         "input_tokens": _sum([o["input_tokens"] for o in ops]),
         "output_tokens": _sum([o["output_tokens"] for o in ops]),
-        "cost_usd": _sum([o["cost_usd"] for o in ops]),
+        "llamaparse_page_ratio": (_sum([o.get("llamaparse_page_count") for o in ops]) or 0)
+        / total_pages
+        if total_pages
+        else None,
         "output_chars": _sum([o["output_chars"] for o in ops]),
     }
 
@@ -119,6 +122,8 @@ def summarize_tier(scores: list[dict], perf: dict[str, list[float]]) -> dict:
             for suite, units in sorted(by_suite.items())
         },
         "routing": route,
+        # Raw usage; dollars are applied when the summary is read (costs.apply).
+        "usage": costs.merge([o.get("usage") for o in ops]),
         "operational_by_case": {s["case"]: s["operational"] for s in scores},
         "perf": perf_by_case,
         "judge": {

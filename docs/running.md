@@ -156,7 +156,7 @@ Headline metrics:
 | Required phrases, links | Specific content that must appear, checked exactly |
 | Judge scores (1–5) and critical errors | A Gemini judge's view, compared against the page image |
 | False native and false VLM rates | Pages sent down the wrong route: false native costs quality, false VLM costs money |
-| Seconds, VLM pages, tokens, cost | Operational cost. Cost needs rates in `extractor/pricing.json`. |
+| Seconds, VLM/LlamaParse pages, tokens, cost | Operational cost: Gemini by model, LlamaParse per page, judge. Set rates in `extractor/pricing.toml`. |
 
 Quality is shown over **all** cases and over **verified** cases only. Trust the verified numbers.
 

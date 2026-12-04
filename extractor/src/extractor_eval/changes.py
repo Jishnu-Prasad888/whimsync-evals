@@ -10,7 +10,7 @@ with edited PDFs or gold). The compare dashboard in the web UI shows it.
 import subprocess
 from pathlib import Path
 
-from . import DEFAULT_EXTRACTOR_ROOT, docker_runner, store
+from . import DEFAULT_EXTRACTOR_ROOT, costs, docker_runner, store
 from .config import read_json
 
 MAX_COMMITS = 50
@@ -28,7 +28,7 @@ def column(run_id: str, tier: str) -> dict:
     run_id = store.resolve(run_id)
     run_dir = store.run_dir(run_id)
     run = read_json(run_dir / "run.json") or {}
-    summary = read_json(run_dir / "summary.json", {}) or {}
+    summary = costs.load_summary(run_dir)
     if tier not in summary:
         raise ValueError(f"run {run_id} has no results for tier {tier}")
     return {

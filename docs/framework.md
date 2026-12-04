@@ -168,7 +168,7 @@ From these it reports:
 Each (case, tier) records:
 - status, `duration_seconds` (in-container parse time) and `wall_seconds`;
 - seconds per page, VLM page ratio, VLM calls, failures and retries;
-- tokens, and cost from `pricing.json` (null for unpriced models);
+- usage: Gemini tokens per model (from each VLM call), LlamaParse pages per tier, and judge tokens. Cost is applied from `extractor/pricing.toml` when results are read, split into Gemini, LlamaParse and judge (judge cost is an evaluation cost, not extraction cost);
 - output size.
 
 `--perf-repeats N` runs each small (`pages`-mode) case N more times per tier, unscored and unjudged, and reports median, fastest and slowest duration. Large cases run once.
@@ -234,4 +234,4 @@ The UI's unit view puts the source page images, the gold, and every candidate co
 - **Per-page timing for native pages isn't available.** Digital extraction is one pass over the whole document (`native_extraction_ms` in the trace). Only VLM pages get a per-page `duration_ms`.
 - **The trace depends on the strategies' current call pattern.** If a strategy stops calling `inject_links_inline` as its last per-page step, `pages/NNN.md` will be wrong. `tests/test_eval_cli.py` in whimsync would catch that.
 - **The judge varies.** Even at temperature 0 it isn't perfectly deterministic. Treat a judge delta under about 0.3 as noise unless it repeats.
-- **Cost needs prices.** Cost is null until `pricing.json` has rates for the model; token counts are always recorded.
+- **Cost needs prices.** A model or LlamaParse tier with no rate in `extractor/pricing.toml` (or `EVAL_PRICING_FILE`) shows as "price missing" and its totals stay empty; usage is always recorded. Editing prices updates every run without rescoring.
