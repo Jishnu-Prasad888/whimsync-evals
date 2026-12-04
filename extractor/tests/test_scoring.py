@@ -150,6 +150,30 @@ def test_routing_outcomes_and_rates():
     assert agg["reason_agreement"] == 0.0
 
 
+def test_llamaparse_route_counts_as_visual():
+    case = _case(
+        {
+            "1": PageLabel(expected_route="vlm_required"),
+            "2": PageLabel(expected_route="native_acceptable"),
+            "3": PageLabel(expected_route="native_acceptable"),
+        }
+    )
+    trace = {
+        "pages": [
+            {"page_number": 1, "route": "llamaparse", "complexity": {"reasons": ["scanned"]}},
+            {"page_number": 2, "route": "llamaparse", "complexity": {"reasons": []}},
+            {"page_number": 3, "route": "native", "complexity": {"reasons": []}},
+        ]
+    }
+    outcomes = routing.page_outcomes(case, trace)
+    assert [o["outcome"] for o in outcomes] == ["correct", "false_vlm", "correct"]
+    agg = routing.aggregate(outcomes)
+    assert agg["routing_recall"] == 1.0
+    assert agg["routing_precision"] == 0.5
+    assert agg["routes"] == {"llamaparse": 2, "native": 1}
+    assert routing.route_counts(trace) == {"native": 1, "vlm": 0, "llamaparse": 2, "empty": 0}
+
+
 def test_unknown_classifier_reason_is_rejected():
     with pytest.raises(ValueError, match="unknown classifier reasons"):
         PageLabel(expected_route="vlm_required", expected_classifier_reasons=["chinese"])

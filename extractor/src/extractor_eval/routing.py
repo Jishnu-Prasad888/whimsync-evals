@@ -1,11 +1,15 @@
 """
 Routing evaluation: did each labelled page go where it should?
 
-Labels (`page_labels[n].expected_route`) are tier-independent:
+Labels (`page_labels[n].expected_route`) are tier-independent. whimsync routes each
+page to `native` (PyMuPDF), `vlm` (Gemini, full page), `llamaparse` or `empty`.
+Gemini and LlamaParse both read the page visually and both cost money, so either
+satisfies `vlm_required`:
 
-- `vlm_required` routed native  -> false_native (critical: content is likely lost)
-- `native_acceptable` routed VLM -> false_vlm (unnecessary cost)
-- `either_acceptable`            -> reported, never penalised
+- `vlm_required` routed native             -> false_native (critical: content is likely lost)
+- `native_acceptable` routed vlm/llamaparse -> false_vlm (unnecessary cost; the key keeps
+  its historical name so older runs still compare)
+- `either_acceptable`                      -> reported, never penalised
 
 `expected_classifier_reasons` are compared with the reasons the classifier actually
 gave (from trace.json); human `tags` group the failures.
@@ -14,6 +18,22 @@ gave (from trace.json); human `tags` group the failures.
 from collections import Counter, defaultdict
 
 from .dataset import Case
+
+# Routes that read the page visually (and are billed). Anything else is native.
+VISUAL_ROUTES = frozenset({"vlm", "llamaparse"})
+ROUTES = ("native", "vlm", "llamaparse", "empty")
+
+
+def is_visual(route: str | None) -> bool:
+    return route in VISUAL_ROUTES
+
+
+def route_counts(trace: dict | None) -> dict[str, int]:
+    """Pages per route in one trace (every page, labelled or not)."""
+    counts = Counter({r: 0 for r in ROUTES})
+    for page in (trace or {}).get("pages", []):
+        counts[page.get("route") or "empty"] += 1
+    return dict(counts)
 
 
 def page_outcomes(case: Case, trace: dict | None) -> list[dict]:
@@ -32,9 +52,9 @@ def page_outcomes(case: Case, trace: dict | None) -> list[dict]:
         if label.expected_route == "either_acceptable" or actual == "empty":
             outcome = "not_scored"
         elif label.expected_route == "vlm_required":
-            outcome = "correct" if actual == "vlm" else "false_native"
+            outcome = "correct" if is_visual(actual) else "false_native"
         else:
-            outcome = "correct" if actual == "native" else "false_vlm"
+            outcome = "false_vlm" if is_visual(actual) else "correct"
         expected_reasons = set(label.expected_classifier_reasons)
         outcomes.append(
             {
@@ -54,12 +74,15 @@ def page_outcomes(case: Case, trace: dict | None) -> list[dict]:
 
 
 def aggregate(outcomes: list[dict]) -> dict:
-    """Precision/recall of the VLM decision over scored pages, plus grouped failures."""
+    """
+    Precision/recall of the visual-route decision (Gemini or LlamaParse) over scored
+    pages, plus grouped failures and how labelled pages split across routes.
+    """
     scored = [o for o in outcomes if o["outcome"] != "not_scored"]
     required = [o for o in scored if o["expected_route"] == "vlm_required"]
     native_ok = [o for o in scored if o["expected_route"] == "native_acceptable"]
-    routed_vlm = [o for o in scored if o["actual_route"] == "vlm"]
-    true_vlm = [o for o in required if o["actual_route"] == "vlm"]
+    routed_vlm = [o for o in scored if is_visual(o["actual_route"])]
+    true_vlm = [o for o in required if is_visual(o["actual_route"])]
     false_native = [o for o in scored if o["outcome"] == "false_native"]
     false_vlm = [o for o in scored if o["outcome"] == "false_vlm"]
 
@@ -84,6 +107,7 @@ def aggregate(outcomes: list[dict]) -> dict:
             if with_reasons
             else None
         ),
+        "routes": dict(Counter(o["actual_route"] for o in outcomes)),
         "false_native": len(false_native),
         "false_vlm": len(false_vlm),
         "failures": [o for o in scored if o["outcome"] != "correct"],
