@@ -274,8 +274,9 @@ def synth(body: SynthIn) -> dict:
 @router.get("/images")
 def images() -> dict:
     imgs = sorted(docker_runner.list_images(), key=lambda i: i.built_at, reverse=True)
+    present = docker_runner.present_refs()
     return {
-        "images": [i.__dict__ | {"ref": i.ref} for i in imgs],
+        "images": [i.__dict__ | {"ref": i.ref, "available": i.ref in present} for i in imgs],
         "default_extractor_root": str(DEFAULT_EXTRACTOR_ROOT),
     }
 
@@ -332,6 +333,14 @@ def start_run(body: StartRun) -> dict:
         raise HTTPException(400, "GEMINI_API_KEY is not set in .env: turn the judge off")
     if not docker_runner.list_images() and not body.image:
         raise HTTPException(400, "no extractor image built yet: build one on the Setup page")
+    if body.image:
+        known = {i.tag: i for i in docker_runner.list_images()}
+        if body.image in known and known[body.image].ref not in docker_runner.present_refs():
+            raise HTTPException(
+                400,
+                f"image {body.image} is no longer in Docker (probably pruned): pick another "
+                "image or rebuild it on the Setup page",
+            )
     args = ["run", _opt("tiers", ",".join(body.tiers))]
     args += [_opt("case", c) for c in body.cases]
     args += [_opt("suite", ",".join(body.suites))] if body.suites and not body.cases else []

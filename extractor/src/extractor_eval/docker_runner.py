@@ -126,12 +126,32 @@ def list_images() -> list[Image]:
     return [Image(**i) for i in read_json(IMAGES_PATH, [])]
 
 
+def present_refs() -> set[str]:
+    """Image refs Docker currently has (images.json can outlive a `docker image prune`)."""
+    proc = subprocess.run(
+        ["docker", "image", "ls", IMAGE_REPO, "--format", "{{.Repository}}:{{.Tag}}"],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return set()
+    return {line.strip() for line in proc.stdout.splitlines() if line.strip()}
+
+
 def resolve_image(tag: str | None) -> Image:
     images = list_images()
     if tag:
         for image in images:
             if image.tag == tag:
-                image.digest = image_digest(image.ref)
+                try:
+                    image.digest = image_digest(image.ref)
+                except DockerError:
+                    raise DockerError(
+                        f"image {image.ref} (built {image.built_at[:10]} from {image.commit}) "
+                        "is no longer in Docker, probably removed by a prune. Build it again "
+                        "(Setup → Build image, or `extractor-eval image build`), or start a new "
+                        "run with another image."
+                    ) from None
                 return image
         # An image built outside this tool: accept it, with what we can learn.
         ref = tag if ":" in tag else f"{IMAGE_REPO}:{tag}"

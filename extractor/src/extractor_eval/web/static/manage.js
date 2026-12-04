@@ -1111,14 +1111,19 @@ async function viewNewRun(params) {
   const startBtn = h("button", { class: "primary big" }, "Start run");
 
   // ---- settings controls ----
+  // Images Docker still has; images.json can outlive a prune.
+  const usable = imgs.images.filter((i) => i.available !== false);
+  const wanted = params.get("image");
+  const wantedGone = wanted && !usable.some((i) => i.tag === wanted);
+  const chosen = wantedGone || !wanted ? usable[0]?.tag : wanted;
   const imageSel = h(
     "select",
     { id: "nr-image" },
-    imgs.images.map((i, idx) =>
+    imgs.images.map((i) =>
       h(
         "option",
-        { value: i.tag, selected: params.get("image") ? i.tag === params.get("image") : idx === 0 },
-        `${i.tag}${idx === 0 ? " (newest)" : ""}${i.dirty ? ", uncommitted changes" : ""}`,
+        { value: i.tag, selected: i.tag === chosen, disabled: i.available === false },
+        `${i.tag}${i.tag === usable[0]?.tag ? " (newest)" : ""}${i.dirty ? ", uncommitted changes" : ""}${i.available === false ? " (removed from Docker)" : ""}`,
       ),
     ),
   );
@@ -1361,7 +1366,7 @@ async function viewNewRun(params) {
     const nTiers = status.tiers.filter((t) => tiers.has(t)).length;
     const units = cases.reduce((n, c) => n + c.units, 0);
     const problems = [];
-    if (!imgs.images.length) problems.push("Build an extractor image first, on Setup.");
+    if (!usable.length) problems.push("Build an extractor image first, on Setup.");
     if (!cases.length) problems.push("Select at least one document.");
     if (!nTiers) problems.push("Choose at least one tier.");
     const drafts = cases.filter((c) => !reviewed(c)).length;
@@ -1414,11 +1419,22 @@ async function viewNewRun(params) {
   );
 
   const notices = [
-    !imgs.images.length
+    wantedGone && usable.length
       ? h(
           "div",
           { class: "notice" },
-          "There's no extractor image yet. ",
+          `The earlier run used image ${wanted}, which is no longer in Docker (probably pruned). This run will use ${usable[0].tag} instead, so scores also reflect any extractor changes between them. To repeat it exactly, `,
+          h("a", { href: "#/setup" }, "rebuild that commit on Setup"),
+          ".",
+        )
+      : null,
+    !usable.length
+      ? h(
+          "div",
+          { class: "notice" },
+          imgs.images.length
+            ? "Every recorded extractor image has been removed from Docker. "
+            : "There's no extractor image yet. ",
           h("a", { href: "#/setup" }, "Build one on Setup"),
           ", then come back.",
         )
@@ -1886,6 +1902,9 @@ async function viewSetup() {
                         h("span", { class: "mono" }, i.tag),
                         idx === 0 ? [" ", badge("newest", "info")] : null,
                         i.dirty ? [" ", badge("uncommitted changes", "warn")] : null,
+                        i.available === false
+                          ? [" ", badge("removed from Docker: rebuild to use", "bad")]
+                          : null,
                       ),
                       h("td", { class: "nowrap" }, fmtDate(i.built_at)),
                       h(

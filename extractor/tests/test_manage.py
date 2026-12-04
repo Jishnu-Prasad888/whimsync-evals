@@ -243,3 +243,22 @@ def test_cli_dataset_commands(project, tmp_path):
 
     assert runner.invoke(cli.app, ["dataset", "remove", "doc", "--yes"]).exit_code == 0
     assert ds.load().cases == []
+
+
+def test_pruned_image_is_flagged_and_refused(client, project, monkeypatch):
+    from extractor_eval.docker_runner import Image
+
+    def img(tag, built):
+        return Image(tag=tag, commit=tag, dirty=False, digest="", built_at=built, extractor_root="")
+
+    images = [img("old", "2026-12-01T00:00:00"), img("new", "2026-12-04T00:00:00")]
+    monkeypatch.setattr(manage_api.docker_runner, "list_images", lambda: images)
+    monkeypatch.setattr(
+        manage_api.docker_runner, "present_refs", lambda: {"whimsync-extractor-eval:new"}
+    )
+    listed = {i["tag"]: i["available"] for i in client.get("/api/images").json()["images"]}
+    assert listed == {"new": True, "old": False}
+    r = client.post("/api/runs/start", json={"cases": ["doc"], "image": "old", "judge": False})
+    assert r.status_code == 400 and "no longer in Docker" in r.json()["detail"]
+    ok = client.post("/api/runs/start", json={"cases": ["doc"], "image": "new", "judge": False})
+    assert "--image=new" in ok.json()["argv"]
