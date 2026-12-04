@@ -16,6 +16,7 @@ Executes an evaluation run and writes its results directory:
 `--resume <run_id>` skips (case, tier) pairs that already have scores.json.
 """
 
+import copy
 import os
 import re
 import subprocess
@@ -24,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import DATASET_PATH, REPO_DIR, RUNS_DIR, report, scoring
+from . import DATASET_PATH, REPO_DIR, RUNS_DIR, costs, report, scoring
 from . import judge as judge_mod
 from .config import (
     CONTAINER_ENV,
@@ -234,7 +235,8 @@ def execute(
     run["status"] = "complete" if not run["errors"] else "complete_with_errors"
     run["finished_at"] = _now()
     write_json(run_path, run)
-    log(report.console_table(summary))
+    # Prices are applied at read time (costs.py); the saved summary stays usage-only.
+    log(report.console_table(costs.apply(copy.deepcopy(summary))))
     log(f"[run] results: {run_dir}")
     return run_dir
 

@@ -334,7 +334,23 @@ function stepFigures(st) {
   const rows = Object.entries(f).filter(([, v]) => typeof v === "number");
   const nested = Object.entries(f).filter(([, v]) => v && typeof v === "object");
   if (!rows.length) return notMeasured("This extractor version doesn't report figure counters.");
+  const sent = f.crops_sent || 0;
+  const described = f.crops_described ?? f.images_enriched ?? 0;
+  const failing =
+    sent > 0 && described < sent
+      ? h(
+          "div",
+          { class: "notice warn" },
+          h(
+            "b",
+            {},
+            `${sent - described} of ${sent} figures sent to Gemini came back without a description. `,
+          ),
+          "Usually a VLM error (bad or revoked API key, quota, timeout); the document's output.log in the run folder has the error.",
+        )
+      : null;
   return [
+    failing,
     h(
       "div",
       { class: "figures" },
