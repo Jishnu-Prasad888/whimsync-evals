@@ -138,12 +138,14 @@ bun run ui                                 # http://127.0.0.1:8765
 bun run eval -- runs list [--group baseline]
 ```
 
-In the UI, a run's **Overview** shows, for the tier you pick:
-- an **overall score** with a grade (Excellent 90%+, Good 75%+, Fair 60%+, Poor). It averages the quality metrics the run measured: text similarity, reading order, heading F1, table cells, numeric recall, required phrases, link recall, and the judge's overall score out of 5. The page lists which ones it used.
-- bars for the metrics that apply to this run, grouped as Text, Structure, Links, Gemini judge and Routing. Metrics a run didn't measure are left out. Routing is skipped for tiers that send every page to the VLM.
-- speed and cost per document.
+In the UI, each row on **Runs** shows a control strip: one patch per pipeline step (complexity, plan, figures, lanes, digital, paid, fallbacks, merge), darker for a higher score and hatched when the step wasn't scored, plus the run's cost per tier.
 
-The full metric table and the suite and tag breakdowns are under **Every metric** and **By suite and tag**. The other tabs list cases, routing mistakes and operational details.
+A run's page opens on **Pipeline**, which follows whimsync's parsing steps from top to bottom. Each step shows its score, what went wrong and the pages behind it (for example, pages the classifier missed, pages planned for the wrong engine, or LlamaParse pages that fell back to the VLM). Engines always have the same colour: cyan for native, magenta for LlamaParse, ochre for the Gemini VLM. Runs scored before the pipeline steps existed show hatched patches; press **Rescore** to compute them from the saved outputs (no API calls).
+
+The other tabs:
+- **Scores**: an overall score with a grade (Excellent 90%+, Good 75%+, Fair 60%+, Poor), averaged over the quality metrics the run measured, and the metrics grouped as Text, Structure, Links, Gemini judge and Routing. **Every metric** and **By suite and tag** have the full tables.
+- **Cost**: what the run cost, by engine and model, by tier and by document. Prices come from `extractor/pricing.toml`; a missing price is shown as *price missing*, never as $0, with the lines to add.
+- **Cases**, **Routing**, **Speed & tokens**, **Settings** and **Comments**.
 
 Open a unit to see the source page, the expected Markdown and each tier's output side by side. Each output can be shown raw, rendered, or as a diff. Below that are the judge's verdict and the per-page VLM trace.
 
@@ -170,12 +172,13 @@ bun run eval -- compare <runA> <runB> --tier max --scope verified
 
 Each run and tier gets its own column. A change beyond the tolerance is colored against the first column. The output lists every setting that differs (commit, model, prompt hashes, judge, dataset hashes), so you can tell whether a change came from the code or from the setup.
 
-In the UI: press **Compare with previous** on a run (on the Runs list or the run's page), or tick any runs on **Runs** and press **Compare**. On a run's page, **More** has Add to compare list, Compare its tiers and Rescore. The dashboard compares a **Before** and an **After** column (any run and tier; ⇄ swaps them) and shows:
-- a verdict (better, worse, mixed or no change) with counts. Judge changes under 0.3 are marked as likely noise, and small samples are flagged.
-- the overall score and headline metrics, each with its change;
-- **Improved** and **Got worse** lists. Click a metric to see which cases moved on it.
+In the UI: press **Compare with previous** on a run (on the Runs list or the run's page), or tick any runs on **Runs** and press **Compare**. On a run's page, **More** has Add to compare list, Compare its tiers and Rescore. The dashboard compares a **Before** and an **After** column (any run and tier; ⇄ swaps them). It puts the differences first:
+- a warning when the two runs scored different documents. By default only the documents in both are compared, with the per-page metrics re-averaged over them (marked •); a toggle compares everything.
+- a one-line verdict: the overall score before → after, and how many metrics got better, worse or stayed the same. Judge changes under 0.3 are marked as likely noise, and small samples are flagged.
+- the **pipeline**, step by step: both control strips aligned, with before → after and the change under each step.
+- **What moved**: Before | After | Change for each metric, grouped and sorted by size of change, with a bar to the right (better) or left (worse). Filter to changed, worse, better or all.
+- **By document**: each document's new value and change for every key metric. Open one to see both outputs side by side.
 - **What changed**: the extractor commits and files between the two images (read from the whimsync checkout), plus model, prompt, setting, judge, tier and dataset differences.
-- **Cases that moved**: the biggest per-case changes. Open one to see both outputs side by side.
 
 A typical before-and-after loop:
 1. Run the baseline and put it in a group: `run --label before --group exp1`.

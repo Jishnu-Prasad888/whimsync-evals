@@ -13,13 +13,15 @@ How the evaluation works (Docker boundary, artifacts, scoring, results) is in [f
 | `scoring.py` | Scores one (case, tier) output: units, links, routing, operational, fingerprint |
 | `deterministic.py` / `links.py` / `routing.py` | Pure scoring functions |
 | `judge.py` | Gemini judge: rubric, schema, page rendering, pacing, retries, saved requests |
+| `stages.py` | Scores each step of whimsync's parsing pipeline (complexity, plan, figures, lanes, digital, paid, fallbacks, merge) from the trace, and the one-value-per-step strip |
+| `costs.py` | Prices recorded usage at read time from `pricing.toml`: Gemini by model, LlamaParse per page, judge; flags missing prices |
 | `report.py` | Aggregation (all vs verified gold, by suite, by tag) and console table |
 | `metrics.py` | The metric catalog read by every view |
 | `store.py` | Results management for extractor and claims runs: list, rename, groups, comments, delete |
 | `compare.py` | Column-wise comparison with verdicts and settings that differ |
 | `synth/` | Synthetic templates, PDF rendering, OpenCV scan augmentation, link-case builder |
 | `jobs.py` | Job queue for the UI: runs `extractor-eval` commands one at a time in a child process, with persisted status and logs |
-| `web/server.py` + `web/manage_api.py` + `web/static/` | FastAPI JSON API (results; dataset, images, runs and jobs) and the single-page UI (`app.js` results, `manage.js` dataset/run/jobs/setup; no build step) |
+| `web/server.py` + `web/manage_api.py` + `web/static/` | FastAPI JSON API (results; dataset, images, runs and jobs) and the single-page UI (`app.js` results, `pipeline.js` pipeline and cost tabs, `compare.js` compare dashboard, `manage.js` dataset/run/jobs/setup; fonts self-hosted under `static/fonts`; no build step) |
 
 ## `claims/` (TypeScript, Bun)
 

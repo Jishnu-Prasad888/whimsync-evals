@@ -105,7 +105,7 @@ Quality is reported over **all** units and over **verified-gold** units separate
 | Start a run | New run in the sidebar (pick documents and versions, tiers, judge, name; image, model and groups under More settings) | `run --case … --tiers … --label … --group …` |
 | Resume or rescore a run | Run page → Resume / Rescore | `run --resume <run>`, `rescore <run>` |
 | Follow or cancel work | Jobs | `jobs list`, `jobs log <id>`, `jobs cancel <id>` |
-| Compare runs or tiers (dashboard: verdict, improvements, regressions, what changed) | Run → Compare with previous, or Runs → tick runs → Compare | `compare <runA> <runB> [--tier max] [--scope verified]` |
+| Compare runs or tiers (dashboard: verdict, pipeline step by step, what moved, by document, what changed) | Run → Compare with previous, or Runs → tick runs → Compare | `compare <runA> <runB> [--tier max] [--scope verified]` |
 | Rename, group, comment, delete | Runs list and run pages | `runs rename`, `runs group --add/--remove`, `runs group-rename`, `runs comment --case --unit --tier`, `runs delete` |
 
 **Typical loop with your own documents:**
