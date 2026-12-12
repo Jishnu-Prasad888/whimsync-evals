@@ -5,7 +5,8 @@ import type {
   ProposedMutation,
 } from "@whimsync/core";
 
-export type MutationAction = ProposedMutation["action"];
+/** `noop` is never proposed: it stands for a candidate the extractor left alone. */
+export type MutationAction = ProposedMutation["action"] | "noop";
 
 export interface ExpectedClaim {
   content: string;
@@ -194,17 +195,11 @@ export function scoreEvidence(
   result: CognitiveExtractionResult,
   rawText: string,
 ): { validity: number | null; claimsCovered: number | null } {
-  const validity = result.evidence.length
-    ? result.evidence.filter((e) => e.excerpt && rawText.includes(e.excerpt)).length /
-      result.evidence.length
-    : null;
-  const covered = new Set(
-    result.evidence
-      .filter((e) => e.excerpt && rawText.includes(e.excerpt))
-      .map((e) => e.claimTempId),
-  );
+  const isValid = (e: { excerpt: string }) => Boolean(e.excerpt) && rawText.includes(e.excerpt);
+  const evidence = result.claims.flatMap((c) => c.evidence);
+  const validity = evidence.length ? evidence.filter(isValid).length / evidence.length : null;
   const claimsCovered = result.claims.length
-    ? result.claims.filter((c) => covered.has(c.tempId)).length / result.claims.length
+    ? result.claims.filter((c) => c.evidence.some(isValid)).length / result.claims.length
     : null;
   return { validity, claimsCovered };
 }
@@ -217,13 +212,15 @@ export function scoreReferentialIntegrity(
   const tempIds = new Set(result.claims.map((c) => c.tempId));
   const candidates = new Set(candidateIds);
   const refs: boolean[] = [
-    ...result.evidence.map((e) => tempIds.has(e.claimTempId)),
     ...result.entityRelationships.map((e) => tempIds.has(e.sourceTempId)),
     ...result.memoryRelationships.flatMap((r) => [
       tempIds.has(r.sourceTempId),
       tempIds.has(r.targetIdOrTempId) || candidates.has(r.targetIdOrTempId),
     ]),
     ...result.mutations.map((m) => candidates.has(m.targetClaimId)),
+    ...result.mutations
+      .filter((m) => m.action === "update")
+      .map((m) => tempIds.has(m.replacementTempId ?? "")),
   ];
   if (!refs.length) return null;
   return refs.filter(Boolean).length / refs.length;

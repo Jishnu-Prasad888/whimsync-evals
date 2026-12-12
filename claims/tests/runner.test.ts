@@ -19,8 +19,16 @@ const episode: BenchEpisode = {
 
 const extraction = (content: string): CognitiveExtractionResult =>
   ({
-    claims: [{ tempId: "c1", content, kind: "preference", confidence: 1, categories: [] }],
-    evidence: [{ claimTempId: "c1", excerpt: "I like tea." }],
+    claims: [
+      {
+        tempId: "c1",
+        content,
+        kind: "preference",
+        confidence: 1,
+        categories: [],
+        evidence: [{ chunkIndex: 0, excerpt: "I like tea." }],
+      },
+    ],
     entityRelationships: [],
     memoryRelationships: [],
     mutations: [],

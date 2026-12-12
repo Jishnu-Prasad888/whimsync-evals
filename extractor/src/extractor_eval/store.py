@@ -19,7 +19,7 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import CLAIMS_RESULTS_DIR, RUNS_DIR, costs, stages
+from . import CLAIMS_RESULTS_DIR, RUNS_DIR, costs, dreaming, stages
 from .config import read_json, write_json
 
 CLAIMS_PREFIX = "claims:"
@@ -41,6 +41,18 @@ CLAIMS_HEADLINE = (
     "entity_f1",
     "mutation_accuracy",
     "noise_clean_rate",
+    "latency_p50_ms",
+)
+# claims/dream.ts results: claims files with `kind: "dreaming"`
+DREAMING_HEADLINE = (
+    "claim_f1",
+    "mutation_accuracy",
+    "filter_signal_recall",
+    "filter_noise_drop_rate",
+    "chunks_to_llm_rate",
+    "retrieval_target_recall",
+    "llm_calls_per_session",
+    "cost_usd_per_1k_sessions",
     "latency_p50_ms",
 )
 
@@ -147,9 +159,31 @@ def summary(run_id: str) -> dict:
     m, c = meta(run_id), comments(run_id)
     if kind_of(run_id) == "claims":
         data = read_json(results)
+        is_dream = data.get("kind") == "dreaming"
+        dream = data.get("dreaming") or {}
+        headline_keys = DREAMING_HEADLINE if is_dream else CLAIMS_HEADLINE
+        headline = {k: (data.get("summary", {}).get(k) or {}).get("mean") for k in headline_keys}
+        cost = None
+        if is_dream:
+            # Priced now from stored usage, so pricing.toml edits apply to every run.
+            cost = dreaming.run_cost(data)
+            per_session = cost["usd_per_session"]
+            headline["cost_usd_per_1k_sessions"] = (
+                None if per_session is None else per_session * 1000
+            )
         return {
             "id": run_id,
             "kind": "claims",
+            "suite": "dreaming" if is_dream else "claims",
+            "dreaming": {
+                "variant": dream.get("variant"),
+                "preset": dream.get("preset"),
+                "description": dream.get("description"),
+                "assignments": dream.get("assignments") or [],
+                "group": data.get("group"),
+            }
+            if is_dream
+            else None,
             "name": m["name"],
             "groups": m["groups"],
             "label": data.get("label"),
@@ -161,11 +195,8 @@ def summary(run_id: str) -> dict:
             "tiers": [],
             "cases": len(data.get("episodes") or {}),
             "runs": data.get("runs"),
-            "headline": {
-                "all": {
-                    k: (data.get("summary", {}).get(k) or {}).get("mean") for k in CLAIMS_HEADLINE
-                }
-            },
+            "headline": {"all": headline},
+            "cost": cost,
             "comments": len(c),
             "draft_gold": False,
         }
@@ -225,7 +256,10 @@ def list_runs(group: str | None = None, kind: str | None = None) -> list[dict]:
             continue  # unreadable or half-written run: skip, don't break the list
         if group and group not in record["groups"]:
             continue
-        if kind and record["kind"] != kind:
+        if kind == "dreaming":
+            if record.get("suite") != "dreaming":
+                continue
+        elif kind and record["kind"] != kind:
             continue
         runs.append(record)
     return sorted(runs, key=lambda r: r.get("created_at") or "", reverse=True)

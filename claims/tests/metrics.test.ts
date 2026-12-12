@@ -42,6 +42,8 @@ function result(overrides: Partial<CognitiveExtractionResult> = {}): CognitiveEx
         confidence: 1,
         categories: [],
         occurredAt: null,
+        forgetAfter: null,
+        evidence: [{ chunkIndex: 0, excerpt: "I moved from Pune to Berlin." }],
       },
       {
         tempId: "c2",
@@ -50,6 +52,8 @@ function result(overrides: Partial<CognitiveExtractionResult> = {}): CognitiveEx
         confidence: 1,
         categories: [],
         occurredAt: null,
+        forgetAfter: null,
+        evidence: [{ chunkIndex: 0, excerpt: "I love tea." }],
       },
       {
         tempId: "c3",
@@ -58,6 +62,8 @@ function result(overrides: Partial<CognitiveExtractionResult> = {}): CognitiveEx
         confidence: 1,
         categories: [],
         occurredAt: null,
+        forgetAfter: null,
+        evidence: [],
       },
     ],
     memoryRelationships: [],
@@ -75,13 +81,9 @@ function result(overrides: Partial<CognitiveExtractionResult> = {}): CognitiveEx
       {
         targetClaimId: CANDIDATE_ID,
         action: "update",
-        replacementContent: "User lives in Berlin.",
+        replacementTempId: "c1",
         reason: "",
       },
-    ],
-    evidence: [
-      { claimTempId: "c1", excerpt: "I moved from Pune to Berlin." },
-      { claimTempId: "c2", excerpt: "I love tea." },
     ],
     ...overrides,
   });
@@ -160,11 +162,13 @@ describe("bench metrics", () => {
 
   test("referential integrity flags dangling ids", () => {
     const r = result({
-      evidence: [{ claimTempId: "missing", excerpt: "x" }],
-      mutations: [{ targetClaimId: "not-a-candidate", action: "delete", reason: "" }],
+      mutations: [
+        { targetClaimId: "not-a-candidate", action: "delete", reason: "" },
+        { targetClaimId: CANDIDATE_ID, action: "update", replacementTempId: "gone", reason: "" },
+      ],
     });
-    // entity sourceTempId c1 resolves; evidence and mutation do not.
-    expect(scoreReferentialIntegrity(r, [CANDIDATE_ID])).toBeCloseTo(1 / 3);
+    // The entity's c1 and the second target resolve; the other target and replacement do not.
+    expect(scoreReferentialIntegrity(r, [CANDIDATE_ID])).toBeCloseTo(2 / 4);
   });
 
   test("scoreEpisode combines all metrics", () => {

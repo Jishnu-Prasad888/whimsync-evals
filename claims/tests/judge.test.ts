@@ -36,8 +36,8 @@ const result = (claims: string[], triples = 0): CognitiveExtractionResult =>
       kind: "preference",
       confidence: 1,
       categories: [],
+      evidence: [],
     })),
-    evidence: [],
     entityRelationships: Array.from({ length: triples }, (_, i) => ({
       sourceTempId: "c0",
       subject: "User",
@@ -159,6 +159,22 @@ describe("createClaimJudge", () => {
     expect(record.verdict).toBeNull();
     expect(record.error).toContain("labelled 0 of 1");
     expect(record.promptVersion).toBe(PROMPT_VERSION);
+  });
+});
+
+describe("judge usage", () => {
+  test("usage returned by the model is kept on the record", async () => {
+    const judge = createClaimJudge({
+      generate: async () => ({
+        text: JSON.stringify(compoundVerdict),
+        usage: { model: "m", calls: 1, inputTokens: 900, outputTokens: 120 },
+      }),
+      model: "m",
+      maxRetries: 0,
+    });
+    const record = await judge(episode, result(["User swapped coffee for green tea.", "x"], 2));
+    expect(record.usage?.inputTokens).toBe(900);
+    expect(record.verdict).not.toBeNull();
   });
 });
 

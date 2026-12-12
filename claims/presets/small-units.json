@@ -1,0 +1,9 @@
+{
+  "name": "small-units",
+  "description": "At most 10 kept chunks per consolidation call.",
+  "overrides": {
+    "context": {
+      "maxGroupChunks": 10
+    }
+  }
+}

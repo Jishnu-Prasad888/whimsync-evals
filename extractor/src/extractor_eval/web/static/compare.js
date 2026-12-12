@@ -329,6 +329,8 @@ const GROUP_TITLES = {
   routing: "Routing",
   operational: "Speed, tokens and cost",
   performance: "Speed (repeated parses)",
+  cost: "Cost",
+  tokens: "Tokens",
 };
 const GROUP_ORDER = Object.keys(GROUP_TITLES);
 
@@ -495,7 +497,7 @@ function diffTable(pr, filter, onFilter, recomputed) {
                   .sort((x, y) => weight(y) - weight(x))
                   .map((r) => {
                     const u = rowSpec(r.row).unit;
-                    const unit = u === "ms" ? "ms" : undefined;
+                    const unit = ["ms", "usd", "tokens", "count"].includes(u) ? u : undefined;
                     return h(
                       "tr",
                       { class: `dt-${r.verdict}` },
@@ -548,7 +550,12 @@ function perDocument(data, a, b, runIds, tiers, isClaims) {
     metrics.some((m) => (u.values[m] || [])[a] != null && (u.values[m] || [])[b] != null),
   );
   if (!units.length) return null;
-  const sOf = (m) => (isClaims ? { better: "higher", unit: "ratio" } : spec(m));
+  const sOf = (m) =>
+    m === "judge_issues"
+      ? { better: "lower", unit: "count" }
+      : isClaims
+        ? { better: "higher", unit: "ratio" }
+        : spec(m);
   const unitHref = (u) =>
     `#/compare/unit?ids=${enc(runIds.join(","))}&case=${enc(u.case)}&unit=${enc(u.unit)}&tiers=${enc(tiers)}`;
   const score = (u) =>
@@ -583,7 +590,13 @@ function perDocument(data, a, b, runIds, tiers, isClaims) {
             {},
             h("th", {}, isClaims ? "Episode" : "Document · unit"),
             metrics.map((m) =>
-              h("th", { class: "num", title: spec(m).description || "" }, spec(m).label),
+              m === "judge_issues"
+                ? h(
+                    "th",
+                    { class: "num", title: "Problems the LLM judge found (fewer is better)" },
+                    "judge issues",
+                  )
+                : h("th", { class: "num", title: spec(m).description || "" }, spec(m).label),
             ),
           ),
         ),
@@ -606,7 +619,7 @@ function perDocument(data, a, b, runIds, tiers, isClaims) {
                   const v = u.values[m] || [];
                   if (v[a] == null || v[b] == null) return h("td", { class: "num faint" }, "–");
                   const vd = verdict(m, v[a], v[b], sOf(m));
-                  const unit = isClaims ? "ratio" : undefined;
+                  const unit = m === "judge_issues" ? "count" : isClaims ? "ratio" : undefined;
                   return h(
                     "td",
                     {
@@ -725,10 +738,23 @@ async function viewCompare(params) {
       " vs ",
       h("a", { href: runLink(cols[b].run) }, cols[b].name),
       cols[b].tier ? ` (${cols[b].tier})` : "",
-      scope === "verified"
-        ? ". Quality metrics count only cases whose expected output has been reviewed."
-        : ". Includes cases with draft expected output.",
+      isClaims
+        ? "."
+        : scope === "verified"
+          ? ". Quality metrics count only cases whose expected output has been reviewed."
+          : ". Includes cases with draft expected output.",
     ),
+    data.suite === "dreaming"
+      ? h(
+          "p",
+          { class: "pair-meta muted small" },
+          h("b", {}, "Before: "),
+          h("code", {}, cols[a].description || "defaults"),
+          " · ",
+          h("b", {}, "After: "),
+          h("code", {}, cols[b].description || "defaults"),
+        )
+      : null,
   );
 
   if (a === b) {

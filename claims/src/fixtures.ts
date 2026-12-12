@@ -11,7 +11,11 @@ import type { BenchEpisode } from "./metrics";
 // Taken from whimsync core, so fixtures can only expect what the extractor
 // (and the claim_kind Postgres enum) can actually produce
 export { CLAIM_KINDS };
-export const MUTATION_ACTIONS = ProposedMutationSchema.shape.action.options;
+/**
+ * Core's actions plus `noop`: the extractor omits unchanged candidates, and a
+ * fixture says "this one must stay untouched" by expecting `noop`.
+ */
+export const MUTATION_ACTIONS = [...ProposedMutationSchema.shape.action.options, "noop"] as const;
 
 const isString = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 const isArray = Array.isArray;

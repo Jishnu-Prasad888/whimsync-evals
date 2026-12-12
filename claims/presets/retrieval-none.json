@@ -1,0 +1,9 @@
+{
+  "name": "retrieval-none",
+  "description": "No prior claims shown to the LLM (mutations impossible).",
+  "overrides": {
+    "retrieval": {
+      "topK": 0
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "baseline-no-filter",
+  "description": "Send every chunk straight to consolidation (threshold 0: Jev is not called).",
+  "overrides": {
+    "filter": {
+      "threshold": 0
+    }
+  }
+}

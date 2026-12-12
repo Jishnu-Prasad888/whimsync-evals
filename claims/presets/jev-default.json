@@ -1,0 +1,5 @@
+{
+  "name": "jev-default",
+  "description": "Core's defaults: Jev at 0.35, up to 25 chunks per call, hybrid+recent retrieval.",
+  "overrides": {}
+}

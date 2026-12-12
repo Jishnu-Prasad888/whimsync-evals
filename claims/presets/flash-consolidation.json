@@ -1,0 +1,9 @@
+{
+  "name": "flash-consolidation",
+  "description": "Consolidate with gemini-3.5-flash instead of Flash Lite.",
+  "overrides": {
+    "consolidation": {
+      "model": "gemini-3.5-flash"
+    }
+  }
+}

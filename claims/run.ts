@@ -104,7 +104,15 @@ function geminiJudge(model: string): JudgeModel {
       },
     });
     if (!response.text) throw new Error("Received empty text response from the judge.");
-    return response.text;
+    return {
+      text: response.text,
+      usage: {
+        model,
+        calls: 1,
+        inputTokens: response.usageMetadata?.promptTokenCount ?? 0,
+        outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+      },
+    };
   };
 }
 

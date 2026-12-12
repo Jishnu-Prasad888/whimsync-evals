@@ -7,10 +7,14 @@
       "!node_modules",
       "!parser",
       "!claims/results",
+      "!claims/.cache",
+      "!claims/fixtures/sessions/hf-*.json",
+      "!claims/fixtures/sessions/long-*.json",
       "!extractor/results",
       "!extractor/cases",
       "!extractor/.venv",
-      "!extractor/dataset.json"
+      "!extractor/dataset.json",
+      "!extractor/src/extractor_eval/web/static/vendor"
     ]
   },
   "formatter": {

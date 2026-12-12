@@ -1,0 +1,701 @@
+[
+  {
+    "id": "lme-6a1eabeb",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation",
+      "hf-min"
+    ],
+    "topic": "Running",
+    "chunks": [
+      {
+        "text": "I'm training for another charity 5K run coming up and I was wondering if you could give me some tips on how to improve my endurance. By the way, I'm hoping to beat my personal best time of 25:50 this time around.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User's personal best time in a charity 5K run is 25:50.",
+          "kind": "fact"
+        },
+        {
+          "content": "User is training for another charity 5K run.",
+          "kind": "goal"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-6a1eabeb-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "6a1eabeb (sessions 2023/05/25 (Thu) 20:21 -> 2023/05/27 (Sat) 10:20)"
+    }
+  },
+  {
+    "id": "lme-852ce960",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation",
+      "hf-min"
+    ],
+    "topic": "Buying a home",
+    "chunks": [
+      {
+        "text": "I'm planning to move into my new home soon and I need to set up cable and TV services. Can you recommend some providers in my area and their prices? By the way, I'm really looking forward to finally owning a home, it's been a long process, but it'll be worth it to have a backyard like the one I'll have - remember when I got pre-approved for $400,000 from Wells Fargo?",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User was pre-approved for $400,000 from Wells Fargo.",
+          "kind": "fact"
+        },
+        {
+          "content": "User is moving into a new home soon.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-852ce960-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "852ce960 (sessions 2023/08/11 (Fri) 05:59 -> 2023/11/30 (Thu) 12:13)"
+    }
+  },
+  {
+    "id": "lme-d7c942c3",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation",
+      "hf-min"
+    ],
+    "topic": "Groceries",
+    "chunks": [
+      {
+        "text": "By the way, I was just thinking, my mom is actually using the same grocery list app as me now, so we can easily share lists and keep track of what we need. Anyway, thanks for the fajita tips, I think I'm all set for tonight's dinner!",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User's mom now uses the same grocery list app as the user.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-d7c942c3-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "d7c942c3 (sessions 2023/03/11 (Sat) 09:37 -> 2023/04/30 (Sun) 16:28)"
+    }
+  },
+  {
+    "id": "lme-ce6d2d27",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation"
+    ],
+    "topic": "Cocktails",
+    "chunks": [
+      {
+        "text": "I'm looking for some inspiration for a new cocktail recipe. Do you have any ideas for a refreshing summer drink that incorporates tequila? By the way, I have a cocktail-making class on Fridays, so maybe something I can experiment with then.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User has a cocktail-making class on Fridays.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-ce6d2d27-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "ce6d2d27 (sessions 2023/06/16 (Fri) 18:41 -> 2023/06/30 (Fri) 12:19)"
+    }
+  },
+  {
+    "id": "lme-2698e78f",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation"
+    ],
+    "topic": "Planning and wellbeing",
+    "chunks": [
+      {
+        "text": "I see what you're doing here, but I think it's a bit too structured for me. I'd rather have some flexibility in my schedule. Can you help me come up with a more general plan to prioritize my tasks and set boundaries, rather than a strict schedule? And by the way, speaking of boundaries, I see Dr. Smith every week, and she's been helping me work on this stuff.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User sees their therapist Dr. Smith every week.",
+          "kind": "fact"
+        },
+        {
+          "content": "User prefers a flexible schedule over a strict one.",
+          "kind": "preference"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-2698e78f-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "2698e78f (sessions 2023/04/03 (Mon) 02:03 -> 2023/11/03 (Fri) 08:08)"
+    }
+  },
+  {
+    "id": "lme-6071bd76",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation"
+    ],
+    "topic": "Coffee",
+    "chunks": [
+      {
+        "text": "I'm thinking of trying out a new tea blend this weekend. Do you have any recommendations for a relaxing tea that's similar to chamomile? By the way, I'm planning to brew a fresh pot of coffee in the morning, and I'm feeling excited to use my new beans - I've got my French press ratio down to a science: 1 tablespoon of coffee for every 5 ounces of water.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User's French press ratio is 1 tablespoon of coffee per 5 ounces of water.",
+          "kind": "preference"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-6071bd76-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "6071bd76 (sessions 2023/02/11 (Sat) 17:37 -> 2023/06/30 (Fri) 11:33)"
+    }
+  },
+  {
+    "id": "lme-830ce83f",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation"
+    ],
+    "topic": "Travel ideas",
+    "chunks": [
+      {
+        "text": "Miami Beach sounds fun, but I've been there before. I'm thinking of somewhere more relaxed. My friend Rachel actually just moved back to the suburbs again, so I was thinking of somewhere not too far from a major city. Any suggestions?",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User's friend Rachel moved back to the suburbs.",
+          "kind": "fact"
+        },
+        {
+          "content": "User has been to Miami Beach before.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-830ce83f-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "830ce83f (sessions 2023/05/21 (Sun) 09:14 -> 2023/05/26 (Fri) 03:55)"
+    }
+  },
+  {
+    "id": "lme-c4ea545c",
+    "tags": [
+      "hf",
+      "longmemeval",
+      "retrieval",
+      "mutation"
+    ],
+    "topic": "Fitness",
+    "chunks": [
+      {
+        "text": "I'm trying to plan out my week ahead. Can you suggest some healthy dinner recipes I can meal prep on Sunday? By the way, I'm thinking of rewarding myself with a post-workout smoothie on Saturday, since I've been consistent with my gym routine - four times a week, actually.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "lme-6a1eabeb-prior",
+        "content": "User's personal best in a charity 5K run is 27:12.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-852ce960-prior",
+        "content": "User was pre-approved for a $350,000 mortgage from Wells Fargo.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-d7c942c3-prior",
+        "content": "User's mom still uses a paper grocery list.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-ce6d2d27-prior",
+        "content": "User has a cocktail-making class on Thursday.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-2698e78f-prior",
+        "content": "User sees their therapist Dr. Smith every two weeks.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-6071bd76-prior",
+        "content": "User's French press ratio is 1 tablespoon of coffee per 6 ounces of water.",
+        "kind": "preference",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-830ce83f-prior",
+        "content": "User's friend Rachel moved to Chicago.",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "id": "lme-c4ea545c-prior",
+        "content": "User goes to the gym on Tuesdays, Thursdays and Saturdays.",
+        "kind": "fact",
+        "ageDays": 30
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User goes to the gym four times a week.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "lme-c4ea545c-prior",
+          "action": "update"
+        }
+      ]
+    },
+    "source": {
+      "dataset": "xiaowu0162/longmemeval (longmemeval_oracle)",
+      "license": "MIT",
+      "ref": "c4ea545c (sessions 2023/06/01 (Thu) 00:10 -> 2023/08/15 (Tue) 10:57)"
+    }
+  }
+]

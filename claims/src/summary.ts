@@ -3,7 +3,7 @@
  * Claim/entity P/R/F1 are micro-averaged (pooled counts); ratios are macro means.
  * Judge metrics are pooled over the label counts of every judged episode.
  */
-import { catalogFor, formatValue } from "./catalog";
+import { CATALOG, catalogFor, formatValue, type MetricSpec } from "./catalog";
 import type { JudgeMetrics } from "./judge";
 import { type BenchEpisode, type EpisodeMetrics, mean, percentile, prf, std } from "./metrics";
 import type { EpisodeRun } from "./runner";
@@ -116,8 +116,12 @@ export function mutationConfusion(rows: EpisodeRun[]): Record<string, number> {
   return out;
 }
 
-export function formatSummary(combined: CombinedSummary, rows: EpisodeRun[]): string {
-  const specs = new Map(catalogFor(Object.keys(combined)).map((s) => [s.key, s]));
+export function formatSummary(
+  combined: CombinedSummary,
+  rows: EpisodeRun[],
+  catalog: MetricSpec[] = CATALOG,
+): string {
+  const specs = new Map(catalogFor(Object.keys(combined), catalog).map((s) => [s.key, s]));
   const keys = [...specs.keys()].filter((k) => k in combined);
   const width = Math.max(6, ...keys.map((k) => k.length));
   const lines = [

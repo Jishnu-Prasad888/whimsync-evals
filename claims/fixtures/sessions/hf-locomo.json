@@ -1,0 +1,1320 @@
+[
+  {
+    "id": "locomo-conv-26-s1-t12",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "hf-min"
+    ],
+    "topic": "Caroline and Melanie catch up",
+    "chunks": [
+      {
+        "text": "Caroline: Thanks, Melanie! That's really sweet. Is this your own painting?",
+        "signal": false
+      },
+      {
+        "text": "Melanie: Yeah, I painted that lake sunrise last year! It's special to me.",
+        "signal": true
+      },
+      {
+        "text": "Caroline: Wow, Melanie! The colors really blend nicely. Painting looks like a great outlet for expressing yourself.",
+        "signal": false
+      },
+      {
+        "text": "Melanie: Thanks, Caroline! Painting's a fun way to express my feelings and get creative. It's a great way to relax after a long day.",
+        "signal": true
+      },
+      {
+        "text": "Caroline: Totally agree, Mel. Relaxing and expressing ourselves is key. Well, I'm off to go do some research.",
+        "signal": false
+      },
+      {
+        "text": "Melanie: Yep, Caroline. Taking care of ourselves is vital. I'm off to go swimming with the kids. Talk to you soon!",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-26-x0",
+        "content": "Gina lost her job at Door Dash during the month of the conversation.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-26-x1",
+        "content": "Gina used to compete in dance competitions and shows, winning first place in a regional competition at the age of fifteen.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-26-x2",
+        "content": "Gina's favorite dance style is contemporary.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-26-x3",
+        "content": "Jon lost his job as a banker the day before the conversation.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Melanie painted a lake sunrise last year which holds special meaning to her.",
+          "kind": "fact"
+        },
+        {
+          "content": "Painting is a fun way for Melanie to express her feelings and get creative, helping her relax after a long day.",
+          "kind": "fact"
+        },
+        {
+          "content": "Melanie is going swimming with the kids after the conversation.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-26 session_1 turns D1:13..D1:18"
+    }
+  },
+  {
+    "id": "locomo-conv-41-s17-t10",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent",
+      "hf-min"
+    ],
+    "topic": "John and Maria catch up",
+    "chunks": [
+      {
+        "text": "John: We're considering adopting a rescue dog - for love and to teach our kids responsibility and compassion.",
+        "signal": true
+      },
+      {
+        "text": "Maria: John, that's such a great idea! It gives the pup a loving home and teaches your kids important values. If you need any help, let me know! I just started volunteering at a local dog shelter once a month.",
+        "signal": true
+      },
+      {
+        "text": "John: Thanks for the offer, Maria! It's so awesome to have friends like you. If we need help, we'll let you know. Appreciate it!",
+        "signal": false
+      },
+      {
+        "text": "Maria: Sure thing, John. Let me know if you need any help.",
+        "signal": false
+      },
+      {
+        "text": "John: Sure thing, Maria. Thanks for the support! It means a lot to me.",
+        "signal": false
+      },
+      {
+        "text": "Maria: No worries, John. I'm here for you. Take care!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-41-p0",
+        "content": "John believes in making a positive impact and appreciates reminders to cherish life.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p1",
+        "content": "Maria is busy at the shelter preparing for a fundraiser to cover basic needs for the homeless.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p2",
+        "content": "Maria shared a poster for a chili cook-off at the fundraiser with John.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p3",
+        "content": "Maria asked John for help in spreading the word about the charity fundraiser.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p4",
+        "content": "Maria values and appreciates John's assistance with the charity fundraiser.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p5",
+        "content": "Maria finds working with passionate people like John motivating.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p6",
+        "content": "Maria believes that moments like the shared photo bring peace and appreciation for life.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-p7",
+        "content": "Maria finds reminders about positive impacts motivating to continue making a difference.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 9
+      },
+      {
+        "id": "locomo-conv-41-x0",
+        "content": "Nate won his first video game tournament playing a team shooter game called Counter-Strike: Global Offensive.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-41-x1",
+        "content": "Nate's main hobbies are playing video games and watching movies.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-41-x2",
+        "content": "Nate enjoys action and sci-fi movies for their cool effects.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-41-x3",
+        "content": "Joanna has been working on a project recently.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "John is considering adopting a rescue dog to give it a loving home and teach his kids responsibility and compassion.",
+          "kind": "fact"
+        },
+        {
+          "content": "Maria started volunteering at a local dog shelter once a month, showing her compassion towards animals and her willingness to help.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-41 session_17 turns D17:11..D17:16"
+    }
+  },
+  {
+    "id": "locomo-conv-42-s8-t16",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent",
+      "hf-min"
+    ],
+    "topic": "Joanna and Nate catch up",
+    "chunks": [
+      {
+        "text": "Nate: Thanks! It's dairy-free and so easy. Wanna get the recipe?",
+        "signal": false
+      },
+      {
+        "text": "Joanna: Sure! I'm lactose intolerant, so I'll just need the dairy-free recipe! ",
+        "signal": true
+      },
+      {
+        "text": "Nate: No prob. I made it with coconut milk, vanilla extract, sugar, and a pinch of salt. After chilling it in the fridge, I put it in the ice cream maker and froze it until it was scoopable.",
+        "signal": true
+      },
+      {
+        "text": "Joanna: Wow, sounds delicious! I'm going to try making it tonight! Thank you for sharing the recipe!",
+        "signal": true
+      },
+      {
+        "text": "Nate: Hey Joanna, glad I could help. Let me know how it turns out!",
+        "signal": false
+      },
+      {
+        "text": "Joanna: Got it, Nate. I'll definitely let you know how it turns out. Thanks for sharing the recipe!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-42-p0",
+        "content": "Nate is participating in a video game tournament that he finds intense.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 24
+      },
+      {
+        "id": "locomo-conv-42-p1",
+        "content": "Joanna auditioned for a writing gig and had mixed emotions about it - excited but also anxious.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 24
+      },
+      {
+        "id": "locomo-conv-42-p2",
+        "content": "Joanna has a lot of books that she uses for writing inspiration.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 24
+      },
+      {
+        "id": "locomo-conv-42-p3",
+        "content": "Joanna's advice for someone pursuing writing includes reading lots, trying different genres, building a solid understanding of literature, and not being afraid to write and share.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 24
+      },
+      {
+        "id": "locomo-conv-42-p4",
+        "content": "Nate dyed his hair a bright and bold color last week to stand out.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 2
+      },
+      {
+        "id": "locomo-conv-42-p5",
+        "content": "Joanna finds Nate's boldness inspiring and relates it to a gorgeous sunset she saw while hiking.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 2
+      },
+      {
+        "id": "locomo-conv-42-p6",
+        "content": "Joanna is currently consumed by her writing and is hoping for good news soon.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 2
+      },
+      {
+        "id": "locomo-conv-42-p7",
+        "content": "Joanna appreciates Nate's support for her writing projects.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 2
+      },
+      {
+        "id": "locomo-conv-42-x0",
+        "content": "John signed with the Minnesota Wolves for the upcoming season as a shooting guard.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-42-x1",
+        "content": "John's goal for the season is to improve his shooting percentage.",
+        "kind": "goal",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-42-x2",
+        "content": "John found fitting into the new team's style of play a challenge during pre-season.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-42-x3",
+        "content": "Tim is working on a Harry Potter fan project and discussing collaborations for it.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Nate makes dairy-free ice cream using coconut milk, vanilla extract, sugar, and a pinch of salt.",
+          "kind": "fact"
+        },
+        {
+          "content": "Joanna is lactose intolerant.",
+          "kind": "fact"
+        },
+        {
+          "content": "Joanna is interested in trying Nate's dairy-free ice cream recipe made with coconut milk, vanilla extract, sugar, and salt.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-42 session_8 turns D8:17..D8:22"
+    }
+  },
+  {
+    "id": "locomo-conv-43-s4-t0",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "Tim and John catch up",
+    "chunks": [
+      {
+        "text": "Tim: Hey John! How've you been? Something awesome happened - I'm writing articles about fantasy novels for an online mag. It's so rewarding!",
+        "signal": true
+      },
+      {
+        "text": "John: Hey Tim! Congrats on the opportunity to write about what you're into! How did it happen?",
+        "signal": false
+      },
+      {
+        "text": "Tim: Thanks! I found this opportunity on a fantasy lit forum and thought it'd be perfect since I love fantasy. I shared my ideas with the magazine and they liked them! It's been awesome to spread my love of fantasy.",
+        "signal": true
+      },
+      {
+        "text": "John: Congratulations! That's awesome. What kind of articles have you been writing?",
+        "signal": false
+      },
+      {
+        "text": "Tim: Thanks! I've been writing about different fantasy novels, studying characters, themes, and making book recommendations.",
+        "signal": true
+      },
+      {
+        "text": "John: Awesome! Must be so rewarding to delve into your books and chat about them. Do you have any favorite books you love writing about?",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-43-p0",
+        "content": "John scored 40 points in a game last week, his highest ever.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p1",
+        "content": "John celebrated with his teammates at a restaurant after winning a tough game.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p2",
+        "content": "John has signed a deal with Nike for a basketball shoe and gear, and is in talks with Gatorade for a potential sponsorship.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p3",
+        "content": "John mentioned exploring endorsements and used his contacts in the basketball industry and marketing skills to make connections.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p4",
+        "content": "John's game next month is in Seattle, a city he loves for its energy, diversity, food, and fan support.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p5",
+        "content": "John started surfing five years ago and loves the connection to nature it provides.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p6",
+        "content": "Tim had a nice chat with a Harry Potter fan in California last week.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-p7",
+        "content": "Tim finds bliss in reading a great fantasy book to escape and feel free.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 17
+      },
+      {
+        "id": "locomo-conv-43-x0",
+        "content": "Audrey got new collars and tags for her dogs.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-43-x1",
+        "content": "Audrey has had her dogs named Pepper, Precious, and Panda for 3 years.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-43-x2",
+        "content": "Audrey's dogs are city dogs and they love exploring new parks and trails.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-43-x3",
+        "content": "Andrew started a new job as a Financial Analyst last week.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Tim is currently writing articles about fantasy novels for an online magazine.",
+          "kind": "fact"
+        },
+        {
+          "content": "Tim found the opportunity to write about fantasy novels on a fantasy literature forum.",
+          "kind": "fact"
+        },
+        {
+          "content": "Tim's articles focus on studying characters, themes, and making book recommendations of different fantasy novels.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-43 session_4 turns D4:1..D4:6"
+    }
+  },
+  {
+    "id": "locomo-conv-44-s24-t16",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "Audrey and Andrew catch up",
+    "chunks": [
+      {
+        "text": "Audrey: That sounds like a great getaway from the city tho! I'm hoping we can find something just as nice for our hike.",
+        "signal": false
+      },
+      {
+        "text": "Andrew: Well if that's what you want, then let's find something just as nice for our hike.",
+        "signal": false
+      },
+      {
+        "text": "Audrey: Yep! I'll do some research and see if I can find an awesome place like that.",
+        "signal": true
+      },
+      {
+        "text": "Andrew: Awesome! I really appreciate your effort! Let's see if there's somewhere like that.",
+        "signal": false
+      },
+      {
+        "text": "Audrey: You just wait. I'm gonna find the best spot for the hike. Haha.",
+        "signal": false
+      },
+      {
+        "text": "Andrew: Haha, I can't wait!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-44-p0",
+        "content": "Andrew recommended a new spot with a sick view and vibe that just opened recently.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p1",
+        "content": "Andrew's pup Toby is a German Shepherd who loves cute sweaters.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p2",
+        "content": "Andrew's dog got excited and chased a squirrel at the dog park, which was hilarious.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p3",
+        "content": "Audrey made goodies recently to thank her neighbors for their pup-friendly homes.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p4",
+        "content": "Audrey's dogs love running around the park, but dislike snow and prefer sunny days in the grass.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p5",
+        "content": "Audrey has a tattoo of her four dogs and mentioned going to the tattoo parlor to get more drawings on it.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p6",
+        "content": "Audrey's dogs go crazy for Fetch and Frisbee at the park and love meeting other pups.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-p7",
+        "content": "Audrey enjoys moments with her dogs in nature as they are chill and happy companions for exploring the outdoors.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-44-x0",
+        "content": "John signed up for a programming class to refresh his skills in HTML and CSS.",
+        "kind": "decision",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-44-x1",
+        "content": "John suggested the idea of developing mobile applications together in the future.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-44-x2",
+        "content": "John showed interest in VR gaming and agreed to try it with James next Saturday.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-44-x3",
+        "content": "James tried programming in college and now it's a big part of his life.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Audrey is researching to find an awesome spot for the upcoming hike.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-44 session_24 turns D24:17..D24:22"
+    }
+  },
+  {
+    "id": "locomo-conv-47-s30-t13",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "James and John catch up",
+    "chunks": [
+      {
+        "text": "John: I'm hooked on this great game called FIFA 23. This is a great football game with the ability to play online with other players from all over the world! Enjoy!",
+        "signal": true
+      },
+      {
+        "text": "James: Wow, that sounds awesome! I just wanted to try a new gaming genre, so why not try the sports genre.",
+        "signal": true
+      },
+      {
+        "text": "John: You need to practice a little first, and then we can play together.",
+        "signal": false
+      },
+      {
+        "text": "James: Great idea! I hope it's easy to control.",
+        "signal": false
+      },
+      {
+        "text": "John: Not at all, all you need is a gamepad and a sense of timing.",
+        "signal": true
+      },
+      {
+        "text": "James: Great! Well, I'll go train!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-47-p0",
+        "content": "John advises James about the game Cyberpunk 2077, highlighting the significance of making the right choices in the game.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-47-p1",
+        "content": "John reminds James about the importance of choices in dialogues with characters in Cyberpunk 2077.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-47-p2",
+        "content": "John organized a gaming tournament with his friends, playing Fortnite, Overwatch, and Apex Legends, to raise funds for a children's hospital.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-47-p3",
+        "content": "John and his friends raised a decent amount of money for the children's hospital through the gaming tournament.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-47-p4",
+        "content": "John's gaming pals helped him in organizing the tournament and playing games to raise money.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-47-p5",
+        "content": "John got a great shot at the tournament, capturing the hyped atmosphere while playing for a good cause.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-47-p6",
+        "content": "James decided to move in with Samantha into an apartment not far from McGee's bar.",
+        "kind": "decision",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-47-p7",
+        "content": "McGee's bar was one of the criteria for James and Samantha's choice of apartment.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-47-x0",
+        "content": "Deborah finished an electrical engineering project last week.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-47-x1",
+        "content": "Deborah visited her mother's old house last week which holds special memories as her mother passed away a few years ago.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-47-x2",
+        "content": "Deborah has a photo with her mother, which is their last photo together.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-47-x3",
+        "content": "Deborah's mother had a special bench near the window in her house where she used to sit every morning to take in the view.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "James is interested in trying out a new gaming genre and mentioned considering the sports genre.",
+          "kind": "fact"
+        },
+        {
+          "content": "John is currently hooked on playing FIFA 23, a football game that allows playing online with players worldwide.",
+          "kind": "fact"
+        },
+        {
+          "content": "John suggests that playing FIFA 23 only requires a gamepad and a sense of timing.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-47 session_30 turns D30:14..D30:19"
+    }
+  },
+  {
+    "id": "locomo-conv-48-s11-t8",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "Deborah and Jolene catch up",
+    "chunks": [
+      {
+        "text": "Jolene: I love listening to Nils Frahm and Olafur Arnalds during my practice. Their music is so calming and puts me in a different headspace. Do you have any recommendations for other similar artists or tracks I should check out?",
+        "signal": true
+      },
+      {
+        "text": "Deborah: Also, I'm listening to an album called 'Sleep,' which is great for meditation and deep relaxation. Hope you find it as calming as I do!",
+        "signal": true
+      },
+      {
+        "text": "Jolene: Thanks for the tips, Deborah! I'm gonna check them out. It's always good to have some new tunes for yoga!",
+        "signal": false
+      },
+      {
+        "text": "Deborah:  Let me know your thoughts on the albums!",
+        "signal": false
+      },
+      {
+        "text": "Jolene: See you!",
+        "signal": false
+      },
+      {
+        "text": "Deborah: Take care and keep up the good work!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-48-p0",
+        "content": "Deborah is aware of the Eisenhower Matrix for organizing and prioritizing tasks based on urgency and importance.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p1",
+        "content": "Deborah recently sat by the sea with Anna, watching the sunset and talking about inspiring each other.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p2",
+        "content": "Jolene finds it difficult to manage time and stay organized during exams and deadlines.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p3",
+        "content": "Jolene uses the Pomodoro Technique - 25 minutes work, 5-minute break - to avoid burnout.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p4",
+        "content": "Jolene struggles to prioritize tasks even with the Pomodoro Technique.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p5",
+        "content": "Jolene finds daily schedules or to-do lists overwhelming when dealing with a big stack of tasks.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p6",
+        "content": "Jolene is interested in learning about new time management methods like the Eisenhower Matrix shared by Deborah.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-p7",
+        "content": "Jolene is planning on learning to surf, has been gathering information, and got a beginners' guide to surfing.",
+        "kind": "goal",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-48-x0",
+        "content": "Sam went hiking with his dad when he was ten, which was a special and fun memory for them.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-48-x1",
+        "content": "Sam is considering trying painting as a new hobby.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-48-x2",
+        "content": "Sam has not tried painting yet but is keen to give it a go as a way to chill and get creative.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-48-x3",
+        "content": "Evan has a new Prius after his old one broke down, which he got repaired and sold.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Jolene loves listening to Nils Frahm and Olafur Arnalds during her practice as their music is calming and puts her in a different headspace.",
+          "kind": "preference"
+        },
+        {
+          "content": "Deborah is listening to an album called 'Sleep' which is great for meditation and deep relaxation.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-48 session_11 turns D11:9..D11:14"
+    }
+  },
+  {
+    "id": "locomo-conv-49-s10-t8",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "Evan and Sam catch up",
+    "chunks": [
+      {
+        "text": "Evan: Hey Sam, painting is super chill for calming down. Wanna give it a try? I can help you get started and recommend some supplies if you're interested. Let me know!",
+        "signal": true
+      },
+      {
+        "text": "Sam: Sounds great, Evan! I want to give it a go and see if it relaxes me. Can you suggest some basic supplies for me to get started?",
+        "signal": false
+      },
+      {
+        "text": "Evan: Yep, painting is awesome! Get some acrylic paints, brushes, a canvas/paper, and a palette to mix colors. I can give you some recommendations if you want. Just let me know when you're ready and we can plan a painting session!",
+        "signal": true
+      },
+      {
+        "text": "Sam: Sounds great, Evan! Can you help me pick out the stuff? Let's plan a painting session soon. I'm really excited!",
+        "signal": false
+      },
+      {
+        "text": "Evan: Yeah, Sam - let's do it! Let's get everything ready and paint next Saturday. Can't wait!",
+        "signal": true
+      },
+      {
+        "text": "Sam: Sounds good, Evan! Can't wait to paint with you next Saturday. It'll be a fun and creative activity.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-49-p0",
+        "content": "Sam loves exploring nature and mentioned an interest in going on hikes.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p1",
+        "content": "Sam expressed an interest in going on a road trip and mentioned working on becoming healthier.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p2",
+        "content": "Evan twisted his knee last Friday and is finding it tough to stay consistent with his usual fitness routine.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p3",
+        "content": "Evan is considering physical therapy for his knee and in the meantime is keeping it low-key and swimming to stay active.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p4",
+        "content": "Evan took a road trip to the Rocky Mountains last month and found the scenery stunning and nature calming.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p5",
+        "content": "Evan recommended going for hikes to Sam as a calming and fun activity in nature.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p6",
+        "content": "Evan shared a picture from his road trip to the Rocky Mountains with stunning views.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-p7",
+        "content": "Evan recommended a nearby lake for Sam to explore with many trails nearby.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 15
+      },
+      {
+        "id": "locomo-conv-49-x0",
+        "content": "Calvin recently had a big life change and now has a new mansion.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-49-x1",
+        "content": "Calvin is excited to learn about Japanese culture and is heading to Japan next month.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-49-x2",
+        "content": "Calvin has never been to Japan before but is fascinated by the traditions and culture.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-49-x3",
+        "content": "Calvin's agent found him an awesome place to stay in Japan.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Evan is willing to help Sam get started with painting by recommending supplies and planning a painting session.",
+          "kind": "goal"
+        },
+        {
+          "content": "Evan suggests acrylic paints, brushes, a canvas/paper, and a palette as basic supplies to start painting.",
+          "kind": "fact"
+        },
+        {
+          "content": "Evan plans a painting session with Sam for next Saturday.",
+          "kind": "goal"
+        },
+        {
+          "content": "Sam plans a painting session with Evan for next Saturday.",
+          "kind": "goal"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-49 session_10 turns D10:9..D10:14"
+    }
+  },
+  {
+    "id": "locomo-conv-50-s3-t0",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "Calvin and Dave catch up",
+    "chunks": [
+      {
+        "text": "Calvin: Hey Dave! Long time no see. I just went to an awesome music thingy in Tokyo - so cool!",
+        "signal": false
+      },
+      {
+        "text": "Dave: Hey Calvin! Great to hear from you. How was the music thingy in Tokyo? See any cool bands?",
+        "signal": false
+      },
+      {
+        "text": "Calvin: Hey Dave! The festival in Tokyo was awesome! Didn't see any bands, but met lots of talented artists and industry people. Totally enriching!",
+        "signal": true
+      },
+      {
+        "text": "Dave: Wow, Calvin, sounds great! What did you learn from it?",
+        "signal": false
+      },
+      {
+        "text": "Calvin: I learned a lot and got some great advice from professionals in the music industry. It was inspiring!",
+        "signal": false
+      },
+      {
+        "text": "Dave: Wow, Calvin! Bet that was inspiring being surrounded by professionals. Did you get any advice from them?",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-50-p0",
+        "content": "Dave attended an awesome car event recently where he saw many classic cars and spoke with the owners.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 28
+      },
+      {
+        "id": "locomo-conv-50-p1",
+        "content": "Dave spends lots of time at a beautiful calming park.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 28
+      },
+      {
+        "id": "locomo-conv-50-p2",
+        "content": "Calvin recently got a new car which is a luxury car and a dream come true for him.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 25
+      },
+      {
+        "id": "locomo-conv-50-p3",
+        "content": "Calvin's new car gives him an adrenaline rush every time he steps into it.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 25
+      },
+      {
+        "id": "locomo-conv-50-p4",
+        "content": "Calvin wrote some new tunes and had studio sessions last week, excited to collaborate and share the music.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 25
+      },
+      {
+        "id": "locomo-conv-50-p5",
+        "content": "Dave attended a music festival in Boston last weekend and enjoyed listening to many cool bands.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 25
+      },
+      {
+        "id": "locomo-conv-50-p6",
+        "content": "Dave's favorite band from the music festival was Aerosmith, and he found their performance incredible.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 25
+      },
+      {
+        "id": "locomo-conv-50-p7",
+        "content": "Dave didn't get a chance to hang out with Aerosmith after the show but was content with seeing them live.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 25
+      },
+      {
+        "id": "locomo-conv-50-x0",
+        "content": "Caroline attended an LGBTQ support group recently and found the transgender stories inspiring.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-50-x1",
+        "content": "The support group has made Caroline feel accepted and given her courage to embrace herself.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-50-x2",
+        "content": "Caroline is planning to continue her education and explore career options in counseling or mental health to support those with similar issues.",
+        "kind": "goal",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-50-x3",
+        "content": "Melanie is currently managing kids and work and finds it overwhelming.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Calvin recently attended a music festival in Tokyo where he met talented artists and industry professionals.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-50 session_3 turns D3:1..D3:6"
+    }
+  },
+  {
+    "id": "locomo-conv-26-s5-t10",
+    "tags": [
+      "hf",
+      "locomo",
+      "filter",
+      "recent"
+    ],
+    "topic": "Caroline and Melanie catch up",
+    "chunks": [
+      {
+        "text": "Caroline: Wow, Mel, I'm so stoked for you that art is helping you express yourself and bring you joy! Keep it up!",
+        "signal": false
+      },
+      {
+        "text": "Melanie: Thanks, Caroline! I'm excited to see where pottery takes me. Anything coming up you're looking forward to?",
+        "signal": false
+      },
+      {
+        "text": "Caroline: Thanks Mel! I'm going to a transgender conference this month. I'm so excited to meet other people in the community and learn more about advocacy. It's gonna be great!",
+        "signal": true
+      },
+      {
+        "text": "Melanie: Sounds awesome, Caroline! Have a great time and learn a lot. Have fun!",
+        "signal": false
+      },
+      {
+        "text": "Caroline: Cool, thanks Mel! Can't wait. I'll keep ya posted. Bye!",
+        "signal": false
+      },
+      {
+        "text": "Melanie: Bye, Caroline! Can't wait to hear about it. Have fun and stay safe!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "locomo-conv-26-p0",
+        "content": "Melanie cherishes time with family and feels most alive and happy during those moments.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 24
+      },
+      {
+        "id": "locomo-conv-26-p1",
+        "content": "Caroline received a special necklace as a gift from her grandmother in Sweden, symbolizing love, faith, and strength.",
+        "kind": "preference",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-p2",
+        "content": "Caroline treasures a hand-painted bowl made by a friend for her 18th birthday, which reminds her of art and self-expression.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-p3",
+        "content": "Caroline is considering a career in counseling and mental health, particularly working with trans people to help them accept themselves and support their mental health.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-p4",
+        "content": "Caroline attended an LGBTQ+ counseling workshop focused on therapeutic methods and supporting trans individuals, finding it enlightening and inspiring.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-p5",
+        "content": "Caroline's motivation to pursue counseling comes from her own journey, the support she received, and the positive impact counseling had on her life.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-p6",
+        "content": "Melanie went camping with her family in the mountains last week and had a great time exploring nature, roasting marshmallows, and hiking.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-p7",
+        "content": "Melanie values family time and finds it to be special and important.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 6
+      },
+      {
+        "id": "locomo-conv-26-x0",
+        "content": "Gina lost her job at Door Dash during the month of the conversation.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-26-x1",
+        "content": "Gina used to compete in dance competitions and shows, winning first place in a regional competition at the age of fifteen.",
+        "kind": "fact",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-26-x2",
+        "content": "Gina's favorite dance style is contemporary.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "locomo-conv-26-x3",
+        "content": "Jon lost his job as a banker the day before the conversation.",
+        "kind": "fact",
+        "ageDays": 60
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Caroline is looking forward to attending a transgender conference this month to meet others in the community and learn about advocacy.",
+          "kind": "goal"
+        }
+      ],
+      "mutations": []
+    },
+    "source": {
+      "dataset": "snap-research/locomo",
+      "license": "CC BY-NC 4.0",
+      "ref": "conv-26 session_5 turns D5:11..D5:16"
+    }
+  }
+]

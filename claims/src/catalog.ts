@@ -132,9 +132,9 @@ export function tagSpec(tag: string): MetricSpec {
 export const TAG_KEY = /^tag:(.+):claim_f1$/;
 
 /** Catalog covering the given summary keys: static specs plus tag slices, in display order. */
-export function catalogFor(keys: Iterable<string>): MetricSpec[] {
+export function catalogFor(keys: Iterable<string>, base: MetricSpec[] = CATALOG): MetricSpec[] {
   const tags = [...keys].map((k) => TAG_KEY.exec(k)?.[1]).filter((t): t is string => !!t);
-  return [...CATALOG, ...[...new Set(tags)].sort().map(tagSpec)];
+  return [...base, ...[...new Set(tags)].sort().map(tagSpec)];
 }
 
 export function formatValue(spec: MetricSpec | undefined, value: number | null): string {

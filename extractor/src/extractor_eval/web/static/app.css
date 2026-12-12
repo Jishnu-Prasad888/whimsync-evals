@@ -3571,3 +3571,351 @@ td.cell-worse {
   gap: 6px;
   margin: 10px 0 0;
 }
+
+/* ---------- dreaming ---------- */
+.dream-presets {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.dream-field {
+  border-left: 3px solid transparent;
+  padding-left: 8px;
+}
+.dream-field.changed {
+  border-left-color: var(--accent);
+}
+.dream-field-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dream-field-head .field-label {
+  margin: 0;
+}
+.dream-field-head label {
+  margin-left: auto;
+}
+.dream-variants {
+  max-height: 220px;
+  overflow: auto;
+}
+.dream-chunks {
+  display: grid;
+  gap: 6px;
+}
+.dream-chunk {
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+.dream-chunk-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.dream-chunk.kept {
+  border-left-color: var(--good);
+}
+.dream-chunk.dropped {
+  border-left-color: var(--muted);
+  opacity: 0.75;
+}
+.dream-chunk.lost {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+}
+.dream-chunk.leaked {
+  border-left-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+/* ---------- dreaming: pipeline diagram, step cards, prices ---------- */
+.mermaid-host {
+  overflow-x: auto;
+  min-height: 90px;
+  display: flex;
+  justify-content: center;
+}
+.mermaid-host svg {
+  max-width: 100%;
+  height: auto;
+}
+.pipeline-card .section-head {
+  margin-bottom: 6px;
+}
+.page-head + .pipeline-card {
+  margin-bottom: 20px;
+}
+.dream-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+.dream-toolbar .field.inline {
+  display: grid;
+  gap: 4px;
+  min-width: 220px;
+}
+.dream-toolbar .preset-compare {
+  flex-basis: 100%;
+}
+.switch-row.compact {
+  align-self: end;
+}
+.dream-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.step-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.step-card.emph {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.step-card h3 {
+  margin: 0;
+}
+.step-help {
+  margin: -6px 0 0;
+}
+.step-card .seg {
+  flex-wrap: wrap;
+  background: var(--surface);
+}
+.step-card input[type="text"] {
+  width: 100%;
+}
+.stack.tight {
+  gap: 8px;
+}
+.step-advanced summary .badge,
+.preset-compare summary .badge {
+  margin-left: 8px;
+}
+.step-advanced .dream-field {
+  margin-top: 10px;
+}
+.seg.multi button.on {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.inline-add {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.inline-add input {
+  flex: 1;
+}
+button.linkish {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.dream-field-head .linkish:first-of-type {
+  margin-left: auto;
+}
+.chip.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.session-sets {
+  flex-wrap: wrap;
+}
+.session-sets .count {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+  font-weight: 500;
+}
+.session-sets .rec {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--good);
+  font-weight: 600;
+}
+.dream-math,
+.dream-estimate {
+  margin: 4px 0;
+}
+.detail-top {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.dream-config-cell code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dream-config-cell {
+  min-width: 130px;
+  max-width: 165px;
+}
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+.cost-cell {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.cost-cell b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.token-table td,
+.token-table th {
+  font-variant-numeric: tabular-nums;
+}
+.token-table .total-row td {
+  border-top: 1px solid var(--border);
+}
+.price-table input[type="text"] {
+  width: 100%;
+  min-width: 220px;
+}
+.price-table input[type="number"] {
+  width: 110px;
+  text-align: right;
+}
+.price-missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.price-actions {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 1100px) {
+  .dream-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- judge findings ---------- */
+.jf-card {
+  margin-bottom: 14px;
+}
+.jf {
+  display: grid;
+  gap: 14px;
+}
+.jf-summary {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-2);
+}
+.jf-group {
+  display: grid;
+  gap: 6px;
+}
+.jf-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jf-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.jf-item {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.jf-unsupported,
+.jf-missed,
+.jf-invalid {
+  border-left: 3px solid var(--bad);
+}
+.jf-noise,
+.jf-compound,
+.jf-partial {
+  border-left: 3px solid var(--warn);
+}
+.jf-matches,
+.jf-valid_extra {
+  border-left: 3px solid var(--good);
+}
+.jf-text {
+  font-weight: 550;
+}
+.jf-reason {
+  margin: 6px 0 0;
+  padding: 0 0 0 10px;
+  border-left: 2px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+}
+.jf-reason::before {
+  content: "Judge: ";
+  font-style: normal;
+  font-weight: 600;
+}
+.jf-expected {
+  margin-top: 6px;
+}
+.jf-expected ul {
+  margin: 2px 0 0 14px;
+  list-style: disc;
+}
+.jf-ok {
+  margin: 0;
+  color: var(--good);
+  font-weight: 600;
+}
+.jf-run + .jf-run {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.jf-run h4 {
+  margin: 0 0 8px;
+}
+.jf-chips {
+  margin-bottom: 12px;
+}
+.jf-chips .chip {
+  cursor: pointer;
+}
+.jf-chips .chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.jf-table td {
+  vertical-align: top;
+}
+.jf-chips .chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}

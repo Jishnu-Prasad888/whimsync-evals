@@ -1,0 +1,9 @@
+{
+  "name": "jev-threshold-0.5",
+  "description": "Jev with a stricter 0.5 keep threshold.",
+  "overrides": {
+    "filter": {
+      "threshold": 0.5
+    }
+  }
+}

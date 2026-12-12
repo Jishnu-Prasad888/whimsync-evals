@@ -20,12 +20,14 @@ from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
 from pydantic import BaseModel
 
-from .. import RESULTS_DIR, changes, costs, jobs, stages, store
+from .. import RESULTS_DIR, changes, costs, dreaming, jobs, stages, store
 from .. import compare as compare_mod
 from .. import dataset as ds
 from .. import metrics as catalog
 from ..config import read_json
+from .dream_api import router as dream_router
 from .manage_api import router as manage_router
+from .pricing_api import router as pricing_router
 
 STATIC_DIR = Path(__file__).parent / "static"
 PAGE_CACHE = RESULTS_DIR / ".page-cache"
@@ -51,6 +53,8 @@ app = FastAPI(
     lifespan=_lifespan,
 )
 app.include_router(manage_router)
+app.include_router(dream_router)
+app.include_router(pricing_router)
 _ALLOWED_HOSTS = {"127.0.0.1", "localhost", "::1", "[::1]", "testserver"}
 
 
@@ -127,6 +131,8 @@ def get_run(run_id: str) -> dict:
     if record["kind"] == "claims":
         data = read_json(store._paths(run_id)[0])
         out["claims"] = data
+        if data.get("kind") == "dreaming":
+            out["cost"] = dreaming.run_cost(data)
         return out
     run_dir = store.run_dir(run_id)
     out["run"] = read_json(run_dir / "run.json")

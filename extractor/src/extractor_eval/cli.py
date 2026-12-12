@@ -512,16 +512,45 @@ def ui(
 @runs_app.command("list")
 def runs_list(
     group: Annotated[str | None, typer.Option()] = None,
-    kind: Annotated[str | None, typer.Option(help="extractor | claims")] = None,
+    kind: Annotated[str | None, typer.Option(help="extractor | claims | dreaming")] = None,
 ) -> None:
     for r in store.list_runs(group, kind):
         head = next(iter(r["headline"].values()), {}) if r["headline"] else {}
         key = "text_similarity" if r["kind"] == "extractor" else "claim_f1"
         value = head.get(key)
+        cost = r.get("cost")
+        cost_text = ""
+        if cost:
+            fmt = lambda v: "-" if v is None else f"${v:.4f}"  # noqa: E731
+            judge = {"not_recorded": "not recorded", "off": "off"}.get(
+                cost["judge_status"], fmt(cost["judge_usd"])
+            )
+            cost_text = (
+                f"  cost: pipeline={fmt(cost['pipeline_usd'])} judge={judge} "
+                f"total={fmt(cost['total_usd'])}"
+                + (
+                    f" (no price: {', '.join(cost['missing_prices'])})"
+                    if cost["missing_prices"]
+                    else ""
+                )
+            )
+            tok = cost.get("tokens") or {}
+            per = (tok.get("per_session") or {}).get("pipeline")
+            if per and not tok.get("pipeline_unrecorded"):
+                judge_per = (tok.get("per_session") or {}).get("judge")
+                cost_text += (
+                    f"  tokens/session: pipeline={per['total_tokens']:,.0f}"
+                    f" ({per['input_tokens']:,.0f} in / {per['output_tokens']:,.0f} out)"
+                    + (f" judge={judge_per['total_tokens']:,.0f}" if judge_per else "")
+                    + f" total run={tok['total']['total_tokens']:,}"
+                )
+            else:
+                cost_text += "  tokens: not recorded"
         typer.echo(
-            f"{r['id']:<44} {r['name'][:28]:<28} {r['kind']:<9} {r.get('status') or '':<20} "
+            f"{r['id']:<44} {r['name'][:28]:<28} {r.get('suite') or r['kind']:<9} "
+            f"{r.get('status') or '':<20} "
             f"{key}={'-' if value is None else f'{value:.3f}'}  groups=[{', '.join(r['groups'])}]"
-            f"{'  comments=' + str(r['comments']) if r['comments'] else ''}"
+            f"{'  comments=' + str(r['comments']) if r['comments'] else ''}{cost_text}"
         )
 
 

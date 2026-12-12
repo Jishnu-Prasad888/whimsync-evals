@@ -1,0 +1,288 @@
+[
+  {
+    "id": "min-noise",
+    "tags": ["min", "filter", "noise"],
+    "topic": "Friday call",
+    "chunks": [
+      {
+        "text": "Hi, sorry I'm late!",
+        "signal": false
+      },
+      {
+        "text": "No worries. Can you see my screen?",
+        "signal": false
+      },
+      {
+        "text": "Yep. Thanks all, good weekend!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "min-n1",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference"
+      }
+    ],
+    "expected": {
+      "claims": [],
+      "mutations": []
+    }
+  },
+  {
+    "id": "min-reference",
+    "tags": ["min", "filter", "context", "recent", "mutation"],
+    "topic": "Billing ledger database",
+    "chunks": [
+      {
+        "text": "Hey all, mic check.",
+        "signal": false
+      },
+      {
+        "text": "Postgres or Mongo for the billing ledger?",
+        "signal": true
+      },
+      {
+        "text": "The first one. ACID matters for money.",
+        "signal": true
+      },
+      {
+        "text": "Great, see you Monday!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "min-r1",
+        "content": "The billing ledger was prototyped on MongoDB.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 1
+      },
+      {
+        "id": "min-r2",
+        "content": "The team holds standup at 9:30.",
+        "kind": "fact"
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The billing ledger will use PostgreSQL because ACID matters.",
+          "kind": "decision"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "min-r1",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "min-lookahead",
+    "tags": ["min", "filter", "lookahead"],
+    "topic": "Docs site hosting",
+    "chunks": [
+      {
+        "text": "Where are we hosting the docs site?",
+        "signal": true
+      },
+      {
+        "text": "Cloudflare Pages.",
+        "signal": true
+      },
+      {
+        "text": "Cool.",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "min-l1",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact"
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The docs site is hosted on Cloudflare Pages.",
+          "kind": "decision"
+        }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "min-vector",
+    "tags": ["min", "retrieval", "vector", "mutation"],
+    "topic": "Running gear",
+    "chunks": [
+      {
+        "text": "I switched my trainers to Puma, way better cushioning.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "min-v1",
+        "content": "User prefers Adidas running shoes.",
+        "kind": "preference"
+      },
+      {
+        "id": "min-v2",
+        "content": "User runs 5k every Saturday.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-v3",
+        "content": "User prefers trail routes over road running.",
+        "kind": "preference"
+      },
+      {
+        "id": "min-v4",
+        "content": "User's gym closes at 10pm.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-v5",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal"
+      },
+      {
+        "id": "min-v6",
+        "content": "User tracks runs with a Garmin watch.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-v7",
+        "content": "User stretches for ten minutes after each run.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-v8",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference"
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User switched to Puma trainers for better cushioning.",
+          "kind": "preference"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "min-v1",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "min-bm25",
+    "tags": ["min", "retrieval", "bm25", "mutation"],
+    "topic": "PDF parsing",
+    "chunks": [
+      {
+        "text": "Dropping pymupdf4llm. Docling parses digital pages now.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "min-b1",
+        "content": "The balanced tier parses digital pages with pymupdf4llm.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b2",
+        "content": "The max tier sends every page to a vision model.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b3",
+        "content": "Scanned PDFs go through OCR first.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b4",
+        "content": "Parsed markdown is stored in MinIO.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b5",
+        "content": "Tables are emitted as HTML in parsed output.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b6",
+        "content": "PDF uploads are limited to 15 MB.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b7",
+        "content": "Figure crops are captioned by Gemini.",
+        "kind": "fact"
+      },
+      {
+        "id": "min-b8",
+        "content": "The parser runs in a Docker container.",
+        "kind": "fact"
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "Docling parses digital pages instead of pymupdf4llm.",
+          "kind": "decision"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "min-b1",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "min-ttl",
+    "tags": ["min", "consolidation", "ttl", "grouping"],
+    "topic": "Check-in",
+    "chunks": [
+      {
+        "text": "I'm at the dentist tomorrow morning.",
+        "signal": true
+      },
+      {
+        "text": "Long term, I want to become a staff engineer.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "min-t1",
+        "content": "User's laptop is a MacBook Pro.",
+        "kind": "fact"
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User has a dentist appointment tomorrow morning.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "content": "User wants to become a staff engineer.",
+          "kind": "goal"
+        }
+      ],
+      "mutations": []
+    }
+  }
+]

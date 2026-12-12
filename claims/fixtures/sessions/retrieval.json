@@ -1,0 +1,292 @@
+[
+  {
+    "id": "retrieval-semantic-update",
+    "tags": ["retrieval", "vector", "mutation"],
+    "topic": "Running gear",
+    "chunks": [
+      {
+        "text": "I finally gave up on my old trainers and switched to Puma for running, way better cushioning.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-r01",
+        "content": "User prefers Adidas running shoes.",
+        "kind": "preference",
+        "ageDays": 200
+      },
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User switched to Puma running shoes for better cushioning.",
+          "kind": "preference"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "mem-r01",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "retrieval-exact-codename",
+    "tags": ["retrieval", "bm25", "mutation"],
+    "topic": "PDF parsing stack",
+    "chunks": [
+      {
+        "text": "We're dropping pymupdf4llm from the balanced tier; Docling handles the table pages now.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-r02",
+        "content": "The balanced parsing tier uses pymupdf4llm for digital pages.",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "id": "mem-r03",
+        "content": "The max parsing tier sends every page to a vision model.",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The balanced parsing tier uses Docling for table pages instead of pymupdf4llm.",
+          "kind": "decision"
+        }
+      ],
+      "entities": [
+        {
+          "subject": "balanced tier",
+          "predicate": "uses",
+          "object": "Docling"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "mem-r02",
+          "action": "update"
+        },
+        {
+          "targetClaimId": "mem-r03",
+          "action": "noop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "retrieval-recent-thread",
+    "tags": ["retrieval", "recent", "mutation"],
+    "topic": "Launch planning",
+    "chunks": [
+      {
+        "text": "Okay, final answer: we push it to the 14th so QA gets the full week.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-r04",
+        "content": "The launch is planned for March 7.",
+        "kind": "decision",
+        "sameSource": true,
+        "ageDays": 1
+      },
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The launch moved to March 14 so QA gets a full week.",
+          "kind": "decision"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "mem-r04",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "retrieval-expired-prior",
+    "tags": ["retrieval", "ttl"],
+    "topic": "Study plans",
+    "chunks": [
+      {
+        "text": "Started learning Rust this week, mostly through the official book.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-r05",
+        "content": "User has a chemistry exam tomorrow.",
+        "kind": "fact",
+        "ageDays": 20,
+        "forgetAfter": "2026-05-13T00:00:00Z"
+      },
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User started learning Rust this week using the official book.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    }
+  }
+]

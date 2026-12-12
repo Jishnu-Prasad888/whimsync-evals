@@ -1,0 +1,248 @@
+[
+  {
+    "id": "ttl-temporary-event",
+    "tags": ["consolidation", "ttl"],
+    "topic": "Personal check-in",
+    "chunks": [
+      {
+        "text": "Heads up, I'm out at a dentist appointment tomorrow morning, back after lunch.",
+        "signal": true
+      },
+      {
+        "text": "Long term, I want to move into a staff engineer role within two years.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User has a dentist appointment tomorrow morning.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "content": "User wants to become a staff engineer within two years.",
+          "kind": "goal"
+        }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "consolidation-final-decision",
+    "tags": ["consolidation", "debate", "mutation"],
+    "topic": "Queue engine",
+    "chunks": [
+      {
+        "text": "I'm leaning towards Kafka for the event bus, we might need replay.",
+        "signal": true
+      },
+      {
+        "text": "Kafka is a lot of ops for three engineers though. What about Redis streams with BullMQ?",
+        "signal": true
+      },
+      {
+        "text": "Fair. Let's stick with BullMQ on Redis and revisit Kafka if we ever need replay.",
+        "signal": true
+      },
+      {
+        "text": "Sounds good, thanks!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-c01",
+        "content": "The event bus will use Kafka.",
+        "kind": "decision",
+        "sameSource": true,
+        "ageDays": 3
+      },
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The team uses BullMQ on Redis for the event bus.",
+          "kind": "decision"
+        },
+        {
+          "content": "The team will revisit Kafka if replay becomes necessary.",
+          "kind": "decision"
+        }
+      ],
+      "entities": [
+        {
+          "subject": "event bus",
+          "predicate": "uses",
+          "object": "BullMQ"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "mem-c01",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "consolidation-long-doc",
+    "tags": ["consolidation", "document", "grouping"],
+    "topic": "Architecture notes: ingestion service",
+    "chunks": [
+      {
+        "text": "# Ingestion service\nThe ingestion service accepts uploads up to 15 MB per file and 10 files per request.",
+        "signal": true
+      },
+      {
+        "text": "## Storage\nRaw files are written to MinIO in development and R2 in production.",
+        "signal": true
+      },
+      {
+        "text": "## Parsing\nBinary documents are parsed by the Python extractor; text files skip parsing.",
+        "signal": true
+      },
+      {
+        "text": "## Changelog\nFixed typos. Reformatted headings.",
+        "signal": false
+      },
+      {
+        "text": "## Queues\nChunking and consolidation run on BullMQ queues backed by Redis.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The ingestion service accepts uploads up to 15 MB per file and 10 files per request.",
+          "kind": "fact"
+        },
+        {
+          "content": "Raw files are stored in MinIO in development and R2 in production.",
+          "kind": "fact"
+        },
+        {
+          "content": "Binary documents are parsed by the Python extractor while text files skip parsing.",
+          "kind": "fact"
+        },
+        {
+          "content": "Chunking and consolidation run on BullMQ queues backed by Redis.",
+          "kind": "fact"
+        }
+      ],
+      "mutations": []
+    }
+  }
+]

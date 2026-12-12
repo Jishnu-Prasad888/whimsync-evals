@@ -37,7 +37,12 @@ def pricing_path() -> Path:
 
 
 def _empty() -> dict:
-    return {"gemini": {}, "llamaparse": {"default_tier": None, "tiers": {}}, "source": None}
+    return {
+        "gemini": {},
+        "jev": {},
+        "llamaparse": {"default_tier": None, "tiers": {}},
+        "source": None,
+    }
 
 
 def _read(path: Path) -> dict:
@@ -50,6 +55,7 @@ def _read(path: Path) -> dict:
         return out
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     out["gemini"] = dict(data.get("gemini") or {})
+    out["jev"] = dict(data.get("jev") or {})
     lp = data.get("llamaparse") or {}
     out["llamaparse"] = {
         "default_tier": lp.get("default_tier"),

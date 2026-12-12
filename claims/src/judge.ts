@@ -61,6 +61,8 @@ export interface JudgeRecord {
   error?: string;
   latencyMs?: number;
   attempts?: number;
+  /** Tokens of the successful judge call (absent for synthetic verdicts and old runs). */
+  usage?: JudgeUsage;
 }
 
 export interface JudgeMetrics {
@@ -270,8 +272,22 @@ export function judgeMetrics(verdict: ClaimJudgeVerdict, nRef: number): JudgeMet
   };
 }
 
-/** Sends one prompt with a response schema; returns the raw response text. */
-export type JudgeModel = (prompt: string, schema: object) => Promise<string>;
+/** Token usage of judge calls (same shape as whimsync core's ModelUsage). */
+export interface JudgeUsage {
+  model: string;
+  calls: number;
+  inputTokens: number;
+  outputTokens: number;
+}
+
+/**
+ * Sends one prompt with a response schema; returns the raw response text, or
+ * the text plus token usage so the judge's cost can be priced.
+ */
+export type JudgeModel = (
+  prompt: string,
+  schema: object,
+) => Promise<string | { text: string; usage?: JudgeUsage }>;
 
 export interface ClaimJudgeOptions {
   generate: JudgeModel;
@@ -309,12 +325,15 @@ export function createClaimJudge(options: ClaimJudgeOptions): ClaimJudge {
         () => options.generate(buildJudgePrompt(episode, result), VERDICT_JSON_SCHEMA),
         { limiter: options.limiter, maxRetries: options.maxRetries },
       );
+      const text = typeof value === "string" ? value : value.text;
+      const usage = typeof value === "string" ? undefined : value.usage;
       return {
         ...base,
         synthetic: false,
-        verdict: parseVerdict(value, sizes),
+        verdict: parseVerdict(text, sizes),
         attempts,
         latencyMs,
+        ...(usage && { usage }),
       };
     } catch (err) {
       return {

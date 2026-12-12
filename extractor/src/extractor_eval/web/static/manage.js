@@ -1920,6 +1920,7 @@ async function viewSetup() {
             )
           : h("p", { class: "muted pad-x" }, "No images built yet."),
       ),
+      pricesPanel(),
     ),
   );
 }

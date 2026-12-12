@@ -100,6 +100,7 @@ function fmt(key, v, unitOverride) {
   const unit = unitOverride || spec(key).unit;
   if (unit === "seconds") return v.toFixed(2) + "s";
   if (unit === "usd") return "$" + v.toFixed(4);
+  if (unit === "tokens") return Math.round(v).toLocaleString();
   if (unit === "count") return Number.isInteger(v) ? v.toLocaleString() : v.toFixed(1);
   if (unit === "score5") return v.toFixed(2);
   if (unit === "ms") return Math.round(v) + "ms";
@@ -1088,6 +1089,7 @@ function previousRunButton(record) {
 
 async function viewRun(runId, params) {
   const data = await get(`/api/runs/${enc(runId)}`);
+  if (data.record.suite === "dreaming") return viewDreamRun(runId, data, params);
   if (data.record.kind === "claims") return viewClaimsRun(runId, data, params);
   const { record, run, summary, scores } = data;
   let comments = data.comments;
@@ -2555,6 +2557,7 @@ async function viewClaimsRun(runId, d, params) {
       h("h3", {}, "Episodes"),
       h("div", { class: "table-wrap" }, episodes),
     ),
+    judgeRunFindings(data, (id) => runLink(runId, `?episode=${enc(id)}`)),
   );
 }
 
@@ -2586,7 +2589,7 @@ function claimsPrediction(r) {
     h("h3", {}, "Mutations"),
     claimList(res.mutations, (m) => [
       badge(m.action, m.action === "noop" ? "" : "warn"),
-      ` ${m.targetClaimId}${m.replacementContent ? " → " + m.replacementContent : ""}`,
+      ` ${m.targetClaimId}${replacementText(m, res.claims)}`,
     ]),
   );
 }
@@ -2612,9 +2615,10 @@ function claimsEpisode(runId, data, episodeId, comments) {
     "div",
     {},
     h("h2", {}, episodeId, " ", h("a", { class: "small", href: runLink(runId) }, "← all episodes")),
+    judgeFindingsCard(e, results),
     h(
       "div",
-      { class: "sbs", style: `--cols:${1 + results.length}` },
+      { class: "sbs", style: `--cols:${1 + results.length}`, "data-gap": "" },
       h(
         "div",
         { class: "card pane" },
@@ -2720,6 +2724,7 @@ async function route() {
     else if (parts[0] === "dataset" && parts[1]) await viewCase(parts[1]);
     else if (parts[0] === "dataset") await viewDataset(params);
     else if (parts[0] === "new-run") await viewNewRun(params);
+    else if (parts[0] === "dreaming") await viewDreaming(params);
     else if (parts[0] === "jobs" && parts[1]) await viewJob(parts[1]);
     else if (parts[0] === "jobs") await viewJobs();
     else if (parts[0] === "setup") await viewSetup();

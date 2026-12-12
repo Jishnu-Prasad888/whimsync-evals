@@ -24,12 +24,15 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import PROJECT_DIR, RESULTS_DIR
+from . import PROJECT_DIR, REPO_DIR, RESULTS_DIR
 from .config import read_json, write_json
 
 JOBS_DIR = RESULTS_DIR / "jobs"
 ACTIVE = ("queued", "running")
 _RUN_LINE = re.compile(r"^\[run\] (\S+): ", re.M)
+# claims/dream.ts: one results file per configuration, all in one group.
+_DREAM_RESULT = re.compile(r"^\[dream\] Results written to (.+?)\.json\s*$", re.M)
+_DREAM_GROUP = re.compile(r'^\[dream\] \d+ configuration\(s\), group "(.+)"\s*$', re.M)
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -114,13 +117,17 @@ class JobManager:
         *,
         links: dict | None = None,
         cleanup: list[str] | None = None,
+        command: list[str] | None = None,
     ) -> dict:
+        """`args` go to `extractor-eval`; or pass a full `command` (argv list, run
+        from the repository root) for other suites, such as the dreaming benchmark."""
         job_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6]
         job = {
             "id": job_id,
             "kind": kind,
             "title": title,
-            "argv": ["extractor-eval", *args],
+            "argv": command or ["extractor-eval", *args],
+            "raw": bool(command),
             "status": "queued",
             "created_at": _now(),
             "started_at": None,
@@ -188,7 +195,10 @@ class JobManager:
     def _execute(self, job: dict) -> None:
         log_path = self.dir / job["id"] / "log.txt"
         env = os.environ | {"PYTHONUNBUFFERED": "1", "NO_COLOR": "1", "TERM": "dumb"}
-        cmd = [sys.executable, "-m", "extractor_eval", *job["argv"][1:]]
+        if job.get("raw"):
+            cmd, cwd = job["argv"], REPO_DIR
+        else:
+            cmd, cwd = [sys.executable, "-m", "extractor_eval", *job["argv"][1:]], PROJECT_DIR
         with self._lock:
             job = self.get(job["id"])
             if job["status"] != "queued":
@@ -198,7 +208,7 @@ class JobManager:
                 try:
                     proc = subprocess.Popen(
                         cmd,
-                        cwd=PROJECT_DIR,
+                        cwd=cwd,
                         env=env,
                         stdin=subprocess.DEVNULL,
                         stdout=log,
@@ -221,6 +231,15 @@ class JobManager:
             match = _RUN_LINE.search(text)
             if match:
                 job["links"]["run"] = match.group(1)
+            dream_runs = [
+                "claims:" + Path(p).name for p in _DREAM_RESULT.findall(_ANSI.sub("", text))
+            ]
+            if dream_runs:
+                job["links"]["runs"] = dream_runs
+                job["links"]["run"] = dream_runs[-1]
+            group = _DREAM_GROUP.search(text)
+            if group:
+                job["links"]["group"] = group.group(1)
             if job.get("cancel_requested"):
                 status = "cancelled"
             else:

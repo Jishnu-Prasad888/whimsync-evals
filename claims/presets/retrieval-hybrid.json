@@ -1,0 +1,9 @@
+{
+  "name": "retrieval-hybrid",
+  "description": "Vector + BM25 without recent same-source claims.",
+  "overrides": {
+    "retrieval": {
+      "strategy": "hybrid"
+    }
+  }
+}

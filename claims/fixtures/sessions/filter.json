@@ -1,0 +1,319 @@
+[
+  {
+    "id": "filter-db-choice-reference",
+    "tags": ["filter", "reference", "context"],
+    "topic": "Choosing DB for billing ledger",
+    "chunks": [
+      {
+        "text": "Hey everyone, mic check, can you hear me okay?",
+        "signal": false
+      },
+      {
+        "text": "Should the billing ledger use Postgres or Mongo? Both already run in staging.",
+        "signal": true
+      },
+      {
+        "text": "Definitely the first one, strict ACID guarantees matter most for money.",
+        "signal": true
+      },
+      {
+        "text": "Awesome, catch you all Monday!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-b01",
+        "content": "The billing ledger was prototyped on MongoDB.",
+        "kind": "fact",
+        "sameSource": true,
+        "ageDays": 2
+      },
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The billing ledger will use PostgreSQL for strict ACID guarantees.",
+          "kind": "decision"
+        },
+        {
+          "content": "PostgreSQL and MongoDB both run in staging.",
+          "kind": "fact"
+        }
+      ],
+      "entities": [
+        {
+          "subject": "billing ledger",
+          "predicate": "uses",
+          "object": "PostgreSQL"
+        }
+      ],
+      "mutations": [
+        {
+          "targetClaimId": "mem-b01",
+          "action": "update"
+        }
+      ]
+    }
+  },
+  {
+    "id": "filter-pure-noise",
+    "tags": ["filter", "noise"],
+    "topic": "Friday call",
+    "chunks": [
+      {
+        "text": "Hi! Sorry I'm a couple of minutes late.",
+        "signal": false
+      },
+      {
+        "text": "No worries, we were just getting coffee.",
+        "signal": false
+      },
+      {
+        "text": "Haha nice. Okay, can everyone see my screen?",
+        "signal": false
+      },
+      {
+        "text": "Yep, looks good. Alright, thanks all, have a great weekend!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [],
+      "mutations": []
+    }
+  },
+  {
+    "id": "filter-setup-answer-next",
+    "tags": ["filter", "lookahead"],
+    "topic": "Hosting for the docs site",
+    "chunks": [
+      {
+        "text": "Quick one before we wrap: where are we hosting the new docs site?",
+        "signal": true
+      },
+      {
+        "text": "Cloudflare Pages. Netlify's build minutes ran out last month.",
+        "signal": true
+      },
+      {
+        "text": "Cool cool.",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "The new docs site is hosted on Cloudflare Pages.",
+          "kind": "decision"
+        },
+        {
+          "content": "The team ran out of Netlify build minutes last month.",
+          "kind": "fact"
+        }
+      ],
+      "entities": [
+        {
+          "subject": "docs site",
+          "predicate": "hosted_on",
+          "object": "Cloudflare Pages"
+        }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "filter-noise-wrapped-signal",
+    "tags": ["filter", "mixed"],
+    "topic": "Onboarding chat",
+    "chunks": [
+      {
+        "text": "Good morning! How was the weekend?",
+        "signal": false
+      },
+      {
+        "text": "Great, thanks. Hiking up in the hills, my legs are dead, haha.",
+        "signal": false
+      },
+      {
+        "text": "By the way, I'm allergic to peanuts, so please skip them for the team lunch order.",
+        "signal": true
+      },
+      {
+        "text": "Oh good to know, noted.",
+        "signal": false
+      },
+      {
+        "text": "Also I prefer async updates in Slack over meetings whenever possible.",
+        "signal": true
+      },
+      {
+        "text": "Perfect. Talk later!",
+        "signal": false
+      }
+    ],
+    "priorClaims": [
+      {
+        "id": "mem-d01",
+        "content": "User drinks oat milk lattes.",
+        "kind": "preference",
+        "ageDays": 60
+      },
+      {
+        "id": "mem-d02",
+        "content": "The team holds standup at 9:30 every weekday.",
+        "kind": "fact",
+        "ageDays": 40
+      },
+      {
+        "id": "mem-d03",
+        "content": "User's laptop is a 14-inch MacBook Pro.",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "id": "mem-d04",
+        "content": "The marketing site is built with Astro.",
+        "kind": "fact",
+        "ageDays": 20
+      },
+      {
+        "id": "mem-d05",
+        "content": "User wants to run a half marathon this year.",
+        "kind": "goal",
+        "ageDays": 120
+      },
+      {
+        "id": "mem-d06",
+        "content": "The analytics pipeline exports to BigQuery nightly.",
+        "kind": "fact",
+        "ageDays": 15
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "User is allergic to peanuts.",
+          "kind": "fact"
+        },
+        {
+          "content": "User prefers async updates in Slack over meetings.",
+          "kind": "preference"
+        }
+      ],
+      "mutations": []
+    }
+  }
+]

@@ -6,10 +6,12 @@ Evaluation harnesses for [whimsync](https://github.com/whimsync/whimsync), plus 
 |---|---|---|---|
 | **Document parser** (`extractor/`) | PDF → Markdown quality, routing, links and cost of the `balanced` / `max` tiers, run in Docker | `extractor-eval` (Python, `uv`) | `extractor/dataset.json` + `extractor/cases/` |
 | **Claim extractor** (`claims/`) | Claims, entities, mutations and evidence from the single Gemini extraction call | `claims/run.ts` (TypeScript, Bun) | `claims/fixtures/episodes/*.json` |
+| **Dreaming** (`claims/dream.ts`) | The Stage 4 pipeline (filter → context → retrieval → consolidation) under any configuration: no filter vs Jev, chunks per call, retrieval strategies, prompts, models | `bun run dream` (CLI) or the **Dreaming** page in `bun run ui` | `claims/fixtures/sessions/*.json` + `claims/presets/*.json` |
 
 - [docs/running.md](docs/running.md): step-by-step guide to setup, building a dataset, running, reading and comparing results
 - [docs/framework.md](docs/framework.md): what the parser evaluation measures, how runs and scoring work, how to read and manage results
 - [docs/extending.md](docs/extending.md): adding cases, labels, metrics and suites
+- [docs/dreaming.md](docs/dreaming.md): the dreaming benchmark: options, presets, sweeps, metrics, session fixtures
 
 ---
 
@@ -130,6 +132,17 @@ bun run eval -- compare claims:<A> claims:<B>     # or select both in the UI
 The suite calls whimsync's `executeStructuredExtraction` directly (it needs the sibling `../whimsync` checkout). It also takes its contract from whimsync core (`@whimsync/core`) instead of copying it: claim kinds (`CLAIM_KINDS`, which mirror the `claim_kind` Postgres enum), mutation actions and the candidate-claim type. A fixture that expects something the extractor cannot produce fails on load, and `bun run typecheck` fails when the core contract changes. Metrics: claim P/R/F1 (embedding-matched), kind accuracy, entity triples, mutation accuracy, evidence validity, referential integrity, noise clean rate and latency, each as mean ± std over `--runs`.
 
 An LLM judge (`claims/src/judge.ts`) also labels every predicted claim as `matches`, `compound`, `partial`, `valid_extra`, `noise` or `unsupported`, and every predicted entity triple as `matches`, `valid_extra` or `invalid`. It reports judge claim precision and recall, compound, noise and unsupported claim rates, valid extras, and judge entity precision, next to the embedding metrics. Skip it with `--no-judge`; override the model with `--judge-model` and pacing with `--judge-rpm`.
+
+## Dreaming pipeline (`claims/dream.ts`)
+
+```bash
+bun run dream:list                                                  # presets, options, sessions
+bun run dream -- --preset baseline-no-filter,jev-default,small-units --runs 3 --rpm 12
+bun run dream -- --sweep filter.threshold=0,0.35 --sweep retrieval.strategy=hybrid,hybrid_recent
+bun run dream -- --preset jev-default --set filter.threshold=0.5 --dry-run   # show the config only
+```
+
+Runs whimsync's `runDreamPipeline` with an in-memory retriever over session fixtures. Each configuration (preset × sweep, then `--set`) writes one grouped results file next to the claims results, so the UI and `compare` handle it. On top of the claim metrics it reports the filter's signal recall and noise drop, retrieval target recall, `forgetAfter` accuracy, calls, tokens and cost. The Jev filter needs `TYPESAFE_API_KEY`. See [docs/dreaming.md](docs/dreaming.md).
 
 ## Tests
 
