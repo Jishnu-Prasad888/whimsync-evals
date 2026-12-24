@@ -1,0 +1,40 @@
+{
+  "unit": "p001",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "78a46b297034",
+  "temperature": 0.0,
+  "gold_sha256": "dea4e9b04b64f25a5398f1578a60ca58060383d9543575c08b17d2b6fc84125b",
+  "candidate_sha256": "4f6c2682b0dead6006c7960ad7f5413310fa901218e7a23ab0bc652224351d26",
+  "verdict": {
+    "overall_score": 4,
+    "text_fidelity": 3,
+    "reading_order": 4,
+    "table_fidelity": 4,
+    "visual_fidelity": null,
+    "critical_errors": [
+      {
+        "type": "hallucinated_content",
+        "evidence": "> **[Figure (table)]**: This table lists three mechanical parts..."
+      }
+    ],
+    "summary": "The candidate captures all original content and table data correctly, but inserts extraneous figure description notes."
+  },
+  "synthetic": false,
+  "error": null,
+  "request": {
+    "prompt": "You are evaluating a PDF-to-Markdown converter. You are given the source page image(s),\na GOLD Markdown transcription (human-verified reference) and a CANDIDATE Markdown produced\nby the converter for the same page(s).\n\nJudge how faithfully the CANDIDATE represents the SOURCE, using GOLD as the reference.\nScore each dimension from 1 (unusable) to 5 (equivalent to gold):\n\n- text_fidelity: all text present and correct; no invented text.\n- reading_order: content appears in the order a person would read it (columns, sidebars, footers).\n- table_fidelity: tables keep the same rows, columns, headers and cell values. Ignore harmless\n  Markdown differences (alignment markers, spacing, bold, HTML vs pipe tables). null if no table.\n- visual_fidelity: figures, charts and diagrams are represented (data, labels, meaning) as well as\n  the gold does. null if the page has no figure, chart or diagram.\n- overall_score: would a downstream reader or retrieval system lose or be misled by anything?\n\nFormatting that preserves meaning is NOT an error. Do not reward or penalise length itself.\nList every critical_error that changes meaning: a missing or wrong number, missing section,\nhallucinated content, a broken table, wrong reading order. Quote the evidence briefly.\nRespond with JSON only, matching the schema.\n\nSOURCE PAGES: 1 (images attached in order)\n\n<GOLD>\n# Parts Inventory\n\nThe table was pasted as a picture.\n\n| Part | Stock | Price |\n|---|---|---|\n| Gear G7 | 318 | 42.75 |\n| Belt B2 | 96 | 17.20 |\n| Valve V9 | 541 | 63.10 |\n\nCounts are checked monthly.\n\n</GOLD>\n\n<CANDIDATE>\n# **Parts Inventory** \n\nThe table was pasted as a picture. \n\n> **[Figure (table)]**: This table lists three mechanical parts alongside their current stock levels and unit prices.\n> Text in image: Part, Stock, Price, Gear G7, 318, 42.75, Belt B2, 96, 17.20, Valve V9, 541, 63.10\n\n| Part | Stock | Price |\n|---|---|---|\n| Gear G7 | 318 | 42.75 |\n| Belt B2 | 96 | 17.20 |\n| Valve V9 | 541 | 63.10 |\n\nCounts are checked monthly.\n</CANDIDATE>",
+    "images": [
+      "p001-p001.png"
+    ],
+    "image_sha256": [
+      "5ed6b5957156677d8a57c5f586567a42611703f61a01697a6f43ba372bb48f95"
+    ]
+  },
+  "response": {
+    "raw": "{\n  \"overall_score\": 4,\n  \"text_fidelity\": 3,\n  \"reading_order\": 4,\n  \"table_fidelity\": 4,\n  \"visual_fidelity\": null,\n  \"critical_errors\": [\n    {\n      \"type\": \"hallucinated_content\",\n      \"evidence\": \"> **[Figure (table)]**: This table lists three mechanical parts...\"\n    }\n  ],\n  \"summary\": \"The candidate captures all original content and table data correctly, but inserts extraneous figure description notes.\"\n}",
+    "latency_ms": 11019.2,
+    "input_tokens": 1682,
+    "output_tokens": 125,
+    "attempts": 1
+  }
+}

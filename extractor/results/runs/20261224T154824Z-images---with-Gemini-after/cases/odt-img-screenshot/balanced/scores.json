@@ -1,0 +1,274 @@
+{
+  "case": "odt-img-screenshot",
+  "tier": "balanced",
+  "suite": "odt-images",
+  "quality_mode": "pages",
+  "gold_status": "verified",
+  "labels_status": "verified",
+  "pdf_sha256": "aacbf44a2f3b0123c4943acf469eeef3949cbf183b6628ccdda5ce8acd3492f7",
+  "operational": {
+    "status": "success",
+    "error": null,
+    "exit_code": 0,
+    "wall_seconds": 4.673,
+    "duration_seconds": 3.21,
+    "seconds_per_page": 3.21,
+    "total_pages": 1,
+    "vlm_page_count": 0,
+    "vlm_page_ratio": 0.0,
+    "llamaparse_page_count": 0,
+    "routes": {
+      "native": 1,
+      "vlm": 0,
+      "llamaparse": 0,
+      "empty": 0
+    },
+    "vlm_calls": 1,
+    "vlm_failures": 0,
+    "retries": 0,
+    "input_tokens": 1176,
+    "output_tokens": 135,
+    "usage": {
+      "gemini": {
+        "gemini-3.1-flash-lite": {
+          "calls": 1,
+          "input_tokens": 1176,
+          "output_tokens": 135
+        }
+      },
+      "llamaparse": {
+        "pages": 0,
+        "cached_pages": 0,
+        "tier": null
+      },
+      "judge": {
+        "gemini-3.8-flash": {
+          "calls": 1,
+          "input_tokens": 1591,
+          "output_tokens": 134
+        }
+      },
+      "pages": 1
+    },
+    "output_chars": 457,
+    "vlm_available": true
+  },
+  "units": [
+    {
+      "id": "p001",
+      "pages": [
+        1
+      ],
+      "tags": [
+        "odt",
+        "image",
+        "screenshot"
+      ],
+      "gold_sha256": "dacee115d3fff41754cdaa86fe6db38d0127795397371da0b989b4bc5464f68e",
+      "candidate_sha256": "62a3d5398ac1a7b46cb105e2360fd45dac6dcbab020eb09c1c8753bab7c4474c",
+      "candidate_chars": 457,
+      "metrics": {
+        "empty_output": 0.0,
+        "text_similarity": 0.6217948717948718,
+        "char_similarity": 0.6220472440944882,
+        "word_precision": 0.5079365079365079,
+        "word_recall": 1.0,
+        "word_f1": 0.6736842105263158,
+        "reading_order": 1.0,
+        "length_ratio": 2.216494845360825,
+        "heading_f1": 1.0,
+        "heading_text_f1": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "table_detection": null,
+        "table_shape_match": null,
+        "table_row_count_match": null,
+        "table_col_count_match": null,
+        "table_cell_accuracy": null,
+        "table_numeric_recall": null,
+        "numeric_precision": 1.0,
+        "numeric_recall": 1.0,
+        "required_phrase_recall": 1.0,
+        "judge_overall": 3,
+        "judge_text": 3,
+        "judge_reading_order": 4,
+        "judge_table": null,
+        "judge_visual": 3,
+        "judge_critical_errors": 1
+      },
+      "details": {
+        "cjk_share": 0.0,
+        "headings": {
+          "gold": [
+            [
+              1,
+              "backup guide"
+            ]
+          ],
+          "candidate": [
+            [
+              1,
+              "backup guide"
+            ]
+          ]
+        },
+        "markdown_issues": [],
+        "tables": {
+          "gold": 0,
+          "candidate": 0,
+          "spurious": 0,
+          "matches": []
+        },
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "missing_phrases": []
+      },
+      "judge": {
+        "verdict": {
+          "overall_score": 3,
+          "text_fidelity": 3,
+          "reading_order": 4,
+          "table_fidelity": null,
+          "visual_fidelity": 3,
+          "critical_errors": [
+            {
+              "type": "hallucinated_content",
+              "evidence": "This screenshot shows the configuration interface for backup settings, including schedule, retention period, and destination."
+            }
+          ],
+          "summary": "Candidate correctly extracts all text elements but introduces descriptive commentary about the UI screenshot that is not present in the source."
+        },
+        "error": null,
+        "synthetic": false
+      }
+    }
+  ],
+  "routing": [
+    {
+      "case": "odt-img-screenshot",
+      "page": 1,
+      "expected_route": "native_acceptable",
+      "actual_route": "native",
+      "vlm_failed": false,
+      "outcome": "correct",
+      "classifier_reasons": [],
+      "expected_classifier_reasons": [
+        "embedded-images"
+      ],
+      "reasons_match": false,
+      "tags": [
+        "odt",
+        "image",
+        "screenshot"
+      ]
+    }
+  ],
+  "stages": {
+    "case": "odt-img-screenshot",
+    "tier": "balanced",
+    "measured": true,
+    "policy": {
+      "empty": "none",
+      "garbled": "llamaparse",
+      "scanned": "llamaparse",
+      "no-text": "llamaparse",
+      "sparse-vector": "llamaparse",
+      "sparse-raster": "pymupdf",
+      "sparse-text": "llamaparse",
+      "vector-graphic": "llamaparse",
+      "dense-vector-table": "llamaparse",
+      "vector-table": "pymupdf",
+      "embedded-images": "pymupdf"
+    },
+    "pages": [
+      {
+        "page": 1,
+        "reasons": [],
+        "expected_reasons": [
+          "embedded-images"
+        ],
+        "signals": {
+          "text_coverage": 0.0172,
+          "image_coverage": 0.1286,
+          "raster_coverage": 0.1286,
+          "vg_coverage": 0.0,
+          "text_length": 87
+        },
+        "expected_route": "native_acceptable",
+        "planned": "pymupdf",
+        "route": "native",
+        "degraded": false,
+        "llamaparse_failed": false,
+        "vlm_failed": false,
+        "figures_sent": 1,
+        "images_enriched": 0,
+        "tags": [
+          "odt",
+          "image",
+          "screenshot"
+        ]
+      }
+    ],
+    "figures": {
+      "crops_total": 1,
+      "crops_sent": 1,
+      "crops_described": 1,
+      "crops_cached": 0,
+      "crops_duplicate": 0,
+      "crops_decorative": 0,
+      "crops_filtered": {},
+      "crop_bytes": 18305,
+      "est_image_tokens": 560,
+      "cost_guard_skipped_crops": []
+    },
+    "llamaparse": {
+      "enabled": false,
+      "pages": 0,
+      "cached_pages": 0,
+      "failed_pages": 0,
+      "jobs": 0
+    },
+    "lane_quality": {
+      "native": {
+        "text_similarity": 0.6217948717948718,
+        "table_cell_accuracy": null,
+        "judge_overall": 3.0,
+        "units": 1
+      }
+    },
+    "merge": {
+      "reading_order": 1.0,
+      "heading_sequence": 1.0,
+      "markdown_valid": 1.0,
+      "empty_output": 0.0,
+      "link_precision": null,
+      "link_recall": null,
+      "link_target_recall": null
+    }
+  },
+  "fingerprint": {
+    "extractor_commit": "573ba75",
+    "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "full_page_scan": "b0a2ce3a2475",
+      "figures": "ed4fcfab0fcc"
+    },
+    "render_scale": {
+      "balanced": 2.5,
+      "max": 2.5
+    },
+    "settings": {
+      "vlm_concurrency": 3,
+      "vlm_max_retries": 3,
+      "vlm_delay_seconds": 0.5,
+      "vlm_rpm": 12.0
+    },
+    "versions": {
+      "pymupdf": "1.28.2",
+      "pymupdf4llm": "1.28.2",
+      "google-genai": "2.22.0",
+      "python": "3.12.16"
+    }
+  }
+}

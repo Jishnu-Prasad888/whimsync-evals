@@ -1,0 +1,40 @@
+{
+  "unit": "p001",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "78a46b297034",
+  "temperature": 0.0,
+  "gold_sha256": "dacee115d3fff41754cdaa86fe6db38d0127795397371da0b989b4bc5464f68e",
+  "candidate_sha256": "04966f2db74e00e41fd91d8f53d5f6f073cd1082787ea14905d1497df4252fb3",
+  "verdict": {
+    "overall_score": 3,
+    "text_fidelity": 3,
+    "reading_order": 4,
+    "table_fidelity": null,
+    "visual_fidelity": 3,
+    "critical_errors": [
+      {
+        "type": "hallucinated_content",
+        "evidence": "This screenshot shows the configuration interface for backup settings, including schedule, retention period, and destination."
+      }
+    ],
+    "summary": "Candidate captures all original text but introduces conversational captioning and unnecessary image description commentary."
+  },
+  "synthetic": false,
+  "error": null,
+  "request": {
+    "prompt": "You are evaluating a PDF-to-Markdown converter. You are given the source page image(s),\na GOLD Markdown transcription (human-verified reference) and a CANDIDATE Markdown produced\nby the converter for the same page(s).\n\nJudge how faithfully the CANDIDATE represents the SOURCE, using GOLD as the reference.\nScore each dimension from 1 (unusable) to 5 (equivalent to gold):\n\n- text_fidelity: all text present and correct; no invented text.\n- reading_order: content appears in the order a person would read it (columns, sidebars, footers).\n- table_fidelity: tables keep the same rows, columns, headers and cell values. Ignore harmless\n  Markdown differences (alignment markers, spacing, bold, HTML vs pipe tables). null if no table.\n- visual_fidelity: figures, charts and diagrams are represented (data, labels, meaning) as well as\n  the gold does. null if the page has no figure, chart or diagram.\n- overall_score: would a downstream reader or retrieval system lose or be misled by anything?\n\nFormatting that preserves meaning is NOT an error. Do not reward or penalise length itself.\nList every critical_error that changes meaning: a missing or wrong number, missing section,\nhallucinated content, a broken table, wrong reading order. Quote the evidence briefly.\nRespond with JSON only, matching the schema.\n\nSOURCE PAGES: 1 (images attached in order)\n\n<GOLD>\n# Backup Guide\n\nOpen the settings page and confirm the values.\n\nBackup Settings\n\nSchedule: Every night at 02:30\n\nRetention: 45 days\n\nDestination: vault-mumbai-7\n\nSave changes\n\nRepeat this on each server.\n\n</GOLD>\n\n<CANDIDATE>\n# **Backup Guide** \n\nOpen the settings page and confirm the values. \n\n> **[Figure (screenshot)]**: This screenshot shows the configuration interface for backup settings, including schedule, retention period, and destination. Users can confirm these settings by clicking the Save changes button.\n> Text in image: Backup Settings\n> Schedule: Every night at 02:30\n> Retention: 45 days\n> Destination: vault-mumbai-7\n> Save changes\n\nRepeat this on each server.\n</CANDIDATE>",
+    "images": [
+      "p001-p001.png"
+    ],
+    "image_sha256": [
+      "7ea672f4b83247a8ae21ad0dc25e3a85fd3f869141bbf5cb2bcefdc59d9ba6c3"
+    ]
+  },
+  "response": {
+    "raw": "{\n  \"overall_score\": 3,\n  \"text_fidelity\": 3,\n  \"reading_order\": 4,\n  \"table_fidelity\": null,\n  \"visual_fidelity\": 3,\n  \"critical_errors\": [\n    {\n      \"type\": \"hallucinated_content\",\n      \"evidence\": \"This screenshot shows the configuration interface for backup settings, including schedule, retention period, and destination.\"\n    }\n  ],\n  \"summary\": \"Candidate captures all original text but introduces conversational captioning and unnecessary image description commentary.\"\n}",
+    "latency_ms": 12863.7,
+    "input_tokens": 1589,
+    "output_tokens": 128,
+    "attempts": 1
+  }
+}

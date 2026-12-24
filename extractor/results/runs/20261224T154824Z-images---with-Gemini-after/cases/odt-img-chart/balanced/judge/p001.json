@@ -1,0 +1,35 @@
+{
+  "unit": "p001",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "78a46b297034",
+  "temperature": 0.0,
+  "gold_sha256": "6330fb9fe61de56fcc92b29057b351cb4a9dfbe939f3e918ee29e268affbcd47",
+  "candidate_sha256": "e49978f26a865631d56109e7cc71a4edc43f26acfbdc9290f319f6e8be3ed3db",
+  "verdict": {
+    "overall_score": 4,
+    "text_fidelity": 4,
+    "reading_order": 4,
+    "table_fidelity": 4,
+    "visual_fidelity": 4,
+    "critical_errors": [],
+    "summary": "The candidate accurately extracts all textual and visual data from the chart, properly formatting it as both a descriptive note and a structured table."
+  },
+  "synthetic": false,
+  "error": null,
+  "request": {
+    "prompt": "You are evaluating a PDF-to-Markdown converter. You are given the source page image(s),\na GOLD Markdown transcription (human-verified reference) and a CANDIDATE Markdown produced\nby the converter for the same page(s).\n\nJudge how faithfully the CANDIDATE represents the SOURCE, using GOLD as the reference.\nScore each dimension from 1 (unusable) to 5 (equivalent to gold):\n\n- text_fidelity: all text present and correct; no invented text.\n- reading_order: content appears in the order a person would read it (columns, sidebars, footers).\n- table_fidelity: tables keep the same rows, columns, headers and cell values. Ignore harmless\n  Markdown differences (alignment markers, spacing, bold, HTML vs pipe tables). null if no table.\n- visual_fidelity: figures, charts and diagrams are represented (data, labels, meaning) as well as\n  the gold does. null if the page has no figure, chart or diagram.\n- overall_score: would a downstream reader or retrieval system lose or be misled by anything?\n\nFormatting that preserves meaning is NOT an error. Do not reward or penalise length itself.\nList every critical_error that changes meaning: a missing or wrong number, missing section,\nhallucinated content, a broken table, wrong reading order. Quote the evidence briefly.\nRespond with JSON only, matching the schema.\n\nSOURCE PAGES: 1 (images attached in order)\n\n<GOLD>\n# Shipping Report\n\nThe chart shows quarterly volume.\n\nUnits shipped 2026\n\n| Quarter | Units |\n|---|---|\n| Q1 | 124 |\n| Q2 | 213 |\n| Q3 | 167 |\n| Q4 | 198 |\n\nVolume is reviewed every quarter.\n\n</GOLD>\n\n<CANDIDATE>\n# **Shipping Report** \n\nThe chart shows quarterly volume. \n\n> **[Figure (chart)]**: A bar chart showing the number of units shipped per quarter in 2026. Shipments peaked in Q2 and reached their lowest point in Q1.\n> Text in image: Units shipped 2026, 124, 213, 167, 198, Q1, Q2, Q3, Q4\n\n| Quarter | Units Shipped |\n|---|---|\n| Q1 | 124 |\n| Q2 | 213 |\n| Q3 | 167 |\n| Q4 | 198 |\n\nVolume is reviewed every quarter.\n</CANDIDATE>",
+    "images": [
+      "p001-p001.png"
+    ],
+    "image_sha256": [
+      "97d1a9e5b8f92b1bd6e4b5eb261ef9d405458e3c159af1ffe2d7602313967a02"
+    ]
+  },
+  "response": {
+    "raw": "{\"overall_score\":4,\"text_fidelity\":4,\"reading_order\":4,\"table_fidelity\":4,\"visual_fidelity\":4,\"critical_errors\":[],\"summary\":\"The candidate accurately extracts all textual and visual data from the chart, properly formatting it as both a descriptive note and a structured table.\"}",
+    "latency_ms": 12654.5,
+    "input_tokens": 1663,
+    "output_tokens": 65,
+    "attempts": 1
+  }
+}

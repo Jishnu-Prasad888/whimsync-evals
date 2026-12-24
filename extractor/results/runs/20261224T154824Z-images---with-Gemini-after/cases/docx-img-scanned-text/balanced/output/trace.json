@@ -1,0 +1,50 @@
+{
+  "pages": [
+    {
+      "page_number": 1,
+      "complexity": {
+        "needs_ocr": false,
+        "reasons": [],
+        "is_empty": false,
+        "text_coverage": 0.0139,
+        "image_coverage": 0.111,
+        "raster_coverage": 0.111,
+        "vg_coverage": 0.0,
+        "text_length": 74
+      },
+      "route": "native",
+      "parser": "pymupdf4llm",
+      "vlm_failed": false,
+      "figures_sent": 1,
+      "duration_ms": null,
+      "markdown_chars": 524
+    }
+  ],
+  "vlm_calls": [
+    {
+      "page_number": null,
+      "pages": [
+        1
+      ],
+      "image_ids": [
+        "p1_img1"
+      ],
+      "kind": "figures",
+      "image": null,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_version": "ed4fcfab0fcc",
+      "attempts": 1,
+      "retries": 0,
+      "input_tokens": 1176,
+      "output_tokens": 155,
+      "api_ms": 2452.9,
+      "duration_ms": 3276.9,
+      "ok": true,
+      "chars": 246,
+      "figures": 1,
+      "finish_reason": "STOP",
+      "errors": []
+    }
+  ],
+  "native_extraction_ms": 163.9
+}

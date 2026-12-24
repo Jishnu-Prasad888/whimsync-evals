@@ -1,6 +1,6 @@
 # docx / odt extractor evaluation (2026-12-24)
 
-Extractor `573ba75` (whimsync `develop`), evals `f052fcf`, `balanced` tier, **no Gemini key, no LlamaParse key, no judge**. Every page was parsed natively.
+Extractor `573ba75` (whimsync `develop`), evals `f052fcf`, `balanced` tier, no LlamaParse key. The text/table/link runs and the first image run used **no Gemini key and no judge**; the second image run used Gemini for image descriptions and the judge. Every page was routed to the native parser.
 
 All documents are synthetic. The harness only accepts PDFs, so each docx/odt was converted beforehand with local LibreOffice 24.2 using the conversion flags of whimsync's `office_converter`. whimsync itself rejects `.odt`; the odt scores show what it would produce if it were allowed.
 
@@ -22,13 +22,29 @@ All documents are synthetic. The harness only accepts PDFs, so each docx/odt was
 
 ## Embedded images (5 image types per format)
 
-Bar chart, flowchart, screenshot, scanned memo and a table pasted as a picture. All 10 images were detected and 0 were described (expected without a key), so none of the text in them was recovered. Each parse still reported `success` with no failed pages; only `images_described` / `images_total` shows the loss. A run with Gemini is still to be done.
+Bar chart, flowchart, screenshot, scanned memo and a table pasted as a picture, run before and after adding a Gemini key (images: `gemini-3.1-flash-lite`).
+
+| Metric | Without Gemini | With Gemini |
+|---|---|---|
+| Images described | 0 / 10 | 10 / 10 |
+| Required phrases (text only present in the image) | 0% | 100% |
+| Numeric recall | 0% | 100% |
+| Table cells | 0% | 95% |
+| Text similarity | 0.636 | 0.638 |
+| Judge overall (1-5) | not run | 3.8 |
+
+- docx and odt recovered the same content. Charts and picture tables became Markdown tables with correct values, and the flowchart became a correct Mermaid diagram. The missing table cells are one chart header (`Units Shipped`, expected `Units`).
+- Text similarity and the judge score are pulled down by the description whimsync adds to each image, which the expected output does not contain. The judge flagged 4 of 10 descriptions as hallucinated; the ones it quoted match the images.
+- **Image failures are hidden.** Without a key, and in an aborted attempt (not committed) where the container could not reach Gemini, images were dropped while the parse still reported `success`. In the aborted attempt this took about 5 minutes per document (4 tries). Only `images_described` / `images_total` and the trace show the loss.
+- The images are clean and simple, one per document. Photos, dense charts and handwriting are not covered.
+
+The Gemini run used Docker's host network instead of `bridge`, because the local network had no working IPv4. That workaround is not part of this branch.
 
 ## Files
 
 - `sources/`: the generated docx and odt files
 - `build_office.py`, `build_images.py`: generators (output directory as the only argument). `build_office.py` replaces every case in `dataset.json`; run it first, then `build_images.py`, which appends.
 - `extractor/cases/`, `extractor/dataset.json`: converted PDFs and expected output
-- `extractor/results/runs/`: the five runs, committed although the folder is normally gitignored. `bun run ui` shows them.
+- `extractor/results/runs/`: the six runs, committed although the folder is normally gitignored. `bun run ui` shows them.
 
 Parse times are not comparable: runs overlapped on one machine.

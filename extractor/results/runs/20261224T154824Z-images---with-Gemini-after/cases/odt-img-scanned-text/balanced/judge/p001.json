@@ -1,0 +1,35 @@
+{
+  "unit": "p001",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "78a46b297034",
+  "temperature": 0.0,
+  "gold_sha256": "a04ebf44366b9c123a8037a4c515b37ad71c3b1dfa1ad4a18bb015c8e67362d2",
+  "candidate_sha256": "76b8e5bef7e3f45f55f687cb19df12fa72777fb559eaecd4585f4a45e8b06cad",
+  "verdict": {
+    "overall_score": 4,
+    "text_fidelity": 4,
+    "reading_order": 4,
+    "table_fidelity": null,
+    "visual_fidelity": 4,
+    "critical_errors": [],
+    "summary": "Candidate successfully transcribed all text content accurately, though it treated the embedded memo box as a figure with added descriptive commentary."
+  },
+  "synthetic": false,
+  "error": null,
+  "request": {
+    "prompt": "You are evaluating a PDF-to-Markdown converter. You are given the source page image(s),\na GOLD Markdown transcription (human-verified reference) and a CANDIDATE Markdown produced\nby the converter for the same page(s).\n\nJudge how faithfully the CANDIDATE represents the SOURCE, using GOLD as the reference.\nScore each dimension from 1 (unusable) to 5 (equivalent to gold):\n\n- text_fidelity: all text present and correct; no invented text.\n- reading_order: content appears in the order a person would read it (columns, sidebars, footers).\n- table_fidelity: tables keep the same rows, columns, headers and cell values. Ignore harmless\n  Markdown differences (alignment markers, spacing, bold, HTML vs pipe tables). null if no table.\n- visual_fidelity: figures, charts and diagrams are represented (data, labels, meaning) as well as\n  the gold does. null if the page has no figure, chart or diagram.\n- overall_score: would a downstream reader or retrieval system lose or be misled by anything?\n\nFormatting that preserves meaning is NOT an error. Do not reward or penalise length itself.\nList every critical_error that changes meaning: a missing or wrong number, missing section,\nhallucinated content, a broken table, wrong reading order. Quote the evidence briefly.\nRespond with JSON only, matching the schema.\n\nSOURCE PAGES: 1 (images attached in order)\n\n<GOLD>\n# Site Notice\n\nThe original memo is attached below.\n\nMemo 5821\n\nThe Kochi warehouse will close on 14 March.\n\nStock moves to Coimbatore before that date.\n\nContact Meera Pillai with any questions.\n\nStaff have been informed.\n\n</GOLD>\n\n<CANDIDATE>\n# **Site Notice** \n\nThe original memo is attached below. \n\n> **[Figure (screenshot)]**: This image is a text memo, labeled Memo 5821, providing logistical instructions regarding the closing of a warehouse in Kochi.\n> Text in image: Memo 5821\n>\n> The Kochi warehouse will close on 14 March.\n>\n> Stock moves to Coimbatore before that date.\n>\n> Contact Meera Pillai with any questions.\n\nStaff have been informed.\n</CANDIDATE>",
+    "images": [
+      "p001-p001.png"
+    ],
+    "image_sha256": [
+      "6161bc97f66189fadb62b41f4b7d8b9ec26fdd0799047cea2db26b4c4bce972e"
+    ]
+  },
+  "response": {
+    "raw": "{\n  \"overall_score\": 4,\n  \"text_fidelity\": 4,\n  \"reading_order\": 4,\n  \"table_fidelity\": null,\n  \"visual_fidelity\": 4,\n  \"critical_errors\": [],\n  \"summary\": \"Candidate successfully transcribed all text content accurately, though it treated the embedded memo box as a figure with added descriptive commentary.\"\n}",
+    "latency_ms": 13064.2,
+    "input_tokens": 1592,
+    "output_tokens": 89,
+    "attempts": 1
+  }
+}
