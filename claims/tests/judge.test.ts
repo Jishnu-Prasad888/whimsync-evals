@@ -75,6 +75,49 @@ describe("judge prompt", () => {
     const prompt = buildJudgePrompt({ ...episode, expected }, result(["x"]));
     expect(prompt).toContain("not specified for this conversation");
   });
+
+  test("includes reference time when provided", () => {
+    const prompt = buildJudgePrompt(episode, result(["x"]), {
+      now: new Date("2026-06-01T12:00:00Z"),
+    });
+    expect(prompt).toContain("<REFERENCE_TIME>\n2026-06-01T12:00:00.000Z\n</REFERENCE_TIME>");
+    expect(prompt).toContain("Relative dates");
+    expect(prompt).toContain("resolved accurately against <REFERENCE_TIME>");
+  });
+
+  test("includes claim timestamps and prior claims when present", () => {
+    const r = result(["User has an exam tomorrow."]);
+    r.claims[0]!.occurredAt = "2026-06-01";
+    r.claims[0]!.forgetAfter = "2026-06-03T00:00:00Z";
+    const prompt = buildJudgePrompt(
+      {
+        ...episode,
+        candidateClaims: [{ id: "p1", content: "User is a student.", kind: "fact" }],
+      },
+      r,
+    );
+    expect(prompt).toContain(
+      "[0] (preference, occurredAt=2026-06-01, forgetAfter=2026-06-03T00:00:00Z) User has an exam tomorrow.",
+    );
+    expect(prompt).toContain("<PRIOR_CLAIMS>");
+    expect(prompt).toContain("[p1] (fact) User is a student.");
+  });
+
+  test("includes entity context and reason quintuplet fields when present", () => {
+    const r = result(["Kai chose Room B for the Lantern showcase."], 1);
+    r.entityRelationships[0] = {
+      sourceTempId: "c0",
+      subject: "Kai",
+      predicate: "chose",
+      object: "Room B",
+      context: "Lantern showcase",
+      reason: "Kai selected Room B as the sole venue for the Lantern showcase.",
+    };
+    const prompt = buildJudgePrompt(episode, r);
+    expect(prompt).toContain(
+      '[0] (Kai, chose, Room B) [context="Lantern showcase"; reason="Kai selected Room B as the sole venue for the Lantern showcase."]',
+    );
+  });
 });
 
 describe("parseVerdict", () => {
@@ -128,7 +171,25 @@ describe("judgeMetrics", () => {
     );
     expect(m.judgeClaimPrecision).toBe(1);
     expect(m.judgeClaimRecall).toBe(0);
+    expect(m.judgeClaimRecallAtomic).toBe(0);
     expect(m.judgeEntityPrecision).toBeNull();
+  });
+
+  test("two complementary partial claims count toward atomic recall", () => {
+    const m = judgeMetrics(
+      {
+        claims: [
+          { index: 0, label: "partial", expected: [0], reason: "first half" },
+          { index: 1, label: "partial", expected: [0], reason: "second half" },
+        ],
+        entities: [],
+        summary: "",
+      },
+      2,
+    );
+    expect(m.judgeClaimRecall).toBe(0);
+    expect(m.judgeClaimRecallAtomic).toBe(0.5);
+    expect(m.counts.coveredAtomic).toBe(1);
   });
 });
 

@@ -77,13 +77,17 @@ export function judgeSummary(rows: EpisodeRun[]): RunSummary {
   const nRef = sum((j) => j.counts.nRef);
   const nEnt = sum((j) => j.entityCounts.nPred);
   const rate = (n: number, d: number) => (d ? n / d : null);
-  const c = (label: keyof JudgeMetrics["counts"]) => sum((j) => j.counts[label]);
+  const c = (label: keyof JudgeMetrics["counts"]) => sum((j) => j.counts[label] ?? 0);
+  const atomicJudged = judged.filter((j) => typeof j.counts.coveredAtomic === "number");
+  const atomicCovered = atomicJudged.reduce((a, j) => a + (j.counts.coveredAtomic ?? 0), 0);
+  const atomicRef = atomicJudged.reduce((a, j) => a + j.counts.nRef, 0);
   return {
     judge_claim_precision: rate(
       c("matches") + c("compound") + c("partial") + c("valid_extra"),
       nPred,
     ),
     judge_claim_recall: rate(c("covered"), nRef),
+    judge_claim_recall_atomic: rate(atomicCovered, atomicRef),
     compound_claim_rate: rate(c("compound"), nPred),
     noise_claim_rate: rate(c("noise"), nPred),
     unsupported_claim_rate: rate(c("unsupported"), nPred),

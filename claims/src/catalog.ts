@@ -78,6 +78,11 @@ export const CATALOG: MetricSpec[] = [
     "Judge claim recall",
     "LLM judge: expected claims fully covered (alone or inside a compound claim)",
   ),
+  ratio(
+    "judge_claim_recall_atomic",
+    "Judge recall (atomic)",
+    "LLM judge: expected claims covered by matches, compound, or 2+ complementary partial claims",
+  ),
   lowerRatio(
     "compound_claim_rate",
     "Compound claims",

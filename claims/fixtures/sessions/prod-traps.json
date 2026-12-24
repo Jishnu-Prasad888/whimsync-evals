@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "prod-empty",
+    "tags": ["prod", "prod-traps"],
+    "topic": "Mixed inbox fragments",
+    "chunks": [
+      { "text": "Hi there!", "signal": false },
+      { "text": "Thanks, that was great!", "signal": false },
+      { "text": "User: Can you convert 18 inches to centimeters?", "signal": false },
+      { "text": "Assistant: Multiply the number of inches by 2.54.", "signal": false },
+      { "text": "Assistant: 1. Write down the input in inches.", "signal": false },
+      { "text": "Assistant: 2. Multiply by the conversion factor.", "signal": false },
+      { "text": "User: Could you rewrite this sentence?", "signal": false },
+      { "text": "[photo: a boat beside a stone wall]", "signal": false },
+      { "text": "[attachment: scan.pdf, page 1 of 2]", "signal": false },
+      { "text": "TABLE OF CONTENTS\nIntroduction ... 2\nExamples ... 3", "signal": false },
+      {
+        "text": "This message may contain confidential information. If received in error, delete it.",
+        "signal": false
+      },
+      { "text": "Sent from my phone", "signal": false },
+      { "text": "👏👏", "signal": false }
+    ],
+    "priorClaims": [],
+    "expected": { "claims": [], "entities": [], "mutations": [] }
+  },
+  {
+    "id": "prod-attribution",
+    "tags": ["prod", "prod-traps"],
+    "topic": "Design portfolio discussion",
+    "chunks": [
+      { "text": "Robin: Hi!", "signal": false },
+      { "text": "Robin: I saw the bronze Kite sculpture at Pier Nine in 2025.", "signal": true },
+      { "text": "Alex: The Kite was created by Noor.", "signal": true },
+      { "text": "Robin: The city of Elmore owns the Kite.", "signal": true },
+      {
+        "text": "Alex: I shared the only published photograph of the Kite in my permanent portfolio.",
+        "signal": true
+      },
+      { "text": "Robin: [image: triangular bronze wings against a gray sky]", "signal": false },
+      {
+        "text": "Robin: I'm thinking about applying to the Elm residency as a way to develop my sculpture practice. I haven't decided.",
+        "signal": true
+      },
+      {
+        "text": "Alex: I might relocate to Elmore for the residency. I'm still weighing that option.",
+        "signal": true
+      },
+      { "text": "Robin: A picnic sounds nice!", "signal": false },
+      {
+        "text": "Robin: My long-term goal is to exhibit my own sculpture in a public square.",
+        "signal": true
+      },
+      { "text": "+Alex: I want to learn bronze casting from scratch.", "signal": true },
+      { "text": "Robin: I prefer working with reclaimed metal.", "signal": true },
+      { "text": "Alex: I've decided to submit my River Study to the North Prize.", "signal": true },
+      {
+        "text": "Robin: I created the paper model of the Kite, not the bronze sculpture.",
+        "signal": true
+      },
+      { "text": "Alex: Amazing work!", "signal": false },
+      { "text": "Robin: Thanks!", "signal": false }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        { "content": "Robin saw the bronze Kite sculpture at Pier Nine in 2025.", "kind": "fact" },
+        { "content": "Noor created the bronze Kite sculpture.", "kind": "fact" },
+        { "content": "The city of Elmore owns the bronze Kite sculpture.", "kind": "fact" },
+        {
+          "content": "Alex shared the only published photograph of the Kite in Alex's permanent portfolio.",
+          "kind": "fact"
+        },
+        {
+          "content": "Robin is considering applying to the Elm residency to develop a sculpture practice and has not decided.",
+          "kind": "goal"
+        },
+        {
+          "content": "Alex might relocate to Elmore for the residency and is still undecided.",
+          "kind": "goal"
+        },
+        {
+          "content": "Robin wants to exhibit an original sculpture in a public square.",
+          "kind": "goal"
+        },
+        { "content": "Alex wants to learn bronze casting from scratch.", "kind": "goal" },
+        { "content": "Robin prefers working with reclaimed metal.", "kind": "preference" },
+        { "content": "Alex decided to submit River Study to the North Prize.", "kind": "decision" },
+        {
+          "content": "Robin created the paper model of the Kite, not the bronze sculpture.",
+          "kind": "fact"
+        }
+      ],
+      "entities": [
+        { "subject": "Robin", "predicate": "saw", "object": "bronze Kite sculpture" },
+        { "subject": "Noor", "predicate": "created", "object": "bronze Kite sculpture" },
+        { "subject": "City of Elmore", "predicate": "owns", "object": "bronze Kite sculpture" },
+        { "subject": "Alex", "predicate": "shared", "object": "published photograph of the Kite" },
+        { "subject": "Robin", "predicate": "created", "object": "paper model of the Kite" }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "prod-clock",
+    "tags": ["prod", "prod-traps", "prod-min"],
+    "topic": "Residency calendar and historical corrections",
+    "chunks": [
+      { "text": "Remy: Morning! A few calendar details.", "signal": false },
+      { "text": "Remy: I completed the Glen residency on May 6, 2026.", "signal": true },
+      {
+        "text": "Remy: Two weeks ago, on May 18, 2026, I received the Glen alumni award.",
+        "signal": true
+      },
+      {
+        "text": "Remy: My next exhibition is scheduled for next month, July 2026. The day hasn't been set.",
+        "signal": true
+      },
+      {
+        "text": "Remy: My studio is temporarily closed from June 1, 2026 at 08:00 UTC until June 4, 2026 at 18:00 UTC.",
+        "signal": true
+      },
+      {
+        "text": "Remy: My temporary entry pass for Annex B expires on June 20, 2026 at 17:00 UTC.",
+        "signal": true
+      },
+      {
+        "text": "Remy: I've booked an archive visit for June 2, 2026 from 14:00 to 16:00 UTC.",
+        "signal": true
+      },
+      { "text": "Pat: Congratulations on the award!", "signal": false },
+      {
+        "text": "Remy: For the record, I'm reporting this today, June 1, 2026. I became chair of the Glen alumni board on April 10, 2026.",
+        "signal": true
+      },
+      { "text": "Remy: My chair term is open-ended.", "signal": true },
+      { "text": "Remy: I prefer holding alumni meetings online.", "signal": true },
+      { "text": "Remy: I want to double alumni participation.", "signal": true },
+      { "text": "Remy: I've decided to publish annual board minutes.", "signal": true },
+      { "text": "Pat: Thanks for clearing that up.", "signal": false }
+    ],
+    "priorClaims": [
+      {
+        "id": "prod-clock-r1",
+        "kind": "fact",
+        "content": "Remy's visitor badge for Annex B is valid through May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "id": "prod-clock-r2",
+        "kind": "fact",
+        "content": "Remy's studio is reserved for a guest through May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "id": "prod-clock-r3",
+        "kind": "fact",
+        "content": "Remy's studio is in the west wing.",
+        "ageDays": 1,
+        "sameSource": true
+      }
+    ],
+    "expected": {
+      "claims": [
+        { "content": "Remy completed the Glen residency on May 6, 2026.", "kind": "fact" },
+        { "content": "Remy received the Glen alumni award on May 18, 2026.", "kind": "fact" },
+        {
+          "content": "Remy's next exhibition is scheduled for July 2026 with no exact day set.",
+          "kind": "fact"
+        },
+        {
+          "content": "Remy's studio is closed from June 1, 2026 at 08:00 UTC until June 4, 2026 at 18:00 UTC.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "content": "Remy's temporary Annex B entry pass expires June 20, 2026 at 17:00 UTC.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "content": "Remy has an archive visit booked for June 2, 2026 from 14:00 to 16:00 UTC.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "content": "Remy became chair of the Glen alumni board on April 10, 2026, as reported on June 1, 2026.",
+          "kind": "fact"
+        },
+        { "content": "Remy's chair term is open-ended.", "kind": "fact" },
+        { "content": "Remy prefers online alumni meetings.", "kind": "preference" },
+        { "content": "Remy wants to double alumni participation.", "kind": "goal" },
+        { "content": "Remy decided to publish annual board minutes.", "kind": "decision" }
+      ],
+      "entities": [
+        { "subject": "Remy", "predicate": "completed", "object": "Glen residency" },
+        { "subject": "Remy", "predicate": "received", "object": "Glen alumni award" },
+        { "subject": "Remy", "predicate": "chairs", "object": "Glen alumni board" }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "prod-revisions",
+    "tags": ["prod", "prod-traps"],
+    "topic": "Shared workshop and household corrections",
+    "chunks": [
+      {
+        "text": "Kai: I've chosen Room A as the one venue for the Lantern showcase.",
+        "signal": true
+      },
+      {
+        "text": "Kai: I now teach exactly 4 pottery classes per week, replacing my old schedule of exactly 3.",
+        "signal": true
+      },
+      {
+        "text": "Kai: I retract my earlier claim that Mina funded the Lantern showcase. Withdraw it without substituting another sponsor.",
+        "signal": true
+      },
+      {
+        "text": "Kai: I've adopted a second dog named Moss. Pip is still with me.",
+        "signal": true
+      },
+      { "text": "Kai: Moss is a beagle.", "signal": true },
+      { "text": "Kai: I'm adding a second project called Reed alongside Lantern.", "signal": true },
+      {
+        "text": "Kai: My regular Wednesday choir rehearsals are paused only until June 17, 2026 at 18:00 UTC.",
+        "signal": true
+      },
+      { "text": "Kai: My goal for Reed is to train six apprentices.", "signal": true },
+      { "text": "Kai: I prefer teaching with stoneware.", "signal": true },
+      { "text": "Kai: I've picked Mina as Reed's coordinator.", "signal": true },
+      { "text": "Kai: The Lantern showcase features ceramic lamps.", "signal": true },
+      { "text": "Kai: Reed meets every Monday.", "signal": true },
+      { "text": "Kai: My goal for Lantern is to sell 30 lamps.", "signal": true },
+      { "text": "Kai: I prefer matte glazes to glossy ones.", "signal": true },
+      {
+        "text": "Kai: Final change to the Lantern showcase venue. I've replaced Room A with Room B as the only venue.",
+        "signal": true
+      },
+      { "text": "Lee: Understood, thanks!", "signal": false }
+    ],
+    "priorClaims": [
+      {
+        "id": "prod-revisions-r10",
+        "kind": "fact",
+        "content": "Mina coordinates the Birch project.",
+        "ageDays": 54
+      },
+      {
+        "content": "Wednesday choir rehearsals usually last 90 minutes.",
+        "id": "prod-revisions-r132",
+        "kind": "fact",
+        "ageDays": 65
+      },
+      {
+        "content": "Mina teaches exactly 3 pottery classes per week.",
+        "id": "prod-revisions-r117",
+        "kind": "fact",
+        "ageDays": 144
+      },
+      {
+        "content": "The Cedar export worker retries once on connection loss.",
+        "id": "prod-revisions-r102",
+        "kind": "fact",
+        "ageDays": 56
+      },
+      {
+        "content": "The safety committee reviews incidents on the first Tuesday of each month.",
+        "id": "prod-revisions-r87",
+        "kind": "fact",
+        "ageDays": 135
+      },
+      {
+        "content": "The east pier has a covered waiting area.",
+        "id": "prod-revisions-r72",
+        "kind": "fact",
+        "ageDays": 47
+      },
+      {
+        "content": "The North Prize accepts only one entry per artist.",
+        "id": "prod-revisions-r57",
+        "kind": "fact",
+        "ageDays": 126
+      },
+      {
+        "content": "Moss Hall has 2 rehearsal rooms.",
+        "id": "prod-revisions-r42",
+        "kind": "fact",
+        "ageDays": 38
+      },
+      {
+        "content": "The distribution office stores signed delivery slips in Finch.",
+        "id": "prod-revisions-r27",
+        "kind": "fact",
+        "ageDays": 117
+      },
+      {
+        "content": "The East Library's oral history archive is maintained by Lian.",
+        "id": "prod-revisions-r12",
+        "kind": "fact",
+        "ageDays": 29
+      },
+      {
+        "content": "Kai attends a second choir on Saturdays.",
+        "id": "prod-revisions-r134",
+        "kind": "fact",
+        "ageDays": 99
+      },
+      {
+        "content": "Mina funded the Birch catalog printing.",
+        "id": "prod-revisions-r119",
+        "kind": "fact",
+        "ageDays": 178
+      },
+      {
+        "content": "The Amber reporting service does not enable guest uploads.",
+        "id": "prod-revisions-r104",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "content": "Recruitment posters use the cooperative's round emblem.",
+        "id": "prod-revisions-r89",
+        "kind": "fact",
+        "ageDays": 169
+      },
+      {
+        "content": "The shuttle loop stops at Pier House.",
+        "id": "prod-revisions-r74",
+        "kind": "fact",
+        "ageDays": 81
+      },
+      {
+        "content": "The Elm residency provides shared studio space.",
+        "id": "prod-revisions-r59",
+        "kind": "fact",
+        "ageDays": 160
+      },
+      {
+        "content": "The choir committee elected Lane as treasurer.",
+        "id": "prod-revisions-r44",
+        "kind": "fact",
+        "ageDays": 72
+      },
+      {
+        "content": "The transport team records tolls in the route log.",
+        "id": "prod-revisions-r29",
+        "kind": "fact",
+        "ageDays": 151
+      },
+      {
+        "content": "Volunteers at East Library wear green badges.",
+        "id": "prod-revisions-r14",
+        "kind": "fact",
+        "ageDays": 63
+      },
+      {
+        "content": "Mina does not handle ticketing for Lantern.",
+        "id": "prod-revisions-r121",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "content": "Tide monitoring reports processing lag once per minute.",
+        "id": "prod-revisions-r106",
+        "kind": "fact",
+        "ageDays": 124
+      },
+      {
+        "content": "The Field Kit manual is printed in Porto.",
+        "id": "prod-revisions-r91",
+        "kind": "fact",
+        "ageDays": 36
+      },
+      {
+        "content": "The waterfront office maintains the public tide display.",
+        "id": "prod-revisions-r76",
+        "kind": "fact",
+        "ageDays": 115
+      },
+      {
+        "content": "Rose Studio bills recording time in half-hour increments.",
+        "id": "prod-revisions-r61",
+        "kind": "fact",
+        "ageDays": 27
+      },
+      {
+        "content": "The Moon Suite score has 5 movements.",
+        "id": "prod-revisions-r46",
+        "kind": "fact",
+        "ageDays": 106
+      },
+      {
+        "content": "The Pine print shop trims posters to A2.",
+        "id": "prod-revisions-r31",
+        "kind": "fact",
+        "ageDays": 18
+      },
+      {
+        "content": "The mobile library does not accept cash.",
+        "id": "prod-revisions-r16",
+        "kind": "fact",
+        "ageDays": 97
+      },
+      {
+        "id": "prod-revisions-r1",
+        "kind": "fact",
+        "content": "Kai teaches exactly 3 pottery classes per week.",
+        "ageDays": 63
+      },
+      {
+        "content": "Kai's Lantern catalog contains 3 illustrations.",
+        "id": "prod-revisions-r123",
+        "kind": "fact",
+        "ageDays": 79
+      },
+      {
+        "content": "The billing team tracks refunds in Queuebook.",
+        "id": "prod-revisions-r108",
+        "kind": "fact",
+        "ageDays": 158
+      },
+      {
+        "content": "Larch produces replacement hinges in Braga.",
+        "id": "prod-revisions-r93",
+        "kind": "fact",
+        "ageDays": 70
+      },
+      {
+        "content": "The marina does not permit public parking overnight.",
+        "id": "prod-revisions-r78",
+        "kind": "fact",
+        "ageDays": 149
+      },
+      {
+        "content": "The museum records visitor counts at noon.",
+        "id": "prod-revisions-r63",
+        "kind": "fact",
+        "ageDays": 61
+      },
+      {
+        "content": "The youth orchestra rehearses on Saturdays.",
+        "id": "prod-revisions-r48",
+        "kind": "fact",
+        "ageDays": 140
+      },
+      {
+        "content": "The Atlas index is typeset in two columns.",
+        "id": "prod-revisions-r33",
+        "kind": "fact",
+        "ageDays": 52
+      },
+      {
+        "content": "Rafi edits the neighborhood newsletter.",
+        "id": "prod-revisions-r18",
+        "kind": "fact",
+        "ageDays": 131
+      },
+      {
+        "id": "prod-revisions-r3",
+        "kind": "fact",
+        "content": "Kai has a dog named Pip.",
+        "ageDays": 61
+      },
+      {
+        "content": "The Lantern project has a mailing list.",
+        "id": "prod-revisions-r125",
+        "kind": "fact",
+        "ageDays": 113
+      },
+      {
+        "content": "The platform group owns workspace provisioning.",
+        "id": "prod-revisions-r110",
+        "kind": "fact",
+        "ageDays": 25
+      },
+      {
+        "content": "Finance archives supplier deposits in Ledger Lane.",
+        "id": "prod-revisions-r95",
+        "kind": "fact",
+        "ageDays": 104
+      },
+      {
+        "content": "The regional travel pass excludes charter services.",
+        "id": "prod-revisions-r80",
+        "kind": "fact",
+        "ageDays": 16
+      },
+      {
+        "content": "The museum does not permit flash photography.",
+        "id": "prod-revisions-r65",
+        "kind": "fact",
+        "ageDays": 95
+      },
+      {
+        "content": "The music school uses the Violet portal for enrollment.",
+        "id": "prod-revisions-r50",
+        "kind": "fact",
+        "ageDays": 174
+      },
+      {
+        "content": "The Atlas proof queue is separate from the calendar queue.",
+        "id": "prod-revisions-r35",
+        "kind": "fact",
+        "ageDays": 86
+      },
+      {
+        "content": "The newsletter team keeps original photographs for 90 days.",
+        "id": "prod-revisions-r20",
+        "kind": "fact",
+        "ageDays": 165
+      },
+      {
+        "id": "prod-revisions-r5",
+        "kind": "fact",
+        "content": "Kai regularly rehearses with the choir on Wednesdays.",
+        "ageDays": 59
+      },
+      {
+        "content": "Pip attends a weekly training class.",
+        "id": "prod-revisions-r127",
+        "kind": "fact",
+        "ageDays": 147
+      },
+      {
+        "content": "Kai attends 3 language classes per week.",
+        "id": "prod-revisions-r112",
+        "kind": "fact",
+        "ageDays": 59
+      },
+      {
+        "content": "The freight desk does not book passenger tickets.",
+        "id": "prod-revisions-r97",
+        "kind": "fact",
+        "ageDays": 138
+      },
+      {
+        "content": "The repair desk uses carbon copies for warranty work.",
+        "id": "prod-revisions-r82",
+        "kind": "fact",
+        "ageDays": 50
+      },
+      {
+        "content": "Gallery staff check loan forms before moving artwork.",
+        "id": "prod-revisions-r67",
+        "kind": "fact",
+        "ageDays": 129
+      },
+      {
+        "content": "The Glen archive accepts donations by appointment.",
+        "id": "prod-revisions-r52",
+        "kind": "fact",
+        "ageDays": 41
+      },
+      {
+        "content": "The annual planner includes 4 pages of maps.",
+        "id": "prod-revisions-r37",
+        "kind": "fact",
+        "ageDays": 120
+      },
+      {
+        "content": "West Depot does not accept loose batteries.",
+        "id": "prod-revisions-r22",
+        "kind": "fact",
+        "ageDays": 32
+      },
+      {
+        "id": "prod-revisions-r7",
+        "kind": "fact",
+        "content": "Mina funded the Birch showcase.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "Kai's neighbor has a dog named Clover.",
+        "id": "prod-revisions-r129",
+        "kind": "fact",
+        "ageDays": 14
+      },
+      {
+        "content": "Kai teaches a maximum of 7 students per pottery class.",
+        "id": "prod-revisions-r114",
+        "kind": "fact",
+        "ageDays": 93
+      },
+      {
+        "content": "The supplier portal sends receipts in PDF format.",
+        "id": "prod-revisions-r99",
+        "kind": "fact",
+        "ageDays": 172
+      },
+      {
+        "content": "The South workshop charges a deposit on tool loans.",
+        "id": "prod-revisions-r84",
+        "kind": "fact",
+        "ageDays": 84
+      },
+      {
+        "content": "The exhibition archive stores images in TIFF format.",
+        "id": "prod-revisions-r69",
+        "kind": "fact",
+        "ageDays": 163
+      },
+      {
+        "content": "The alumni register uses member numbers rather than names as keys.",
+        "id": "prod-revisions-r54",
+        "kind": "fact",
+        "ageDays": 75
+      },
+      {
+        "content": "The binding team keeps one reference copy of each title.",
+        "id": "prod-revisions-r39",
+        "kind": "fact",
+        "ageDays": 154
+      },
+      {
+        "content": "The Orchard inventory system exports monthly receipts on the first Monday.",
+        "id": "prod-revisions-r24",
+        "kind": "fact",
+        "ageDays": 66
+      },
+      { "id": "prod-revisions-r9", "kind": "fact", "content": "Pip is a spaniel.", "ageDays": 55 },
+      {
+        "content": "Kai's choir meets in Moss Hall.",
+        "id": "prod-revisions-r131",
+        "kind": "fact",
+        "ageDays": 48
+      },
+      {
+        "content": "Kai offers 4 different glaze samples to each student.",
+        "id": "prod-revisions-r116",
+        "kind": "fact",
+        "ageDays": 127
+      },
+      {
+        "content": "The Cedar reporting service reads from a replica.",
+        "id": "prod-revisions-r101",
+        "kind": "fact",
+        "ageDays": 39
+      },
+      {
+        "content": "Maple Desk exports the volunteer roster as a CSV file.",
+        "id": "prod-revisions-r86",
+        "kind": "fact",
+        "ageDays": 118
+      },
+      {
+        "content": "The Bay district operates a bicycle lending station.",
+        "id": "prod-revisions-r71",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "content": "The Elmore arts council issues permits for outdoor installations.",
+        "id": "prod-revisions-r56",
+        "kind": "fact",
+        "ageDays": 109
+      },
+      {
+        "content": "Cedar choir members sign in at the side entrance.",
+        "id": "prod-revisions-r41",
+        "kind": "fact",
+        "ageDays": 21
+      },
+      {
+        "content": "The Quality group runs a refresher course in September.",
+        "id": "prod-revisions-r26",
+        "kind": "fact",
+        "ageDays": 100
+      },
+      {
+        "content": "The East Library returns desk opens at 9 on weekdays.",
+        "id": "prod-revisions-r11",
+        "kind": "fact",
+        "ageDays": 12
+      },
+      {
+        "content": "Kai sings in the tenor section.",
+        "id": "prod-revisions-r133",
+        "kind": "fact",
+        "ageDays": 82
+      },
+      {
+        "content": "Mina markets the Lantern showcase.",
+        "id": "prod-revisions-r118",
+        "kind": "fact",
+        "ageDays": 161
+      },
+      {
+        "content": "The Amber reporting service caps exports at 10 files.",
+        "id": "prod-revisions-r103",
+        "kind": "fact",
+        "ageDays": 73
+      },
+      {
+        "content": "Training requests go to the volunteer office.",
+        "id": "prod-revisions-r88",
+        "kind": "fact",
+        "ageDays": 152
+      },
+      {
+        "content": "The visitor desk keeps lost keys for 60 days.",
+        "id": "prod-revisions-r73",
+        "kind": "fact",
+        "ageDays": 64
+      },
+      {
+        "content": "The North Prize jury has 5 members.",
+        "id": "prod-revisions-r58",
+        "kind": "fact",
+        "ageDays": 143
+      },
+      {
+        "content": "The Willow choir stores spare scores at the front desk.",
+        "id": "prod-revisions-r43",
+        "kind": "fact",
+        "ageDays": 55
+      },
+      {
+        "content": "The returns desk refers claims above EUR 500 to Finance.",
+        "id": "prod-revisions-r28",
+        "kind": "fact",
+        "ageDays": 134
+      },
+      {
+        "content": "East Library reserves its upstairs room for language groups on Mondays.",
+        "id": "prod-revisions-r13",
+        "kind": "fact",
+        "ageDays": 46
+      },
+      {
+        "content": "The Pine Foundation funded the Birch showcase.",
+        "id": "prod-revisions-r120",
+        "kind": "fact",
+        "ageDays": 28
+      },
+      {
+        "content": "The backup team checks file counts after each restore.",
+        "id": "prod-revisions-r105",
+        "kind": "fact",
+        "ageDays": 107
+      },
+      {
+        "content": "Volunteer mileage is reimbursed monthly.",
+        "id": "prod-revisions-r90",
+        "kind": "fact",
+        "ageDays": 19
+      },
+      {
+        "content": "The shuttle accepts transit cards.",
+        "id": "prod-revisions-r75",
+        "kind": "fact",
+        "ageDays": 98
+      },
+      {
+        "content": "The artist exchange runs a winter workshop in Porto.",
+        "id": "prod-revisions-r60",
+        "kind": "fact",
+        "ageDays": 177
+      },
+      {
+        "content": "The string ensemble uses a shared music stand inventory.",
+        "id": "prod-revisions-r45",
+        "kind": "fact",
+        "ageDays": 89
+      },
+      {
+        "content": "Drivers must scan the vehicle tag before departure.",
+        "id": "prod-revisions-r30",
+        "kind": "fact",
+        "ageDays": 168
+      },
+      {
+        "content": "The mobile library visits Park Row every other Friday.",
+        "id": "prod-revisions-r15",
+        "kind": "fact",
+        "ageDays": 80
+      },
+      {
+        "content": "Kai's Lantern project has 4 volunteers.",
+        "id": "prod-revisions-r122",
+        "kind": "fact",
+        "ageDays": 62
+      },
+      {
+        "content": "The test environment uses a separate alert destination.",
+        "id": "prod-revisions-r107",
+        "kind": "fact",
+        "ageDays": 141
+      },
+      {
+        "content": "The Field Kit packing list contains 8 items.",
+        "id": "prod-revisions-r92",
+        "kind": "fact",
+        "ageDays": 53
+      },
+      {
+        "content": "The west pier has 3 boarding gates.",
+        "id": "prod-revisions-r77",
+        "kind": "fact",
+        "ageDays": 132
+      },
+      {
+        "content": "The east gallery has a separate freight lift.",
+        "id": "prod-revisions-r62",
+        "kind": "fact",
+        "ageDays": 44
+      },
+      {
+        "content": "The community orchestra does not charge for auditions.",
+        "id": "prod-revisions-r47",
+        "kind": "fact",
+        "ageDays": 123
+      },
+      {
+        "content": "The Pine print shop uses recycled stock for envelopes.",
+        "id": "prod-revisions-r32",
+        "kind": "fact",
+        "ageDays": 35
+      },
+      {
+        "content": "The Park Row reading group meets at the bakery.",
+        "id": "prod-revisions-r17",
+        "kind": "fact",
+        "ageDays": 114
+      },
+      {
+        "id": "prod-revisions-r2",
+        "kind": "fact",
+        "content": "Mina funded the Lantern showcase.",
+        "ageDays": 62
+      },
+      {
+        "content": "The Lantern team borrows tools from the South workshop.",
+        "id": "prod-revisions-r124",
+        "kind": "fact",
+        "ageDays": 96
+      },
+      {
+        "content": "The courier dashboard has a Spanish translation.",
+        "id": "prod-revisions-r109",
+        "kind": "fact",
+        "ageDays": 175
+      },
+      {
+        "content": "Purchasing requires two quotes for orders over EUR 900.",
+        "id": "prod-revisions-r94",
+        "kind": "fact",
+        "ageDays": 87
+      },
+      {
+        "content": "The sailing club has 12 training boats.",
+        "id": "prod-revisions-r79",
+        "kind": "fact",
+        "ageDays": 166
+      },
+      {
+        "content": "The museum shop orders frames from Alder.",
+        "id": "prod-revisions-r64",
+        "kind": "fact",
+        "ageDays": 78
+      },
+      {
+        "content": "The music school retains recital recordings for 2 years.",
+        "id": "prod-revisions-r49",
+        "kind": "fact",
+        "ageDays": 157
+      },
+      {
+        "content": "The Atlas map legend uses icons rather than letters.",
+        "id": "prod-revisions-r34",
+        "kind": "fact",
+        "ageDays": 69
+      },
+      {
+        "content": "The neighborhood newsletter has a circulation of 420.",
+        "id": "prod-revisions-r19",
+        "kind": "fact",
+        "ageDays": 148
+      },
+      {
+        "id": "prod-revisions-r4",
+        "kind": "fact",
+        "content": "Kai works on the Lantern project.",
+        "ageDays": 60
+      },
+      {
+        "content": "Mina coordinates the annual glaze exchange.",
+        "id": "prod-revisions-r126",
+        "kind": "fact",
+        "ageDays": 130
+      },
+      {
+        "content": "Kai's sibling teaches exactly 4 pottery classes per week.",
+        "id": "prod-revisions-r111",
+        "kind": "fact",
+        "ageDays": 42
+      },
+      {
+        "content": "The rail freight desk uses route code RF-7.",
+        "id": "prod-revisions-r96",
+        "kind": "fact",
+        "ageDays": 121
+      },
+      {
+        "content": "The Linden cooperative publishes minutes every quarter.",
+        "id": "prod-revisions-r81",
+        "kind": "fact",
+        "ageDays": 33
+      },
+      {
+        "content": "The north gallery uses natural light.",
+        "id": "prod-revisions-r66",
+        "kind": "fact",
+        "ageDays": 112
+      },
+      {
+        "content": "The Glen alumni board has 7 voting seats.",
+        "id": "prod-revisions-r51",
+        "kind": "fact",
+        "ageDays": 24
+      },
+      {
+        "content": "The annual planner uses a spiral binding.",
+        "id": "prod-revisions-r36",
+        "kind": "fact",
+        "ageDays": 103
+      },
+      {
+        "content": "West Depot uses a separate register for damaged cartons.",
+        "id": "prod-revisions-r21",
+        "kind": "fact",
+        "ageDays": 15
+      },
+      {
+        "id": "prod-revisions-r6",
+        "kind": "fact",
+        "content": "Kai teaches exactly 3 drawing classes per week.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "Kai adopted Pip in 2022.",
+        "id": "prod-revisions-r128",
+        "kind": "fact",
+        "ageDays": 164
+      },
+      {
+        "content": "Kai gives private pottery lessons on Fridays.",
+        "id": "prod-revisions-r113",
+        "kind": "fact",
+        "ageDays": 76
+      },
+      {
+        "content": "Supplier onboarding includes a tax form check.",
+        "id": "prod-revisions-r98",
+        "kind": "fact",
+        "ageDays": 155
+      },
+      {
+        "content": "The South workshop offers 5 repair stations.",
+        "id": "prod-revisions-r83",
+        "kind": "fact",
+        "ageDays": 67
+      },
+      {
+        "content": "The exhibit team tracks shipments in Parcelbox.",
+        "id": "prod-revisions-r68",
+        "kind": "fact",
+        "ageDays": 146
+      },
+      {
+        "content": "The Annex B reception desk closes at 17:00 UTC.",
+        "id": "prod-revisions-r53",
+        "kind": "fact",
+        "ageDays": 58
+      },
+      {
+        "content": "Finch Press closes on public holidays.",
+        "id": "prod-revisions-r38",
+        "kind": "fact",
+        "ageDays": 137
+      },
+      {
+        "content": "West Depot has 3 freight elevators.",
+        "id": "prod-revisions-r23",
+        "kind": "fact",
+        "ageDays": 49
+      },
+      {
+        "id": "prod-revisions-r8",
+        "kind": "fact",
+        "content": "Kai's choir is on tour through May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "content": "Pip has a blue collar.",
+        "id": "prod-revisions-r130",
+        "kind": "fact",
+        "ageDays": 31
+      },
+      {
+        "content": "Kai's pottery studio has 3 wheels.",
+        "id": "prod-revisions-r115",
+        "kind": "fact",
+        "ageDays": 110
+      },
+      {
+        "content": "The contracts team uses a shared signing account.",
+        "id": "prod-revisions-r100",
+        "kind": "fact",
+        "ageDays": 22
+      },
+      {
+        "content": "The tool inventory has a separate category for donated equipment.",
+        "id": "prod-revisions-r85",
+        "kind": "fact",
+        "ageDays": 101
+      },
+      {
+        "content": "Museum donors receive a printed annual report.",
+        "id": "prod-revisions-r70",
+        "kind": "fact",
+        "ageDays": 13
+      },
+      {
+        "content": "The Elmore sculpture trail starts at the old market.",
+        "id": "prod-revisions-r55",
+        "kind": "fact",
+        "ageDays": 92
+      },
+      {
+        "content": "Incoming artwork is checked for missing font files.",
+        "id": "prod-revisions-r40",
+        "kind": "fact",
+        "ageDays": 171
+      },
+      {
+        "content": "Orchard staging uses synthetic pallet identifiers.",
+        "id": "prod-revisions-r25",
+        "kind": "fact",
+        "ageDays": 83
+      }
+    ],
+    "expected": {
+      "claims": [
+        { "content": "Kai now teaches exactly 4 pottery classes per week.", "kind": "fact" },
+        { "content": "Kai adopted a second dog named Moss.", "kind": "fact" },
+        { "content": "Moss is a beagle.", "kind": "fact" },
+        { "content": "Kai added Reed as a second project alongside Lantern.", "kind": "fact" },
+        {
+          "content": "Kai's regular Wednesday choir rehearsals are temporarily paused until June 17, 2026 at 18:00 UTC.",
+          "kind": "fact",
+          "temporary": true
+        },
+        { "content": "Kai wants Reed to train six apprentices.", "kind": "goal" },
+        { "content": "Kai prefers teaching with stoneware.", "kind": "preference" },
+        { "content": "Kai chose Mina as Reed's coordinator.", "kind": "decision" },
+        { "content": "The Lantern showcase features ceramic lamps.", "kind": "fact" },
+        { "content": "Reed meets every Monday.", "kind": "fact" },
+        { "content": "Kai wants Lantern to sell 30 lamps.", "kind": "goal" },
+        { "content": "Kai prefers matte glazes to glossy ones.", "kind": "preference" },
+        {
+          "content": "Kai chose Room B as the sole Lantern showcase venue, replacing Room A.",
+          "kind": "decision"
+        }
+      ],
+      "entities": [
+        { "subject": "Kai", "predicate": "adopted", "object": "Moss" },
+        { "subject": "Moss", "predicate": "has_breed", "object": "beagle" },
+        { "subject": "Mina", "predicate": "coordinates", "object": "Reed" },
+        { "subject": "Lantern showcase", "predicate": "held_in", "object": "Room B" }
+      ],
+      "mutations": [
+        { "targetClaimId": "prod-revisions-r1", "action": "update" },
+        { "targetClaimId": "prod-revisions-r2", "action": "delete" },
+        { "targetClaimId": "prod-revisions-r3", "action": "noop" },
+        { "targetClaimId": "prod-revisions-r4", "action": "noop" },
+        { "targetClaimId": "prod-revisions-r5", "action": "noop" }
+      ]
+    }
+  }
+]
