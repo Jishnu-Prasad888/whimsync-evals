@@ -1,0 +1,265 @@
+{
+  "case": "docx-invoice",
+  "tier": "balanced",
+  "suite": "docx",
+  "quality_mode": "pages",
+  "gold_status": "verified",
+  "labels_status": "verified",
+  "pdf_sha256": "0ad4101a504a43f4420b607456464d2098b7cc4eb79e39a2a1e3580ceed85a88",
+  "operational": {
+    "status": "success",
+    "error": null,
+    "exit_code": 0,
+    "wall_seconds": 2.373,
+    "duration_seconds": 0.361,
+    "seconds_per_page": 0.361,
+    "total_pages": 1,
+    "vlm_page_count": 0,
+    "vlm_page_ratio": 0.0,
+    "llamaparse_page_count": 0,
+    "routes": {
+      "native": 1,
+      "vlm": 0,
+      "llamaparse": 0,
+      "empty": 0
+    },
+    "vlm_calls": 0,
+    "vlm_failures": 0,
+    "retries": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "usage": {
+      "gemini": {},
+      "llamaparse": {
+        "pages": 0,
+        "cached_pages": 0,
+        "tier": null
+      },
+      "judge": {},
+      "pages": 1
+    },
+    "output_chars": 774,
+    "vlm_available": false
+  },
+  "units": [
+    {
+      "id": "p001",
+      "pages": [
+        1
+      ],
+      "tags": [
+        "docx",
+        "table"
+      ],
+      "gold_sha256": "c7914e694549afd5eeeebc0c8262801f4d193ee02734bfb5c17b5e3851775386",
+      "candidate_sha256": "c56ab5936df0673535c0357e35bd44b9de503bcc48458782c33157c404780d0d",
+      "candidate_chars": 774,
+      "metrics": {
+        "empty_output": 0.0,
+        "text_similarity": 0.9955423476968797,
+        "char_similarity": 1.0,
+        "word_precision": 0.8909090909090909,
+        "word_recall": 0.9423076923076923,
+        "word_f1": 0.9158878504672897,
+        "reading_order": 0.9423076923076923,
+        "length_ratio": 1.008955223880597,
+        "heading_f1": 1.0,
+        "heading_text_f1": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 0.0,
+        "table_detection": 0.5,
+        "table_shape_match": 0.0,
+        "table_row_count_match": 0.0,
+        "table_col_count_match": 0.5,
+        "table_cell_accuracy": 0.7142857142857143,
+        "table_numeric_recall": 0.8181818181818182,
+        "numeric_precision": 0.7777777777777778,
+        "numeric_recall": 0.875,
+        "required_phrase_recall": null
+      },
+      "details": {
+        "cjk_share": 0.0,
+        "headings": {
+          "gold": [
+            [
+              1,
+              "invoice inv-2026-0417"
+            ]
+          ],
+          "candidate": [
+            [
+              1,
+              "invoice inv-2026-0417"
+            ]
+          ]
+        },
+        "markdown_issues": [
+          "table_column_mismatch"
+        ],
+        "tables": {
+          "gold": 2,
+          "candidate": 1,
+          "spurious": 0,
+          "matches": [
+            {
+              "gold_table": 0,
+              "pred_table": 0,
+              "gold_shape": [
+                5,
+                5
+              ],
+              "pred_shape": [
+                10,
+                5
+              ],
+              "cell_accuracy": 1.0
+            }
+          ]
+        },
+        "missing_numbers": [
+          "1300.46",
+          "210.00",
+          "6634.00",
+          "8144.46"
+        ],
+        "unexpected_numbers": [
+          "0.46",
+          "00",
+          "130",
+          "210",
+          "4.00",
+          "4.46",
+          "663",
+          "814"
+        ]
+      },
+      "judge": null
+    }
+  ],
+  "routing": [
+    {
+      "case": "docx-invoice",
+      "page": 1,
+      "expected_route": "native_acceptable",
+      "actual_route": "native",
+      "vlm_failed": false,
+      "outcome": "correct",
+      "classifier_reasons": [
+        "vector-table"
+      ],
+      "expected_classifier_reasons": [],
+      "reasons_match": null,
+      "tags": [
+        "docx",
+        "table"
+      ]
+    }
+  ],
+  "stages": {
+    "case": "docx-invoice",
+    "tier": "balanced",
+    "measured": true,
+    "policy": {
+      "empty": "none",
+      "garbled": "llamaparse",
+      "scanned": "llamaparse",
+      "no-text": "llamaparse",
+      "sparse-vector": "llamaparse",
+      "sparse-raster": "pymupdf",
+      "sparse-text": "llamaparse",
+      "vector-graphic": "llamaparse",
+      "dense-vector-table": "llamaparse",
+      "vector-table": "pymupdf",
+      "embedded-images": "pymupdf"
+    },
+    "pages": [
+      {
+        "page": 1,
+        "reasons": [
+          "vector-table"
+        ],
+        "expected_reasons": [],
+        "signals": {
+          "text_coverage": 0.1756,
+          "image_coverage": 0.2516,
+          "raster_coverage": 0.0,
+          "vg_coverage": 0.2516,
+          "text_length": 671
+        },
+        "expected_route": "native_acceptable",
+        "planned": "pymupdf",
+        "route": "native",
+        "degraded": false,
+        "llamaparse_failed": false,
+        "vlm_failed": false,
+        "figures_sent": 0,
+        "images_enriched": 0,
+        "tags": [
+          "docx",
+          "table"
+        ]
+      }
+    ],
+    "figures": {
+      "crops_total": 0,
+      "crops_sent": 0,
+      "crops_described": 0,
+      "crops_cached": 0,
+      "crops_duplicate": 0,
+      "crops_decorative": 0,
+      "crops_filtered": {},
+      "crop_bytes": 0,
+      "est_image_tokens": 0,
+      "cost_guard_skipped_crops": []
+    },
+    "llamaparse": {
+      "enabled": false,
+      "pages": 0,
+      "cached_pages": 0,
+      "failed_pages": 0,
+      "jobs": 0
+    },
+    "lane_quality": {
+      "native": {
+        "text_similarity": 0.9955423476968797,
+        "table_cell_accuracy": 0.7142857142857143,
+        "judge_overall": null,
+        "units": 1
+      }
+    },
+    "merge": {
+      "reading_order": 0.9423076923076923,
+      "heading_sequence": 1.0,
+      "markdown_valid": 0.0,
+      "empty_output": 0.0,
+      "link_precision": null,
+      "link_recall": null,
+      "link_target_recall": null
+    }
+  },
+  "fingerprint": {
+    "extractor_commit": "573ba75",
+    "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_versions": {
+      "full_page_scan": "b0a2ce3a2475",
+      "figures": "ed4fcfab0fcc"
+    },
+    "render_scale": {
+      "balanced": 2.5,
+      "max": 2.5
+    },
+    "settings": {
+      "vlm_concurrency": 3,
+      "vlm_max_retries": 3,
+      "vlm_delay_seconds": 0.5,
+      "vlm_rpm": 0.0
+    },
+    "versions": {
+      "pymupdf": "1.28.2",
+      "pymupdf4llm": "1.28.2",
+      "google-genai": "2.22.0",
+      "python": "3.12.16"
+    }
+  }
+}

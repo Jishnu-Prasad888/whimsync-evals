@@ -1,0 +1,2508 @@
+[
+  {
+    "case": "docx-img-chart",
+    "tier": "balanced",
+    "suite": "docx-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "5881f40826aba4342f6756b8b9eadba8797b7a3275e7b3a04cd43e291783d70c",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.018,
+      "duration_seconds": 0.159,
+      "seconds_per_page": 0.159,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 93,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "image",
+          "chart"
+        ],
+        "gold_sha256": "6330fb9fe61de56fcc92b29057b351cb4a9dfbe939f3e918ee29e268affbcd47",
+        "candidate_sha256": "bb1244bb8bc442fc0631678451ee5a41d1fab5f862de269219c36d9b811f4bda",
+        "candidate_chars": 93,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.7312775330396477,
+          "char_similarity": 0.7446808510638299,
+          "word_precision": 1.0,
+          "word_recall": 0.48,
+          "word_f1": 0.6486486486486487,
+          "reading_order": 0.48,
+          "length_ratio": 0.5763888888888888,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 0.0,
+          "table_shape_match": 0.0,
+          "table_row_count_match": 0.0,
+          "table_col_count_match": 0.0,
+          "table_cell_accuracy": 0.0,
+          "table_numeric_recall": 0.0,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "shipping report"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "shipping report"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "1",
+            "124",
+            "167",
+            "198",
+            "2",
+            "2026",
+            "213",
+            "3",
+            "4"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Units shipped 2026",
+            "124",
+            "213",
+            "167",
+            "198"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-img-chart",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "docx",
+          "image",
+          "chart"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-img-chart",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0178,
+            "image_coverage": 0.1446,
+            "raster_coverage": 0.1446,
+            "vg_coverage": 0.0,
+            "text_length": 83
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "image",
+            "chart"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 16147,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.7312775330396477,
+          "table_cell_accuracy": 0.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.48,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "odt-img-chart",
+    "tier": "balanced",
+    "suite": "odt-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "6dee2eeb7a4bcf4fec4eb0d47b4fc8d90961f19d7489db1fc8dfbf91e7317439",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.018,
+      "duration_seconds": 0.137,
+      "seconds_per_page": 0.137,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 93,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "odt",
+          "image",
+          "chart"
+        ],
+        "gold_sha256": "6330fb9fe61de56fcc92b29057b351cb4a9dfbe939f3e918ee29e268affbcd47",
+        "candidate_sha256": "bb1244bb8bc442fc0631678451ee5a41d1fab5f862de269219c36d9b811f4bda",
+        "candidate_chars": 93,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.7312775330396477,
+          "char_similarity": 0.7446808510638299,
+          "word_precision": 1.0,
+          "word_recall": 0.48,
+          "word_f1": 0.6486486486486487,
+          "reading_order": 0.48,
+          "length_ratio": 0.5763888888888888,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 0.0,
+          "table_shape_match": 0.0,
+          "table_row_count_match": 0.0,
+          "table_col_count_match": 0.0,
+          "table_cell_accuracy": 0.0,
+          "table_numeric_recall": 0.0,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "shipping report"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "shipping report"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "1",
+            "124",
+            "167",
+            "198",
+            "2",
+            "2026",
+            "213",
+            "3",
+            "4"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Units shipped 2026",
+            "124",
+            "213",
+            "167",
+            "198"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "odt-img-chart",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "odt",
+          "image",
+          "chart"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "odt-img-chart",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0178,
+            "image_coverage": 0.1446,
+            "raster_coverage": 0.1446,
+            "vg_coverage": 0.0,
+            "text_length": 83
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "odt",
+            "image",
+            "chart"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 16147,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.7312775330396477,
+          "table_cell_accuracy": 0.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.48,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-img-flowchart",
+    "tier": "balanced",
+    "suite": "docx-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "57f86e812666ce5d30e8e3e824c5d09aec18f0757fc35c2ab765cedebfc35181",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.667,
+      "duration_seconds": 0.139,
+      "seconds_per_page": 0.139,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 92,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "image",
+          "flowchart"
+        ],
+        "gold_sha256": "4a8b10ff5900d6e51cb106c224c14987bc32fc0d4f014bca4fd85a7a3106cbff",
+        "candidate_sha256": "c4793126921976521c62ba2e0f4ed52f1124566cf759d5b11f8ba71db2591548",
+        "candidate_chars": 92,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.6259541984732824,
+          "char_similarity": 0.6979166666666667,
+          "word_precision": 1.0,
+          "word_recall": 0.4666666666666667,
+          "word_f1": 0.6363636363636364,
+          "reading_order": 0.4666666666666667,
+          "length_ratio": 0.45555555555555555,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "order handling"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "order handling"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Receive order",
+            "Check stock",
+            "Pack items",
+            "Ship parcel"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-img-flowchart",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "docx",
+          "image",
+          "flowchart"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-img-flowchart",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0172,
+            "image_coverage": 0.0594,
+            "raster_coverage": 0.0594,
+            "vg_coverage": 0.0,
+            "text_length": 82
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "image",
+            "flowchart"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 10414,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.6259541984732824,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.4666666666666667,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "odt-img-flowchart",
+    "tier": "balanced",
+    "suite": "odt-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "46133a4ba3e96aae08869772a75c64f06bc333be37e316076a1df7d658d2e81b",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.667,
+      "duration_seconds": 0.137,
+      "seconds_per_page": 0.137,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 92,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "odt",
+          "image",
+          "flowchart"
+        ],
+        "gold_sha256": "4a8b10ff5900d6e51cb106c224c14987bc32fc0d4f014bca4fd85a7a3106cbff",
+        "candidate_sha256": "c4793126921976521c62ba2e0f4ed52f1124566cf759d5b11f8ba71db2591548",
+        "candidate_chars": 92,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.6259541984732824,
+          "char_similarity": 0.6979166666666667,
+          "word_precision": 1.0,
+          "word_recall": 0.4666666666666667,
+          "word_f1": 0.6363636363636364,
+          "reading_order": 0.4666666666666667,
+          "length_ratio": 0.45555555555555555,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "order handling"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "order handling"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Receive order",
+            "Check stock",
+            "Pack items",
+            "Ship parcel"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "odt-img-flowchart",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "odt",
+          "image",
+          "flowchart"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "odt-img-flowchart",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0172,
+            "image_coverage": 0.0594,
+            "raster_coverage": 0.0594,
+            "vg_coverage": 0.0,
+            "text_length": 82
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "odt",
+            "image",
+            "flowchart"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 10414,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.6259541984732824,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.4666666666666667,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-img-screenshot",
+    "tier": "balanced",
+    "suite": "docx-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "3430e6cdcfccbfbe9bd8abc5a1301b357938d81819f23593370fbd95ab8c549b",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.617,
+      "duration_seconds": 0.155,
+      "seconds_per_page": 0.155,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 97,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "image",
+          "screenshot"
+        ],
+        "gold_sha256": "dacee115d3fff41754cdaa86fe6db38d0127795397371da0b989b4bc5464f68e",
+        "candidate_sha256": "af64cc2f1f0134c80241a20978473a402850fab3e3cbac70b04841938a5b1d90",
+        "candidate_chars": 97,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.6192170818505338,
+          "char_similarity": 0.6200873362445415,
+          "word_precision": 1.0,
+          "word_recall": 0.46875,
+          "word_f1": 0.6382978723404256,
+          "reading_order": 0.46875,
+          "length_ratio": 0.4484536082474227,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "backup guide"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "backup guide"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "-7",
+            "02",
+            "30",
+            "45"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Backup Settings",
+            "02:30",
+            "45 days",
+            "vault-mumbai-7",
+            "Save changes"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-img-screenshot",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "docx",
+          "image",
+          "screenshot"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-img-screenshot",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0172,
+            "image_coverage": 0.1286,
+            "raster_coverage": 0.1286,
+            "vg_coverage": 0.0,
+            "text_length": 87
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "image",
+            "screenshot"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 18305,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.6192170818505338,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.46875,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "odt-img-screenshot",
+    "tier": "balanced",
+    "suite": "odt-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "aacbf44a2f3b0123c4943acf469eeef3949cbf183b6628ccdda5ce8acd3492f7",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.718,
+      "duration_seconds": 0.164,
+      "seconds_per_page": 0.164,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 97,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "odt",
+          "image",
+          "screenshot"
+        ],
+        "gold_sha256": "dacee115d3fff41754cdaa86fe6db38d0127795397371da0b989b4bc5464f68e",
+        "candidate_sha256": "af64cc2f1f0134c80241a20978473a402850fab3e3cbac70b04841938a5b1d90",
+        "candidate_chars": 97,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.6192170818505338,
+          "char_similarity": 0.6200873362445415,
+          "word_precision": 1.0,
+          "word_recall": 0.46875,
+          "word_f1": 0.6382978723404256,
+          "reading_order": 0.46875,
+          "length_ratio": 0.4484536082474227,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "backup guide"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "backup guide"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "-7",
+            "02",
+            "30",
+            "45"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Backup Settings",
+            "02:30",
+            "45 days",
+            "vault-mumbai-7",
+            "Save changes"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "odt-img-screenshot",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "odt",
+          "image",
+          "screenshot"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "odt-img-screenshot",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0172,
+            "image_coverage": 0.1286,
+            "raster_coverage": 0.1286,
+            "vg_coverage": 0.0,
+            "text_length": 87
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "odt",
+            "image",
+            "screenshot"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 18305,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.6192170818505338,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.46875,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-img-scanned-text",
+    "tier": "balanced",
+    "suite": "docx-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "3106d5882441e0bc8cc0d77a1d64d683a1e632b5c03c286c8f29625d1e29c5e0",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.767,
+      "duration_seconds": 0.194,
+      "seconds_per_page": 0.194,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 84,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "image",
+          "scanned-text"
+        ],
+        "gold_sha256": "a04ebf44366b9c123a8037a4c515b37ad71c3b1dfa1ad4a18bb015c8e67362d2",
+        "candidate_sha256": "cf3962164834a5f03128797f9b6ac935c40c4d88b6c9379161f50ebbf0c15dc8",
+        "candidate_chars": 84,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.5156794425087108,
+          "char_similarity": 0.5191489361702128,
+          "word_precision": 1.0,
+          "word_recall": 0.34285714285714286,
+          "word_f1": 0.5106382978723404,
+          "reading_order": 0.34285714285714286,
+          "length_ratio": 0.3474178403755869,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "site notice"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "site notice"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "14",
+            "5821"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Memo 5821",
+            "Kochi",
+            "14 March",
+            "Coimbatore",
+            "Meera Pillai"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-img-scanned-text",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "docx",
+          "image",
+          "scanned-text"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-img-scanned-text",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0139,
+            "image_coverage": 0.111,
+            "raster_coverage": 0.111,
+            "vg_coverage": 0.0,
+            "text_length": 74
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "image",
+            "scanned-text"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 41701,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.5156794425087108,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.34285714285714286,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "odt-img-scanned-text",
+    "tier": "balanced",
+    "suite": "odt-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "c148fb29da696305b2fb118f801fbb31d6de2ad9dd416cdd60e4924a83e2f303",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.717,
+      "duration_seconds": 0.197,
+      "seconds_per_page": 0.197,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 84,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "odt",
+          "image",
+          "scanned-text"
+        ],
+        "gold_sha256": "a04ebf44366b9c123a8037a4c515b37ad71c3b1dfa1ad4a18bb015c8e67362d2",
+        "candidate_sha256": "cf3962164834a5f03128797f9b6ac935c40c4d88b6c9379161f50ebbf0c15dc8",
+        "candidate_chars": 84,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.5156794425087108,
+          "char_similarity": 0.5191489361702128,
+          "word_precision": 1.0,
+          "word_recall": 0.34285714285714286,
+          "word_f1": 0.5106382978723404,
+          "reading_order": 0.34285714285714286,
+          "length_ratio": 0.3474178403755869,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "site notice"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "site notice"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "14",
+            "5821"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Memo 5821",
+            "Kochi",
+            "14 March",
+            "Coimbatore",
+            "Meera Pillai"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "odt-img-scanned-text",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "odt",
+          "image",
+          "scanned-text"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "odt-img-scanned-text",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0139,
+            "image_coverage": 0.111,
+            "raster_coverage": 0.111,
+            "vg_coverage": 0.0,
+            "text_length": 74
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "odt",
+            "image",
+            "scanned-text"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 41701,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.5156794425087108,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.34285714285714286,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-img-table-image",
+    "tier": "balanced",
+    "suite": "docx-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "72e3c463ca6db7f8087746a4d3cf1d30d5505ec92ed8d8324456f602e84dc4c3",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.775,
+      "duration_seconds": 0.159,
+      "seconds_per_page": 0.159,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 88,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "image",
+          "table-image"
+        ],
+        "gold_sha256": "dea4e9b04b64f25a5398f1578a60ca58060383d9543575c08b17d2b6fc84125b",
+        "candidate_sha256": "a061f3d55c85546249758bb058da0877ec678bc50b4edec18f71574d1d036957",
+        "candidate_chars": 88,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.6872246696035242,
+          "char_similarity": 0.7071823204419888,
+          "word_precision": 1.0,
+          "word_recall": 0.4642857142857143,
+          "word_f1": 0.6341463414634146,
+          "reading_order": 0.4642857142857143,
+          "length_ratio": 0.5234899328859061,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 0.0,
+          "table_shape_match": 0.0,
+          "table_row_count_match": 0.0,
+          "table_col_count_match": 0.0,
+          "table_cell_accuracy": 0.0,
+          "table_numeric_recall": 0.0,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "parts inventory"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "parts inventory"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "17.20",
+            "2",
+            "318",
+            "42.75",
+            "541",
+            "63.10",
+            "7",
+            "9",
+            "96"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Gear G7",
+            "318",
+            "42.75",
+            "17.20",
+            "541",
+            "63.10"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-img-table-image",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "docx",
+          "image",
+          "table-image"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-img-table-image",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0165,
+            "image_coverage": 0.0878,
+            "raster_coverage": 0.0878,
+            "vg_coverage": 0.0,
+            "text_length": 78
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "image",
+            "table-image"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 18719,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.6872246696035242,
+          "table_cell_accuracy": 0.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.4642857142857143,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "odt-img-table-image",
+    "tier": "balanced",
+    "suite": "odt-images",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "7e288f9b985fa74c644f12e2f9e3f78cc19d808c737c216523a105a97be87576",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 1.769,
+      "duration_seconds": 0.186,
+      "seconds_per_page": 0.186,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 88,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "odt",
+          "image",
+          "table-image"
+        ],
+        "gold_sha256": "dea4e9b04b64f25a5398f1578a60ca58060383d9543575c08b17d2b6fc84125b",
+        "candidate_sha256": "a061f3d55c85546249758bb058da0877ec678bc50b4edec18f71574d1d036957",
+        "candidate_chars": 88,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.6872246696035242,
+          "char_similarity": 0.7071823204419888,
+          "word_precision": 1.0,
+          "word_recall": 0.4642857142857143,
+          "word_f1": 0.6341463414634146,
+          "reading_order": 0.4642857142857143,
+          "length_ratio": 0.5234899328859061,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 0.0,
+          "table_shape_match": 0.0,
+          "table_row_count_match": 0.0,
+          "table_col_count_match": 0.0,
+          "table_cell_accuracy": 0.0,
+          "table_numeric_recall": 0.0,
+          "numeric_precision": 0.0,
+          "numeric_recall": 0.0,
+          "required_phrase_recall": 0.0
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "parts inventory"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "parts inventory"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [
+            "17.20",
+            "2",
+            "318",
+            "42.75",
+            "541",
+            "63.10",
+            "7",
+            "9",
+            "96"
+          ],
+          "unexpected_numbers": [],
+          "missing_phrases": [
+            "Gear G7",
+            "318",
+            "42.75",
+            "17.20",
+            "541",
+            "63.10"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "odt-img-table-image",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [
+          "embedded-images"
+        ],
+        "reasons_match": false,
+        "tags": [
+          "odt",
+          "image",
+          "table-image"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "odt-img-table-image",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [
+            "embedded-images"
+          ],
+          "signals": {
+            "text_coverage": 0.0165,
+            "image_coverage": 0.0878,
+            "raster_coverage": 0.0878,
+            "vg_coverage": 0.0,
+            "text_length": 78
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "odt",
+            "image",
+            "table-image"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 1,
+        "crops_sent": 1,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 18719,
+        "est_image_tokens": 560,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.6872246696035242,
+          "table_cell_accuracy": 0.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.4642857142857143,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 12.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  }
+]

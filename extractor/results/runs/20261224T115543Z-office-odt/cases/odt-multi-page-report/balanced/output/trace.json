@@ -1,0 +1,46 @@
+{
+  "pages": [
+    {
+      "page_number": 1,
+      "complexity": {
+        "needs_ocr": true,
+        "reasons": [
+          "vector-table"
+        ],
+        "is_empty": false,
+        "text_coverage": 0.2581,
+        "image_coverage": 0.1255,
+        "raster_coverage": 0.0,
+        "vg_coverage": 0.1255,
+        "text_length": 1387
+      },
+      "route": "native",
+      "parser": "pymupdf4llm",
+      "vlm_failed": false,
+      "figures_sent": 0,
+      "duration_ms": null,
+      "markdown_chars": 1485
+    },
+    {
+      "page_number": 2,
+      "complexity": {
+        "needs_ocr": false,
+        "reasons": [],
+        "is_empty": false,
+        "text_coverage": 0.0661,
+        "image_coverage": 0.0,
+        "raster_coverage": 0.0,
+        "vg_coverage": 0.0,
+        "text_length": 428
+      },
+      "route": "native",
+      "parser": "pymupdf4llm",
+      "vlm_failed": false,
+      "figures_sent": 0,
+      "duration_ms": null,
+      "markdown_chars": 436
+    }
+  ],
+  "vlm_calls": [],
+  "native_extraction_ms": 779.6
+}

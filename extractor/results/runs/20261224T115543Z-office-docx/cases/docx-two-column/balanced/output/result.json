@@ -1,0 +1,85 @@
+{
+  "extractor_commit": "573ba75",
+  "image_tag": "573ba75",
+  "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+  "input": {
+    "name": "source.pdf",
+    "sha256": "f1ac9f90c3577be1027543fe817861c5c0cbd52af958d0e5f73e18346d4502c9"
+  },
+  "tier": "balanced",
+  "tier_used": "balanced",
+  "model": "gemini-3.1-flash-lite",
+  "vlm_available": false,
+  "prompt_versions": {
+    "full_page_scan": "b0a2ce3a2475",
+    "figures": "ed4fcfab0fcc"
+  },
+  "render_scale": {
+    "balanced": 2.5,
+    "max": 2.5
+  },
+  "settings": {
+    "vlm_concurrency": 3,
+    "vlm_max_retries": 3,
+    "vlm_delay_seconds": 0.5,
+    "vlm_rpm": 0.0
+  },
+  "versions": {
+    "pymupdf": "1.28.2",
+    "pymupdf4llm": "1.28.2",
+    "google-genai": "2.22.0",
+    "python": "3.12.16"
+  },
+  "total_pages": 1,
+  "vlm_page_count": 0,
+  "llamaparse_page_count": 0,
+  "vlm_calls": 0,
+  "vlm_failures": 0,
+  "retries": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "output_chars": 2483,
+  "duration_seconds": 0.42,
+  "status": "success",
+  "error": null,
+  "strategy_metadata": {
+    "strategy": "balanced",
+    "vlm_model": "gemini-3.1-flash-lite",
+    "llamaparse_enabled": false,
+    "pages_by_source": {
+      "pymupdf": [
+        0
+      ],
+      "llamaparse": [],
+      "gemini": []
+    },
+    "vlm_pages": [],
+    "vlm_page_count": 0,
+    "llamaparse_pages": 0,
+    "llamaparse_cached_pages": 0,
+    "llamaparse_jobs": 0,
+    "llamaparse_failed_pages": [],
+    "failed_pages": [],
+    "est_llamaparse_cost_usd": 0.0,
+    "images_total": 0,
+    "images_sent": 0,
+    "images_described": 0,
+    "images_cached": 0,
+    "images_duplicate": 0,
+    "images_decorative": 0,
+    "images_filtered": {},
+    "image_bytes": 0,
+    "est_image_tokens": 0,
+    "cost_guard_degraded_pages": [],
+    "cost_guard_skipped_images": [],
+    "crops_total": 0,
+    "crops_sent": 0,
+    "crops_described": 0,
+    "crops_cached": 0,
+    "crops_duplicate": 0,
+    "crops_decorative": 0,
+    "crops_filtered": {},
+    "crop_bytes": 0,
+    "cost_guard_skipped_crops": []
+  }
+}

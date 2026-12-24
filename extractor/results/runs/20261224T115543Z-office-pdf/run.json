@@ -1,0 +1,130 @@
+{
+  "id": "20261224T115543Z-office-pdf",
+  "kind": "extractor",
+  "label": "office-pdf",
+  "created_at": "2026-12-24T11:55:43+00:00",
+  "finished_at": "2026-12-24T11:56:22+00:00",
+  "status": "complete",
+  "evals_commit": "f052fcf",
+  "image": {
+    "tag": "573ba75",
+    "commit": "573ba75",
+    "dirty": false,
+    "digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec"
+  },
+  "config": {
+    "tiers": [
+      "balanced"
+    ],
+    "cases": [
+      "pdf-application-form",
+      "pdf-business-letter",
+      "pdf-heading-hierarchy",
+      "pdf-inline-links",
+      "pdf-invoice",
+      "pdf-mixed-lists",
+      "pdf-multi-page-report",
+      "pdf-numeric-table",
+      "pdf-plain-prose",
+      "pdf-research-abstract",
+      "pdf-simple-table",
+      "pdf-two-column"
+    ],
+    "judge": false,
+    "judge_model": null,
+    "judge_prompt_version": null,
+    "judge_temperature": null,
+    "perf_repeats": 0,
+    "extraction": {}
+  },
+  "dataset": {
+    "sha256": "893d9d4c12db469d72816d29bc81d74b2cf6bce0d6221a296954f38110984d9a",
+    "cases": {
+      "pdf-application-form": {
+        "pdf_sha256": "531ea53dd5a52199cea256644f976a7bd5e688729aafea4b0466941ce6cbea76",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "2b48982b20c3d63c5a8e68b814cacee5015f632f544a79bef4b24bf5382ac309"
+        }
+      },
+      "pdf-business-letter": {
+        "pdf_sha256": "49a66cba05458ba53fe8f2b6f624683995de27631ac9623a26ee1f8dd9e096d8",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "de2b89abe89da9626cf5f91f7e17f14425193adfeae77ca7516ce53edb69b9dc"
+        }
+      },
+      "pdf-heading-hierarchy": {
+        "pdf_sha256": "a21639cae771324f693555fcdb43a440cc654099f826debe1f2321cb00ce985f",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "a2b84e7d9e12d395f5f8316e4817f07deeb39b5bf7d49804c52f9ee09e2dc963"
+        }
+      },
+      "pdf-inline-links": {
+        "pdf_sha256": "827c1a21a18ac0c79e1d033026e225b107a92a4834cdffd31713e2d6a5aba95f",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "749785bd01b781d53b1540a2cfeadff26dfe58cfabaaa3fbcec74134145eb144"
+        }
+      },
+      "pdf-invoice": {
+        "pdf_sha256": "63d10931717a67735b9c070a6d1d8a5d2deca580342e6c2cea37970101eefae3",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "c7914e694549afd5eeeebc0c8262801f4d193ee02734bfb5c17b5e3851775386"
+        }
+      },
+      "pdf-mixed-lists": {
+        "pdf_sha256": "b196c6d70fd9cae73c487b6fbc546b4e4e3fa12bbdcf8dd4b5e99ad9504ec9d1",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "61f5e282b9715abf43255656dce7c3e1064a27457a42c5692e18d85111d3e36e"
+        }
+      },
+      "pdf-multi-page-report": {
+        "pdf_sha256": "7c9aeed09c5cf587eb42895c3eafb5269c27cfbd11d870cff05b7d41b6f141b4",
+        "gold_status": "verified",
+        "gold": {
+          "document": "f3de08932303f4bbb9750d472b610fbc60f7fd9bedc69043df4fef8dacc2ab91"
+        }
+      },
+      "pdf-numeric-table": {
+        "pdf_sha256": "6cba3c7dc7299dae72b6e17a8892db4c76412b4300ad44774289a837a054e06d",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "f215fbc8649b0b7635e2cf307d23d5a654566c0fd4f1813d1c0b2fb8458b2375"
+        }
+      },
+      "pdf-plain-prose": {
+        "pdf_sha256": "0e2bcce568a3cb4e1c79c1c6a03e2f57dc47d60af9319368e22a52061ef3c6bc",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "af0537a7d2c25d2e3a4c5ee54f49688cd0a8065b83f76f979387423db483e992"
+        }
+      },
+      "pdf-research-abstract": {
+        "pdf_sha256": "f952afa453353d4cdd480f9e81ce7cc7515c9973206e0f4e30bec1976f2d11cd",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "330035791775769127f90aa8661164e5aaa06646694af9079b97de9551b22d4b"
+        }
+      },
+      "pdf-simple-table": {
+        "pdf_sha256": "41263d8bcb929a46891282a547e4ec80ff39607bf26a095076be072ca7ce6261",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "811ca3e1b0d53bc3eeb7da3db49b662500be4f727358b62a7c69a3d6a7d2d065"
+        }
+      },
+      "pdf-two-column": {
+        "pdf_sha256": "cea170ddb04452cf92037055c0c04e6c1686e8b8bcb264bfc13a739f310f5dab",
+        "gold_status": "verified",
+        "gold": {
+          "p001": "3e3b5429b65406bb8e5f327e7cc1e79bb077f2eb4487171e7588e4682ac4817b"
+        }
+      }
+    }
+  },
+  "errors": []
+}

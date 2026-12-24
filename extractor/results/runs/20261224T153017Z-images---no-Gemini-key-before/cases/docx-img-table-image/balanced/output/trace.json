@@ -1,0 +1,25 @@
+{
+  "pages": [
+    {
+      "page_number": 1,
+      "complexity": {
+        "needs_ocr": false,
+        "reasons": [],
+        "is_empty": false,
+        "text_coverage": 0.0165,
+        "image_coverage": 0.0878,
+        "raster_coverage": 0.0878,
+        "vg_coverage": 0.0,
+        "text_length": 78
+      },
+      "route": "native",
+      "parser": "pymupdf4llm",
+      "vlm_failed": false,
+      "figures_sent": 0,
+      "duration_ms": null,
+      "markdown_chars": 88
+    }
+  ],
+  "vlm_calls": [],
+  "native_extraction_ms": 142.6
+}

@@ -1,0 +1,3087 @@
+[
+  {
+    "case": "docx-application-form",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "84bc500387b7d9a7642dde69f068f62d8f13566066179368e0d5e8dba886e2ae",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.32,
+      "duration_seconds": 0.633,
+      "seconds_per_page": 0.633,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 645,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ],
+        "gold_sha256": "2b48982b20c3d63c5a8e68b814cacee5015f632f544a79bef4b24bf5382ac309",
+        "candidate_sha256": "5b6a5d9fd5b37b4b7c61702f3aa3e2c539310fab0dfb0cd97b138c36c8d4ef4b",
+        "candidate_chars": 645,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 1.0,
+          "table_shape_match": 1.0,
+          "table_row_count_match": 1.0,
+          "table_col_count_match": 1.0,
+          "table_cell_accuracy": 1.0,
+          "table_numeric_recall": 1.0,
+          "numeric_precision": 1.0,
+          "numeric_recall": 1.0,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "vehicle registration transfer form"
+              ],
+              [
+                2,
+                "section a applicant details"
+              ],
+              [
+                2,
+                "section b vehicle details"
+              ],
+              [
+                2,
+                "declaration"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "vehicle registration transfer form"
+              ],
+              [
+                2,
+                "section a applicant details"
+              ],
+              [
+                2,
+                "section b vehicle details"
+              ],
+              [
+                2,
+                "declaration"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 2,
+            "candidate": 2,
+            "spurious": 0,
+            "matches": [
+              {
+                "gold_table": 1,
+                "pred_table": 1,
+                "gold_shape": [
+                  5,
+                  2
+                ],
+                "pred_shape": [
+                  5,
+                  2
+                ],
+                "cell_accuracy": 1.0
+              },
+              {
+                "gold_table": 0,
+                "pred_table": 0,
+                "gold_shape": [
+                  6,
+                  2
+                ],
+                "pred_shape": [
+                  6,
+                  2
+                ],
+                "cell_accuracy": 1.0
+              }
+            ]
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-application-form",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [
+          "vector-table"
+        ],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-application-form",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [
+            "vector-table"
+          ],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.1425,
+            "image_coverage": 0.2773,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.2773,
+            "text_length": 547
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": 1.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-business-letter",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "6c461ee34ccfdeb772db7a9edc4605a5f3d7c7175430b9e6889200b6f34f7faa",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.069,
+      "duration_seconds": 0.449,
+      "seconds_per_page": 0.449,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 779,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx"
+        ],
+        "gold_sha256": "de2b89abe89da9626cf5f91f7e17f14425193adfeae77ca7516ce53edb69b9dc",
+        "candidate_sha256": "e5a387c8b0bdee650ccb5c12354da811e5a14738fa42ad7c9ae5febceb485805",
+        "candidate_chars": 779,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": null,
+          "heading_text_f1": null,
+          "heading_sequence": null,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": 1.0,
+          "numeric_recall": 1.0,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [],
+            "candidate": []
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-business-letter",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-business-letter",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.1207,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 768
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": null,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-heading-hierarchy",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "3c6989e6f0017914d317c83231874bf3b9c8e9c78f9a0ccafe64cb2118d067a0",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.57,
+      "duration_seconds": 0.313,
+      "seconds_per_page": 0.313,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 628,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "headings"
+        ],
+        "gold_sha256": "a2b84e7d9e12d395f5f8316e4817f07deeb39b5bf7d49804c52f9ee09e2dc963",
+        "candidate_sha256": "3e683fe7a64a7893b752597b0df347cbc82675de9c51484597fbb37aba9b2784",
+        "candidate_chars": 628,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "platform operations handbook"
+              ],
+              [
+                2,
+                "on call rotation"
+              ],
+              [
+                3,
+                "escalation policy"
+              ],
+              [
+                3,
+                "handoff checklist"
+              ],
+              [
+                2,
+                "deployment windows"
+              ],
+              [
+                3,
+                "freeze periods"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "platform operations handbook"
+              ],
+              [
+                2,
+                "on call rotation"
+              ],
+              [
+                3,
+                "escalation policy"
+              ],
+              [
+                3,
+                "handoff checklist"
+              ],
+              [
+                2,
+                "deployment windows"
+              ],
+              [
+                3,
+                "freeze periods"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-heading-hierarchy",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-heading-hierarchy",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.0983,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 562
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-inline-links",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "463f5062e623df0e0049efe4af980d1ad305e9d502e0a59e00a03b9d3ad8b8c7",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.825,
+      "duration_seconds": 0.675,
+      "seconds_per_page": 0.675,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 341,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "links",
+          "headings"
+        ],
+        "gold_sha256": "749785bd01b781d53b1540a2cfeadff26dfe58cfabaaa3fbcec74134145eb144",
+        "candidate_sha256": "7f9e9654a40e1b5bfd03569d55a90ed5a57ed9f37d448bc0ab66f82f8768c3d0",
+        "candidate_chars": 341,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 0.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": null,
+          "link_precision": 0.6666666666666666,
+          "link_recall": 0.6666666666666666,
+          "link_target_recall": 0.6666666666666666
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                2,
+                "further reading"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "further reading"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "links": {
+            "expected": 3,
+            "found": 3,
+            "missing": [
+              {
+                "anchor": "bullmq",
+                "url": "https://docs.bullmq.io"
+              }
+            ],
+            "unexpected": [
+              {
+                "anchor": "bullmq",
+                "url": "https://docs.bullmq.io/"
+              }
+            ]
+          }
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-inline-links",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "links",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-inline-links",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.0376,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 230
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "links",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": 0.6666666666666666,
+        "link_recall": 0.6666666666666666,
+        "link_target_recall": 0.6666666666666666
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-invoice",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "0ad4101a504a43f4420b607456464d2098b7cc4eb79e39a2a1e3580ceed85a88",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.671,
+      "duration_seconds": 0.395,
+      "seconds_per_page": 0.395,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 774,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "table"
+        ],
+        "gold_sha256": "c7914e694549afd5eeeebc0c8262801f4d193ee02734bfb5c17b5e3851775386",
+        "candidate_sha256": "c56ab5936df0673535c0357e35bd44b9de503bcc48458782c33157c404780d0d",
+        "candidate_chars": 774,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 0.9955423476968797,
+          "char_similarity": 1.0,
+          "word_precision": 0.8909090909090909,
+          "word_recall": 0.9423076923076923,
+          "word_f1": 0.9158878504672897,
+          "reading_order": 0.9423076923076923,
+          "length_ratio": 1.008955223880597,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 0.0,
+          "table_detection": 0.5,
+          "table_shape_match": 0.0,
+          "table_row_count_match": 0.0,
+          "table_col_count_match": 0.5,
+          "table_cell_accuracy": 0.7142857142857143,
+          "table_numeric_recall": 0.8181818181818182,
+          "numeric_precision": 0.7777777777777778,
+          "numeric_recall": 0.875,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "invoice inv-2026-0417"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "invoice inv-2026-0417"
+              ]
+            ]
+          },
+          "markdown_issues": [
+            "table_column_mismatch"
+          ],
+          "tables": {
+            "gold": 2,
+            "candidate": 1,
+            "spurious": 0,
+            "matches": [
+              {
+                "gold_table": 0,
+                "pred_table": 0,
+                "gold_shape": [
+                  5,
+                  5
+                ],
+                "pred_shape": [
+                  10,
+                  5
+                ],
+                "cell_accuracy": 1.0
+              }
+            ]
+          },
+          "missing_numbers": [
+            "1300.46",
+            "210.00",
+            "6634.00",
+            "8144.46"
+          ],
+          "unexpected_numbers": [
+            "0.46",
+            "00",
+            "130",
+            "210",
+            "4.00",
+            "4.46",
+            "663",
+            "814"
+          ]
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-invoice",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [
+          "vector-table"
+        ],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "table"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-invoice",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [
+            "vector-table"
+          ],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.1756,
+            "image_coverage": 0.2516,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.2516,
+            "text_length": 671
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "table"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 0.9955423476968797,
+          "table_cell_accuracy": 0.7142857142857143,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 0.9423076923076923,
+        "heading_sequence": 1.0,
+        "markdown_valid": 0.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-mixed-lists",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "2f1788fd5eb7b85f6c50a8a4852bd2a7f359bfe4d6b3f38df77549d4de60ca96",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.573,
+      "duration_seconds": 0.14,
+      "seconds_per_page": 0.14,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 487,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "headings"
+        ],
+        "gold_sha256": "61f5e282b9715abf43255656dce7c3e1064a27457a42c5692e18d85111d3e36e",
+        "candidate_sha256": "eed99775c5b14cfaaaa41dd660266ba9ba07b018568e657fda56c961f151ad93",
+        "candidate_chars": 487,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 0.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                2,
+                "release readiness"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "release readiness"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-mixed-lists",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-mixed-lists",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.0727,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 463
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-multi-page-report",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "ranges",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "7d6f28aca585e4f5ac37836ff01da2761442393fef5b02801a76687c3a224f59",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.019,
+      "duration_seconds": 0.435,
+      "seconds_per_page": 0.2175,
+      "total_pages": 2,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 2,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 2
+      },
+      "output_chars": 1914,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "document",
+        "pages": [
+          1,
+          2
+        ],
+        "tags": [
+          "docx",
+          "headings",
+          "table"
+        ],
+        "gold_sha256": "f3de08932303f4bbb9750d472b610fbc60f7fd9bedc69043df4fef8dacc2ab91",
+        "candidate_sha256": "748ec1a1b258930d97db19b35d90fd36e22ad8a4a63d412f31d37a514977fdb2",
+        "candidate_chars": 1914,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 1.0,
+          "table_shape_match": 1.0,
+          "table_row_count_match": 1.0,
+          "table_col_count_match": 1.0,
+          "table_cell_accuracy": 1.0,
+          "table_numeric_recall": 1.0,
+          "numeric_precision": 1.0,
+          "numeric_recall": 1.0,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "incident postmortem report"
+              ],
+              [
+                2,
+                "summary"
+              ],
+              [
+                2,
+                "timeline"
+              ],
+              [
+                2,
+                "root cause"
+              ],
+              [
+                2,
+                "impact"
+              ],
+              [
+                2,
+                "action items"
+              ],
+              [
+                2,
+                "lessons learned"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "incident postmortem report"
+              ],
+              [
+                2,
+                "summary"
+              ],
+              [
+                2,
+                "timeline"
+              ],
+              [
+                2,
+                "root cause"
+              ],
+              [
+                2,
+                "impact"
+              ],
+              [
+                2,
+                "action items"
+              ],
+              [
+                2,
+                "lessons learned"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 1,
+            "spurious": 0,
+            "matches": [
+              {
+                "gold_table": 0,
+                "pred_table": 0,
+                "gold_shape": [
+                  5,
+                  2
+                ],
+                "pred_shape": [
+                  5,
+                  2
+                ],
+                "cell_accuracy": 1.0
+              }
+            ]
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-multi-page-report",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [
+          "vector-table"
+        ],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ]
+      },
+      {
+        "case": "docx-multi-page-report",
+        "page": 2,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-multi-page-report",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [
+            "vector-table"
+          ],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.2581,
+            "image_coverage": 0.1262,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.1262,
+            "text_length": 1387
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ]
+        },
+        {
+          "page": 2,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.0661,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 428
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": 1.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-numeric-table",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "06c12314e024554c3b74cf77743c02b4dc2815a4525f60bb9876b7702fa230a3",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.273,
+      "duration_seconds": 0.264,
+      "seconds_per_page": 0.264,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 443,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ],
+        "gold_sha256": "f215fbc8649b0b7635e2cf307d23d5a654566c0fd4f1813d1c0b2fb8458b2375",
+        "candidate_sha256": "22d773d21cd7b1a16583e42623030ae6707a32ba62334a23bbd8f8f86e1d3f0b",
+        "candidate_chars": 443,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 0.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 1.0,
+          "table_shape_match": 1.0,
+          "table_row_count_match": 1.0,
+          "table_col_count_match": 1.0,
+          "table_cell_accuracy": 1.0,
+          "table_numeric_recall": 1.0,
+          "numeric_precision": 1.0,
+          "numeric_recall": 1.0,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                2,
+                "regional revenue summary"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "regional revenue summary"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 1,
+            "spurious": 0,
+            "matches": [
+              {
+                "gold_table": 0,
+                "pred_table": 0,
+                "gold_shape": [
+                  6,
+                  6
+                ],
+                "pred_shape": [
+                  6,
+                  6
+                ],
+                "cell_accuracy": 1.0
+              }
+            ]
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-numeric-table",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [
+          "vector-table"
+        ],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-numeric-table",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [
+            "vector-table"
+          ],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.096,
+            "image_coverage": 0.1512,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.1512,
+            "text_length": 370
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": 1.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-plain-prose",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "75c191bb92951625c39c6e320ee7cb3aa9cf26394736231541a2094063d7098e",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.42,
+      "duration_seconds": 0.353,
+      "seconds_per_page": 0.353,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 669,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx"
+        ],
+        "gold_sha256": "af0537a7d2c25d2e3a4c5ee54f49688cd0a8065b83f76f979387423db483e992",
+        "candidate_sha256": "1c2c6c29a42ee4a48a277abd303675cd1c891663772d2aff7a4886120dfc1f05",
+        "candidate_chars": 669,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": null,
+          "heading_text_f1": null,
+          "heading_sequence": null,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [],
+            "candidate": []
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-plain-prose",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-plain-prose",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.1032,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 672
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": null,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-research-abstract",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "31229393443bbce4f2b6be634e63826efbc0de65797d0729d5a7e0e2aa08cdb4",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.779,
+      "duration_seconds": 0.415,
+      "seconds_per_page": 0.415,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 1239,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "headings"
+        ],
+        "gold_sha256": "330035791775769127f90aa8661164e5aaa06646694af9079b97de9551b22d4b",
+        "candidate_sha256": "140157b08e3a30aafbe2c26cff89ef33a12ada8a4854c7567506ea746f75f72a",
+        "candidate_chars": 1239,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": 1.0,
+          "numeric_recall": 1.0,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "adaptive chunking for long context retrieval"
+              ],
+              [
+                2,
+                "abstract"
+              ],
+              [
+                2,
+                "1 introduction"
+              ],
+              [
+                2,
+                "2 method"
+              ],
+              [
+                2,
+                "3 results"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "adaptive chunking for long context retrieval"
+              ],
+              [
+                2,
+                "abstract"
+              ],
+              [
+                2,
+                "1 introduction"
+              ],
+              [
+                2,
+                "2 method"
+              ],
+              [
+                2,
+                "3 results"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-research-abstract",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-research-abstract",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.2007,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 1197
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-simple-table",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "9ddfc27cdd2d649cc5a54ad9914d12b3e7b67d7035a414d32f97e2160750ce4f",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 2.922,
+      "duration_seconds": 0.461,
+      "seconds_per_page": 0.461,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 270,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ],
+        "gold_sha256": "811ca3e1b0d53bc3eeb7da3db49b662500be4f727358b62a7c69a3d6a7d2d065",
+        "candidate_sha256": "2d9f21c95f4f52d749f829d596e94c1a564aea3797f024558c21c73efc966ace",
+        "candidate_chars": 270,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 0.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": 1.0,
+          "table_shape_match": 1.0,
+          "table_row_count_match": 1.0,
+          "table_col_count_match": 1.0,
+          "table_cell_accuracy": 1.0,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                2,
+                "team directory"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "team directory"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 1,
+            "candidate": 1,
+            "spurious": 0,
+            "matches": [
+              {
+                "gold_table": 0,
+                "pred_table": 0,
+                "gold_shape": [
+                  5,
+                  3
+                ],
+                "pred_shape": [
+                  5,
+                  3
+                ],
+                "cell_accuracy": 1.0
+              }
+            ]
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-simple-table",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [
+          "vector-table"
+        ],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "table",
+          "headings"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-simple-table",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [
+            "vector-table"
+          ],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.0713,
+            "image_coverage": 0.1261,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.1261,
+            "text_length": 224
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": 1.0,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  },
+  {
+    "case": "docx-two-column",
+    "tier": "balanced",
+    "suite": "docx",
+    "quality_mode": "pages",
+    "gold_status": "verified",
+    "labels_status": "verified",
+    "pdf_sha256": "f1ac9f90c3577be1027543fe817861c5c0cbd52af958d0e5f73e18346d4502c9",
+    "operational": {
+      "status": "success",
+      "error": null,
+      "exit_code": 0,
+      "wall_seconds": 3.029,
+      "duration_seconds": 0.42,
+      "seconds_per_page": 0.42,
+      "total_pages": 1,
+      "vlm_page_count": 0,
+      "vlm_page_ratio": 0.0,
+      "llamaparse_page_count": 0,
+      "routes": {
+        "native": 1,
+        "vlm": 0,
+        "llamaparse": 0,
+        "empty": 0
+      },
+      "vlm_calls": 0,
+      "vlm_failures": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage": {
+        "gemini": {},
+        "llamaparse": {
+          "pages": 0,
+          "cached_pages": 0,
+          "tier": null
+        },
+        "judge": {},
+        "pages": 1
+      },
+      "output_chars": 2483,
+      "vlm_available": false
+    },
+    "units": [
+      {
+        "id": "p001",
+        "pages": [
+          1
+        ],
+        "tags": [
+          "docx",
+          "multi_column"
+        ],
+        "gold_sha256": "3e3b5429b65406bb8e5f327e7cc1e79bb077f2eb4487171e7588e4682ac4817b",
+        "candidate_sha256": "f1572cce9e5078e3623285a55de5414f490f0a5b5304a9023036491048325f35",
+        "candidate_chars": 2483,
+        "metrics": {
+          "empty_output": 0.0,
+          "text_similarity": 1.0,
+          "char_similarity": 1.0,
+          "word_precision": 1.0,
+          "word_recall": 1.0,
+          "word_f1": 1.0,
+          "reading_order": 1.0,
+          "length_ratio": 1.0,
+          "heading_f1": 1.0,
+          "heading_text_f1": 1.0,
+          "heading_sequence": 1.0,
+          "markdown_valid": 1.0,
+          "table_detection": null,
+          "table_shape_match": null,
+          "table_row_count_match": null,
+          "table_col_count_match": null,
+          "table_cell_accuracy": null,
+          "table_numeric_recall": null,
+          "numeric_precision": null,
+          "numeric_recall": null,
+          "required_phrase_recall": null
+        },
+        "details": {
+          "cjk_share": 0.0,
+          "headings": {
+            "gold": [
+              [
+                1,
+                "engineering newsletter"
+              ]
+            ],
+            "candidate": [
+              [
+                1,
+                "engineering newsletter"
+              ]
+            ]
+          },
+          "markdown_issues": [],
+          "tables": {
+            "gold": 0,
+            "candidate": 0,
+            "spurious": 0,
+            "matches": []
+          },
+          "missing_numbers": [],
+          "unexpected_numbers": []
+        },
+        "judge": null
+      }
+    ],
+    "routing": [
+      {
+        "case": "docx-two-column",
+        "page": 1,
+        "expected_route": "native_acceptable",
+        "actual_route": "native",
+        "vlm_failed": false,
+        "outcome": "correct",
+        "classifier_reasons": [],
+        "expected_classifier_reasons": [],
+        "reasons_match": null,
+        "tags": [
+          "docx",
+          "multi_column"
+        ]
+      }
+    ],
+    "stages": {
+      "case": "docx-two-column",
+      "tier": "balanced",
+      "measured": true,
+      "policy": {
+        "empty": "none",
+        "garbled": "llamaparse",
+        "scanned": "llamaparse",
+        "no-text": "llamaparse",
+        "sparse-vector": "llamaparse",
+        "sparse-raster": "pymupdf",
+        "sparse-text": "llamaparse",
+        "vector-graphic": "llamaparse",
+        "dense-vector-table": "llamaparse",
+        "vector-table": "pymupdf",
+        "embedded-images": "pymupdf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "reasons": [],
+          "expected_reasons": [],
+          "signals": {
+            "text_coverage": 0.3864,
+            "image_coverage": 0.0,
+            "raster_coverage": 0.0,
+            "vg_coverage": 0.0,
+            "text_length": 2497
+          },
+          "expected_route": "native_acceptable",
+          "planned": "pymupdf",
+          "route": "native",
+          "degraded": false,
+          "llamaparse_failed": false,
+          "vlm_failed": false,
+          "figures_sent": 0,
+          "images_enriched": 0,
+          "tags": [
+            "docx",
+            "multi_column"
+          ]
+        }
+      ],
+      "figures": {
+        "crops_total": 0,
+        "crops_sent": 0,
+        "crops_described": 0,
+        "crops_cached": 0,
+        "crops_duplicate": 0,
+        "crops_decorative": 0,
+        "crops_filtered": {},
+        "crop_bytes": 0,
+        "est_image_tokens": 0,
+        "cost_guard_skipped_crops": []
+      },
+      "llamaparse": {
+        "enabled": false,
+        "pages": 0,
+        "cached_pages": 0,
+        "failed_pages": 0,
+        "jobs": 0
+      },
+      "lane_quality": {
+        "native": {
+          "text_similarity": 1.0,
+          "table_cell_accuracy": null,
+          "judge_overall": null,
+          "units": 1
+        }
+      },
+      "merge": {
+        "reading_order": 1.0,
+        "heading_sequence": 1.0,
+        "markdown_valid": 1.0,
+        "empty_output": 0.0,
+        "link_precision": null,
+        "link_recall": null,
+        "link_target_recall": null
+      }
+    },
+    "fingerprint": {
+      "extractor_commit": "573ba75",
+      "image_digest": "sha256:2c2dd3ab7ff8d8280b14c1d8f1c61d2739230c41ca94803960b398751e46deec",
+      "model": "gemini-3.1-flash-lite",
+      "prompt_versions": {
+        "full_page_scan": "b0a2ce3a2475",
+        "figures": "ed4fcfab0fcc"
+      },
+      "render_scale": {
+        "balanced": 2.5,
+        "max": 2.5
+      },
+      "settings": {
+        "vlm_concurrency": 3,
+        "vlm_max_retries": 3,
+        "vlm_delay_seconds": 0.5,
+        "vlm_rpm": 0.0
+      },
+      "versions": {
+        "pymupdf": "1.28.2",
+        "pymupdf4llm": "1.28.2",
+        "google-genai": "2.22.0",
+        "python": "3.12.16"
+      }
+    }
+  }
+]

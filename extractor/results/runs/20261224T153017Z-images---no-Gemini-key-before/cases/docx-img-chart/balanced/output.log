@@ -1,0 +1,8 @@
+[0;93m2026-12-24 15:30:17.715048026 [W:onnxruntime:Default, telemetry.cc:800 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+2026-12-24 15:30:18 [INFO] [parsing_engine]: Dispatching source.pdf to BALANCED parsing strategy
+2026-12-24 15:30:18 [INFO] [balanced_strategy]: [BalancedTier] Planning 1 pages for source.pdf
+2026-12-24 15:30:18 [INFO] [balanced_strategy]: [BalancedTier] Page 1 -> plan=PYMUPDF lane=DIGITAL | reasons=['clean'], text_len=83, text_cov=0.0178, raster_cov=0.1446, vg_cov=0.0, full_img=False, garbled=False
+2026-12-24 15:30:18 [INFO] [balanced_strategy]: [BalancedTier] === Per-page routing summary (1 pages) ===
+2026-12-24 15:30:18 [INFO] [balanced_strategy]: [BalancedTier]   Page 1: route=pymupdf | reasons=['clean'], text_len=83, text_cov=0.0178, raster_cov=0.1446, vg_cov=0.0, full_img=False, garbled=False
+2026-12-24 15:30:18 [INFO] [balanced_strategy]: [BalancedTier] Completed source.pdf: 93 chars; pages pymupdf=1 llamaparse=0 gemini=0; images 0/1 described (15 KiB, ~560 image tokens); ~$0.0 LlamaParse
+[eval] source.pdf tier=balanced status=success pages=1 vlm_pages=0 0.2s

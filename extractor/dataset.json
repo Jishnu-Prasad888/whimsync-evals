@@ -1,4 +1,1173 @@
 {
   "version": 1,
-  "cases": []
+  "cases": [
+    {
+      "id": "odt-application-form",
+      "pdf": "cases/odt-application-form/source.pdf",
+      "sha256": "efde70b29536b8623f649ccc6944f856c8d718ea6b5f315a6be68a4ab88653c6",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Filled form rendered as field/value table plus declarations. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-application-form",
+      "pdf": "cases/docx-application-form/source.pdf",
+      "sha256": "84bc500387b7d9a7642dde69f068f62d8f13566066179368e0d5e8dba886e2ae",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Filled form rendered as field/value table plus declarations. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-application-form",
+      "pdf": "cases/pdf-application-form/source.pdf",
+      "sha256": "531ea53dd5a52199cea256644f976a7bd5e688729aafea4b0466941ce6cbea76",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Filled form rendered as field/value table plus declarations. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-business-letter",
+      "pdf": "cases/odt-business-letter/source.pdf",
+      "sha256": "400a2c04d933dd8c2926165fa928a2ec9fa7778300e32b0aa3f8db1276fa1ddb",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Formal letter with address block, date, body and signature. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-business-letter",
+      "pdf": "cases/docx-business-letter/source.pdf",
+      "sha256": "6c461ee34ccfdeb772db7a9edc4605a5f3d7c7175430b9e6889200b6f34f7faa",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Formal letter with address block, date, body and signature. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-business-letter",
+      "pdf": "cases/pdf-business-letter/source.pdf",
+      "sha256": "49a66cba05458ba53fe8f2b6f624683995de27631ac9623a26ee1f8dd9e096d8",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Formal letter with address block, date, body and signature. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-heading-hierarchy",
+      "pdf": "cases/odt-heading-hierarchy/source.pdf",
+      "sha256": "b3504a30ab56aa675887cc39f32f1d777e658ec814c59f3d758c66ba3d072564",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Nested H1-H3 headings with short sections. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-heading-hierarchy",
+      "pdf": "cases/docx-heading-hierarchy/source.pdf",
+      "sha256": "3c6989e6f0017914d317c83231874bf3b9c8e9c78f9a0ccafe64cb2118d067a0",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Nested H1-H3 headings with short sections. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-heading-hierarchy",
+      "pdf": "cases/pdf-heading-hierarchy/source.pdf",
+      "sha256": "a21639cae771324f693555fcdb43a440cc654099f826debe1f2321cb00ce985f",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Nested H1-H3 headings with short sections. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-inline-links",
+      "pdf": "cases/odt-inline-links/source.pdf",
+      "sha256": "8e1a01a69ee0f773dde3c5d8691b3dd32a581d622d6492978bc0139ec1823132",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Prose containing hyperlinks (tests link annotation injection). (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "links",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-inline-links",
+      "pdf": "cases/docx-inline-links/source.pdf",
+      "sha256": "463f5062e623df0e0049efe4af980d1ad305e9d502e0a59e00a03b9d3ad8b8c7",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Prose containing hyperlinks (tests link annotation injection). (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "links",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-inline-links",
+      "pdf": "cases/pdf-inline-links/source.pdf",
+      "sha256": "827c1a21a18ac0c79e1d033026e225b107a92a4834cdffd31713e2d6a5aba95f",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Prose containing hyperlinks (tests link annotation injection). (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "links",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-invoice",
+      "pdf": "cases/odt-invoice/source.pdf",
+      "sha256": "9df46f07a65b904e787b7d99f7dfeb433db0f29427b3a1fff155c44fe664e2b4",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Commercial invoice: header block, line-item table, totals. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "table"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-invoice",
+      "pdf": "cases/docx-invoice/source.pdf",
+      "sha256": "0ad4101a504a43f4420b607456464d2098b7cc4eb79e39a2a1e3580ceed85a88",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Commercial invoice: header block, line-item table, totals. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "table"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-invoice",
+      "pdf": "cases/pdf-invoice/source.pdf",
+      "sha256": "63d10931717a67735b9c070a6d1d8a5d2deca580342e6c2cea37970101eefae3",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Commercial invoice: header block, line-item table, totals. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "table"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-mixed-lists",
+      "pdf": "cases/odt-mixed-lists/source.pdf",
+      "sha256": "c604b174ea505901564764d4e254c0a0be402420304490d82774526b1775e28a",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Bulleted and numbered lists mixed with prose. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-mixed-lists",
+      "pdf": "cases/docx-mixed-lists/source.pdf",
+      "sha256": "2f1788fd5eb7b85f6c50a8a4852bd2a7f359bfe4d6b3f38df77549d4de60ca96",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Bulleted and numbered lists mixed with prose. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-mixed-lists",
+      "pdf": "cases/pdf-mixed-lists/source.pdf",
+      "sha256": "b196c6d70fd9cae73c487b6fbc546b4e4e3fa12bbdcf8dd4b5e99ad9504ec9d1",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Bulleted and numbered lists mixed with prose. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-multi-page-report",
+      "pdf": "cases/odt-multi-page-report/source.pdf",
+      "sha256": "962556816c50013040c13bb77700e8e87f67f53bc244f93759ec2ae3cbd78009",
+      "quality_mode": "ranges",
+      "suite": "odt",
+      "description": "Long document spanning multiple pages with headings, a list and a table. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [
+        {
+          "id": "document",
+          "start_page": 1,
+          "end_page": 2,
+          "gold": "cases/odt-multi-page-report/expected/ranges/document-001-002.md",
+          "tags": [],
+          "required_phrases": []
+        }
+      ],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        },
+        "2": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-multi-page-report",
+      "pdf": "cases/docx-multi-page-report/source.pdf",
+      "sha256": "7d6f28aca585e4f5ac37836ff01da2761442393fef5b02801a76687c3a224f59",
+      "quality_mode": "ranges",
+      "suite": "docx",
+      "description": "Long document spanning multiple pages with headings, a list and a table. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [
+        {
+          "id": "document",
+          "start_page": 1,
+          "end_page": 2,
+          "gold": "cases/docx-multi-page-report/expected/ranges/document-001-002.md",
+          "tags": [],
+          "required_phrases": []
+        }
+      ],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        },
+        "2": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-multi-page-report",
+      "pdf": "cases/pdf-multi-page-report/source.pdf",
+      "sha256": "7c9aeed09c5cf587eb42895c3eafb5269c27cfbd11d870cff05b7d41b6f141b4",
+      "quality_mode": "ranges",
+      "suite": "pdf",
+      "description": "Long document spanning multiple pages with headings, a list and a table. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [
+        {
+          "id": "document",
+          "start_page": 1,
+          "end_page": 2,
+          "gold": "cases/pdf-multi-page-report/expected/ranges/document-001-002.md",
+          "tags": [],
+          "required_phrases": []
+        }
+      ],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        },
+        "2": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-numeric-table",
+      "pdf": "cases/odt-numeric-table/source.pdf",
+      "sha256": "e9225eb7217f7669aeefcd39b3b646413e841d529f51491df1a0f540c6ebf436",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "A wider numeric financial table (precision-sensitive cells). (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-numeric-table",
+      "pdf": "cases/docx-numeric-table/source.pdf",
+      "sha256": "06c12314e024554c3b74cf77743c02b4dc2815a4525f60bb9876b7702fa230a3",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "A wider numeric financial table (precision-sensitive cells). (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-numeric-table",
+      "pdf": "cases/pdf-numeric-table/source.pdf",
+      "sha256": "6cba3c7dc7299dae72b6e17a8892db4c76412b4300ad44774289a837a054e06d",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "A wider numeric financial table (precision-sensitive cells). (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-plain-prose",
+      "pdf": "cases/odt-plain-prose/source.pdf",
+      "sha256": "b02f24ef33728bcaaa9cbd5aeda48d8d6e52c19bb76fe23fa63d0f5ace7adbab",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Paragraphs of running text only. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-plain-prose",
+      "pdf": "cases/docx-plain-prose/source.pdf",
+      "sha256": "75c191bb92951625c39c6e320ee7cb3aa9cf26394736231541a2094063d7098e",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Paragraphs of running text only. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-plain-prose",
+      "pdf": "cases/pdf-plain-prose/source.pdf",
+      "sha256": "0e2bcce568a3cb4e1c79c1c6a03e2f57dc47d60af9319368e22a52061ef3c6bc",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Paragraphs of running text only. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-research-abstract",
+      "pdf": "cases/odt-research-abstract/source.pdf",
+      "sha256": "927a20522027304bb1506660c7feacb743b2e5a0a66c49827248b92bdf775cd7",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Academic style page: title, authors, abstract, numbered sections. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-research-abstract",
+      "pdf": "cases/docx-research-abstract/source.pdf",
+      "sha256": "31229393443bbce4f2b6be634e63826efbc0de65797d0729d5a7e0e2aa08cdb4",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Academic style page: title, authors, abstract, numbered sections. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-research-abstract",
+      "pdf": "cases/pdf-research-abstract/source.pdf",
+      "sha256": "f952afa453353d4cdd480f9e81ce7cc7515c9973206e0f4e30bec1976f2d11cd",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Academic style page: title, authors, abstract, numbered sections. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-simple-table",
+      "pdf": "cases/odt-simple-table/source.pdf",
+      "sha256": "27a714dcf58d3ace06acc92f807c293904e41fe86666dd8cfe120bca15d766dc",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "A short three-column table with a heading and intro text. (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-simple-table",
+      "pdf": "cases/docx-simple-table/source.pdf",
+      "sha256": "9ddfc27cdd2d649cc5a54ad9914d12b3e7b67d7035a414d32f97e2160750ce4f",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "A short three-column table with a heading and intro text. (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-simple-table",
+      "pdf": "cases/pdf-simple-table/source.pdf",
+      "sha256": "41263d8bcb929a46891282a547e4ec80ff39607bf26a095076be072ca7ce6261",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "A short three-column table with a heading and intro text. (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "table",
+            "headings"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "odt-two-column",
+      "pdf": "cases/odt-two-column/source.pdf",
+      "sha256": "2a2a7b286f5a25056c163819b594b59e572c293262dbec6c3928d07c8b8d74c0",
+      "quality_mode": "pages",
+      "suite": "odt",
+      "description": "Two-column newsletter layout (tests reading order). (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "odt",
+            "multi_column"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-two-column",
+      "pdf": "cases/docx-two-column/source.pdf",
+      "sha256": "f1ac9f90c3577be1027543fe817861c5c0cbd52af958d0e5f73e18346d4502c9",
+      "quality_mode": "pages",
+      "suite": "docx",
+      "description": "Two-column newsletter layout (tests reading order). (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "docx",
+            "multi_column"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "pdf-two-column",
+      "pdf": "cases/pdf-two-column/source.pdf",
+      "sha256": "cea170ddb04452cf92037055c0c04e6c1686e8b8bcb264bfc13a739f310f5dab",
+      "quality_mode": "pages",
+      "suite": "pdf",
+      "description": "Two-column newsletter layout (tests reading order). (pdf)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [],
+          "tags": [
+            "pdf",
+            "multi_column"
+          ],
+          "required_phrases": []
+        }
+      }
+    },
+    {
+      "id": "docx-img-chart",
+      "pdf": "cases/docx-img-chart/source.pdf",
+      "sha256": "5881f40826aba4342f6756b8b9eadba8797b7a3275e7b3a04cd43e291783d70c",
+      "quality_mode": "pages",
+      "suite": "docx-images",
+      "description": "Embedded image: chart (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "docx",
+            "image",
+            "chart"
+          ],
+          "required_phrases": [
+            "Units shipped 2026",
+            "124",
+            "213",
+            "167",
+            "198"
+          ]
+        }
+      }
+    },
+    {
+      "id": "odt-img-chart",
+      "pdf": "cases/odt-img-chart/source.pdf",
+      "sha256": "6dee2eeb7a4bcf4fec4eb0d47b4fc8d90961f19d7489db1fc8dfbf91e7317439",
+      "quality_mode": "pages",
+      "suite": "odt-images",
+      "description": "Embedded image: chart (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "odt",
+            "image",
+            "chart"
+          ],
+          "required_phrases": [
+            "Units shipped 2026",
+            "124",
+            "213",
+            "167",
+            "198"
+          ]
+        }
+      }
+    },
+    {
+      "id": "docx-img-flowchart",
+      "pdf": "cases/docx-img-flowchart/source.pdf",
+      "sha256": "57f86e812666ce5d30e8e3e824c5d09aec18f0757fc35c2ab765cedebfc35181",
+      "quality_mode": "pages",
+      "suite": "docx-images",
+      "description": "Embedded image: flowchart (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "docx",
+            "image",
+            "flowchart"
+          ],
+          "required_phrases": [
+            "Receive order",
+            "Check stock",
+            "Pack items",
+            "Ship parcel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "odt-img-flowchart",
+      "pdf": "cases/odt-img-flowchart/source.pdf",
+      "sha256": "46133a4ba3e96aae08869772a75c64f06bc333be37e316076a1df7d658d2e81b",
+      "quality_mode": "pages",
+      "suite": "odt-images",
+      "description": "Embedded image: flowchart (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "odt",
+            "image",
+            "flowchart"
+          ],
+          "required_phrases": [
+            "Receive order",
+            "Check stock",
+            "Pack items",
+            "Ship parcel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "docx-img-screenshot",
+      "pdf": "cases/docx-img-screenshot/source.pdf",
+      "sha256": "3430e6cdcfccbfbe9bd8abc5a1301b357938d81819f23593370fbd95ab8c549b",
+      "quality_mode": "pages",
+      "suite": "docx-images",
+      "description": "Embedded image: screenshot (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "docx",
+            "image",
+            "screenshot"
+          ],
+          "required_phrases": [
+            "Backup Settings",
+            "02:30",
+            "45 days",
+            "vault-mumbai-7",
+            "Save changes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "odt-img-screenshot",
+      "pdf": "cases/odt-img-screenshot/source.pdf",
+      "sha256": "aacbf44a2f3b0123c4943acf469eeef3949cbf183b6628ccdda5ce8acd3492f7",
+      "quality_mode": "pages",
+      "suite": "odt-images",
+      "description": "Embedded image: screenshot (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "odt",
+            "image",
+            "screenshot"
+          ],
+          "required_phrases": [
+            "Backup Settings",
+            "02:30",
+            "45 days",
+            "vault-mumbai-7",
+            "Save changes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "docx-img-scanned-text",
+      "pdf": "cases/docx-img-scanned-text/source.pdf",
+      "sha256": "3106d5882441e0bc8cc0d77a1d64d683a1e632b5c03c286c8f29625d1e29c5e0",
+      "quality_mode": "pages",
+      "suite": "docx-images",
+      "description": "Embedded image: scanned-text (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "docx",
+            "image",
+            "scanned-text"
+          ],
+          "required_phrases": [
+            "Memo 5821",
+            "Kochi",
+            "14 March",
+            "Coimbatore",
+            "Meera Pillai"
+          ]
+        }
+      }
+    },
+    {
+      "id": "odt-img-scanned-text",
+      "pdf": "cases/odt-img-scanned-text/source.pdf",
+      "sha256": "c148fb29da696305b2fb118f801fbb31d6de2ad9dd416cdd60e4924a83e2f303",
+      "quality_mode": "pages",
+      "suite": "odt-images",
+      "description": "Embedded image: scanned-text (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "odt",
+            "image",
+            "scanned-text"
+          ],
+          "required_phrases": [
+            "Memo 5821",
+            "Kochi",
+            "14 March",
+            "Coimbatore",
+            "Meera Pillai"
+          ]
+        }
+      }
+    },
+    {
+      "id": "docx-img-table-image",
+      "pdf": "cases/docx-img-table-image/source.pdf",
+      "sha256": "72e3c463ca6db7f8087746a4d3cf1d30d5505ec92ed8d8324456f602e84dc4c3",
+      "quality_mode": "pages",
+      "suite": "docx-images",
+      "description": "Embedded image: table-image (docx)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "docx",
+            "image",
+            "table-image"
+          ],
+          "required_phrases": [
+            "Gear G7",
+            "318",
+            "42.75",
+            "17.20",
+            "541",
+            "63.10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "odt-img-table-image",
+      "pdf": "cases/odt-img-table-image/source.pdf",
+      "sha256": "7e288f9b985fa74c644f12e2f9e3f78cc19d808c737c216523a105a97be87576",
+      "quality_mode": "pages",
+      "suite": "odt-images",
+      "description": "Embedded image: table-image (odt)",
+      "gold_status": "verified",
+      "labels_status": "verified",
+      "quality_ranges": [],
+      "page_labels": {
+        "1": {
+          "expected_route": "native_acceptable",
+          "expected_classifier_reasons": [
+            "embedded-images"
+          ],
+          "tags": [
+            "odt",
+            "image",
+            "table-image"
+          ],
+          "required_phrases": [
+            "Gear G7",
+            "318",
+            "42.75",
+            "17.20",
+            "541",
+            "63.10"
+          ]
+        }
+      }
+    }
+  ]
 }

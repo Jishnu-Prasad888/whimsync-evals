@@ -1,0 +1,27 @@
+{
+  "pages": [
+    {
+      "page_number": 1,
+      "complexity": {
+        "needs_ocr": true,
+        "reasons": [
+          "vector-table"
+        ],
+        "is_empty": false,
+        "text_coverage": 0.0482,
+        "image_coverage": 0.0644,
+        "raster_coverage": 0.0,
+        "vg_coverage": 0.0644,
+        "text_length": 223
+      },
+      "route": "native",
+      "parser": "pymupdf4llm",
+      "vlm_failed": false,
+      "figures_sent": 0,
+      "duration_ms": null,
+      "markdown_chars": 273
+    }
+  ],
+  "vlm_calls": [],
+  "native_extraction_ms": 321.9
+}
