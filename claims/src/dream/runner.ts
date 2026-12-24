@@ -10,19 +10,22 @@
  */
 import type { CognitiveExtractionResult, DreamingConfig, ModelUsage } from "@whimsync/core";
 import {
+  consolidateUnit,
   type DreamDeps,
   type DreamOutcome,
-  runDreamPipeline,
+  type UnitOutcome,
 } from "@whimsync/worker/cognitive/consolidator";
-import type { DreamChunk } from "@whimsync/worker/cognitive/noiseGate";
+import { buildExtractionUnits } from "@whimsync/worker/cognitive/contextPrep";
+import { type DreamChunk, filterChunks } from "@whimsync/worker/cognitive/noiseGate";
+import { dedupeEntityRelationships } from "@whimsync/worker/mutations/validateMutations";
 import type { JevCaller } from "@whimsync/worker/services/jevClient";
 import { executeStructuredExtraction } from "@whimsync/worker/services/llmService";
 import { classifyError, errorMessage, type RateLimiter, withRetry } from "../gemini";
 import { type ClaimJudge, judgeMetrics } from "../judge";
 import { matchClaims, scoreEpisode } from "../metrics";
 import { cachedEmbedder, type Embedder, type EpisodeRun } from "../runner";
-import { createSessionRetriever } from "./retriever";
-import { asEpisode, type DreamSession, SESSION_NOW } from "./sessions";
+import { createMutableSessionRetriever } from "./retriever";
+import { asEpisode, type DreamSession, type PriorClaim, SESSION_NOW } from "./sessions";
 
 export interface ChunkVerdict {
   index: number;
@@ -41,6 +44,16 @@ export interface DreamMetrics {
   filterAccuracy: number | null;
   /** Expected mutation targets present in some unit's candidates. */
   retrievalTargetRecall: number | null;
+  /** Mean best 1-based candidate rank of retrieved expected mutation targets. */
+  retrievalTargetMeanRank: number | null;
+  /** Pre-existing prior claims mutated (update/delete) without an expected mutation. */
+  unexpectedMutations: number;
+  /** Mutations targeting claims committed earlier within the same session run. */
+  intraSessionMutations: number;
+  /** Mutation targets attempted more than once across the session. */
+  repeatedMutationTargets: number;
+  /** Mutations failing unit-level structural checks (bad target/replacement). */
+  invalidMutationRefs: number;
   /** Matched temporary/durable claims whose forgetAfter presence is right. */
   forgetAfterAccuracy: number | null;
   units: number;
@@ -71,7 +84,11 @@ export interface DreamRun extends EpisodeRun {
   dream?: DreamRunDetail;
 }
 
-/** Merges unit results; tempIds get a `u<i>_` prefix so they stay unique. */
+/**
+ * Merges unit results into the final active session state (tempIds get a `u<i>_` prefix):
+ * drops claims (and their entity edges) superseded by a valid later intra-session mutation,
+ * and deduplicates entity quintuplets using production `dedupeEntityRelationships`.
+ */
 export function mergeUnitResults(outcome: DreamOutcome): CognitiveExtractionResult {
   const merged: CognitiveExtractionResult = {
     claims: [],
@@ -79,11 +96,18 @@ export function mergeUnitResults(outcome: DreamOutcome): CognitiveExtractionResu
     entityRelationships: [],
     mutations: [],
   };
+  const claimUnit = new Map<string, number>();
+  const supersededIntraIds = new Set<string>();
+  const intraReplacement = new Map<string, string | null>();
   outcome.units.forEach((u, i) => {
     if (!u.result) return;
     const temp = new Set(u.result.claims.map((c) => c.tempId));
     const p = (id: string) => (temp.has(id) ? `u${i}_${id}` : id);
-    merged.claims.push(...u.result.claims.map((c) => ({ ...c, tempId: p(c.tempId) })));
+    for (const c of u.result.claims) {
+      const id = p(c.tempId);
+      claimUnit.set(id, i);
+      merged.claims.push({ ...c, tempId: id });
+    }
     merged.entityRelationships.push(
       ...u.result.entityRelationships.map((e) => ({ ...e, sourceTempId: p(e.sourceTempId) })),
     );
@@ -94,13 +118,52 @@ export function mergeUnitResults(outcome: DreamOutcome): CognitiveExtractionResu
         targetIdOrTempId: p(r.targetIdOrTempId),
       })),
     );
-    merged.mutations.push(
-      ...u.result.mutations.map((m) => ({
+    for (const m of u.result.mutations) {
+      const replacementTempId = m.replacementTempId ? p(m.replacementTempId) : m.replacementTempId;
+      const targetUnit = claimUnit.get(m.targetClaimId);
+      const validRepl =
+        m.action === "delete"
+          ? !m.replacementTempId?.trim()
+          : Boolean(m.replacementTempId?.trim() && temp.has(m.replacementTempId));
+      if (targetUnit !== undefined && targetUnit < i && validRepl) {
+        supersededIntraIds.add(m.targetClaimId);
+        intraReplacement.set(
+          m.targetClaimId,
+          m.action === "update" ? (replacementTempId ?? null) : null,
+        );
+      }
+      merged.mutations.push({
         ...m,
-        replacementTempId: m.replacementTempId ? p(m.replacementTempId) : m.replacementTempId,
-      })),
-    );
+        replacementTempId,
+      });
+    }
   });
+  if (supersededIntraIds.size > 0) {
+    const resolveActive = (id: string | null | undefined): string | null => {
+      let cur = id ?? null;
+      const seen = new Set<string>();
+      while (cur && intraReplacement.has(cur) && !seen.has(cur)) {
+        seen.add(cur);
+        cur = intraReplacement.get(cur) ?? null;
+      }
+      return cur;
+    };
+    merged.claims = merged.claims.filter((c) => !supersededIntraIds.has(c.tempId));
+    merged.entityRelationships = merged.entityRelationships.filter(
+      (e) => !supersededIntraIds.has(e.sourceTempId),
+    );
+    merged.memoryRelationships = merged.memoryRelationships.filter(
+      (r) => !supersededIntraIds.has(r.sourceTempId) && !supersededIntraIds.has(r.targetIdOrTempId),
+    );
+    merged.mutations = merged.mutations.map((m) => {
+      if (m.action !== "update" || !supersededIntraIds.has(m.replacementTempId ?? "")) return m;
+      const finalRepl = resolveActive(m.replacementTempId);
+      return finalRepl
+        ? { ...m, replacementTempId: finalRepl }
+        : { ...m, action: "delete", replacementTempId: null };
+    });
+  }
+  merged.entityRelationships = dedupeEntityRelationships(merged.entityRelationships);
   return merged;
 }
 
@@ -133,6 +196,45 @@ export function scoreDream(
   const labelled = [...signal, ...noise];
   const candidateIds = new Set(outcome.units.flatMap((u) => u.candidates.map((c) => c.id)));
   const targets = session.expected.mutations.map((m) => m.targetClaimId);
+  const targetRanks = targets
+    .map((t) => {
+      let best = Number.POSITIVE_INFINITY;
+      for (const u of outcome.units) {
+        const idx = u.candidates.findIndex((c) => c.id === t);
+        if (idx !== -1 && idx + 1 < best) best = idx + 1;
+      }
+      return Number.isFinite(best) ? best : null;
+    })
+    .filter((r): r is number => r !== null);
+  const priorIds = new Set(session.priorClaims.map((c) => c.id));
+  const allowedTargets = new Set(
+    session.expected.mutations.filter((m) => m.action !== "noop").map((m) => m.targetClaimId),
+  );
+  const allMutations = outcome.units.flatMap((u) => u.result?.mutations ?? []);
+  const mutationCounts = new Map<string, number>();
+  for (const m of allMutations) {
+    mutationCounts.set(m.targetClaimId, (mutationCounts.get(m.targetClaimId) ?? 0) + 1);
+  }
+  const unexpectedTargets = new Set(
+    allMutations
+      .filter((m) => priorIds.has(m.targetClaimId) && !allowedTargets.has(m.targetClaimId))
+      .map((m) => m.targetClaimId),
+  );
+  const intraSessionMutations = allMutations.filter((m) => !priorIds.has(m.targetClaimId)).length;
+  const repeatedMutationTargets = [...mutationCounts.values()].filter((c) => c > 1).length;
+  let invalidMutationRefs = 0;
+  for (const u of outcome.units) {
+    const unitCandidates = new Set(u.candidates.map((c) => c.id));
+    const unitTemps = new Set((u.result?.claims ?? []).map((c) => c.tempId));
+    for (const m of u.result?.mutations ?? []) {
+      const badTarget = !unitCandidates.has(m.targetClaimId);
+      const badUpdate =
+        m.action === "update" &&
+        (!m.replacementTempId?.trim() || !unitTemps.has(m.replacementTempId));
+      const badDelete = m.action === "delete" && Boolean(m.replacementTempId?.trim());
+      if (badTarget || badUpdate || badDelete) invalidMutationRefs++;
+    }
+  }
   return {
     chunks,
     metrics: {
@@ -143,6 +245,13 @@ export function scoreDream(
         targets.filter((t) => candidateIds.has(t)).length,
         targets.length,
       ),
+      retrievalTargetMeanRank: targetRanks.length
+        ? targetRanks.reduce((a, b) => a + b, 0) / targetRanks.length
+        : null,
+      unexpectedMutations: unexpectedTargets.size,
+      intraSessionMutations,
+      repeatedMutationTargets,
+      invalidMutationRefs,
       units: outcome.units.length,
       llmCalls: outcome.units.filter((u) => u.usage).length,
       filterCalls: outcome.filter.usage.reduce((a, u) => a + u.calls, 0),
@@ -191,28 +300,77 @@ export function createDreamRunner(options: DreamRunnerOptions) {
       text: c.text,
     }));
     try {
-      const retrieve = createSessionRetriever(session, options.config.retrieval, embed);
       const baseExtract = options.deps?.extract;
-      const { value: outcome, attempts } = await withRetry(
+      const {
+        value: { outcome, committedClaims },
+        attempts,
+      } = await withRetry(
         async () => {
-          const outcome = await runDreamPipeline({ chunks }, options.config, {
+          const pipelineStart = performance.now();
+          const filter = await filterChunks({ chunks }, options.config.filter, {
             ...options.deps,
             ...(filterOff && { jev: keepAll }),
+          });
+          if (filterOff) filter.usage = [];
+
+          const units = buildExtractionUnits(
+            { chunks, decisions: filter.decisions },
+            options.config.context,
+          );
+          const sessionRetriever = createMutableSessionRetriever(
+            session,
+            options.config.retrieval,
+            embed,
+          );
+          const unitDeps: DreamDeps = {
             now: SESSION_NOW,
-            retrieve: (unit) => retrieve(unit.chunks.map((c) => c.text)),
+            retrieve: (unit) => sessionRetriever.retrieve(unit.chunks.map((c) => c.text)),
             extract: async (text, candidates, extractOptions) => {
               // Pace every consolidation call against the model's RPM.
               await options.limiter?.acquire();
               return (baseExtract ?? executeStructuredExtraction)(text, candidates, extractOptions);
             },
-          });
-          if (filterOff) outcome.filter.usage = [];
+          };
+
+          // Run units sequentially and commit each result into the live pool, matching dreamRun.ts.
+          const unitOutcomes: UnitOutcome[] = [];
+          const committedClaims: PriorClaim[] = [];
+          for (let i = 0; i < units.length; i++) {
+            const unitOutcome = await consolidateUnit(
+              units[i] as (typeof units)[number],
+              options.config,
+              unitDeps,
+            );
+            unitOutcomes.push(unitOutcome);
+            if (unitOutcome.result) {
+              const added: PriorClaim[] = unitOutcome.result.claims.map((c) => ({
+                id: `u${i}_${c.tempId}`,
+                content: c.content,
+                kind: c.kind,
+                sameSource: true,
+                ageDays: 0,
+                ...(c.forgetAfter &&
+                  !Number.isNaN(Date.parse(c.forgetAfter)) && { forgetAfter: c.forgetAfter }),
+              }));
+              sessionRetriever.commit({
+                added,
+                supersededIds: unitOutcome.result.mutations.map((m) => m.targetClaimId),
+              });
+              committedClaims.push(...added);
+            }
+          }
+
+          const outcome: DreamOutcome = {
+            filter,
+            units: unitOutcomes,
+            latencyMs: performance.now() - pipelineStart,
+          };
           // Retry the whole session when a unit hit a transient model error.
           const transient = outcome.units.find(
             (u) => u.error && classifyError(u.error) === "transient",
           );
           if (transient) throw new Error(transient.error);
-          return outcome;
+          return { outcome, committedClaims };
         },
         {
           maxRetries: options.maxRetries,
@@ -227,11 +385,11 @@ export function createDreamRunner(options: DreamRunnerOptions) {
       const candidateIds = [
         ...new Set(outcome.units.flatMap((u) => u.candidates.map((c) => c.id))),
       ];
-      const episode = asEpisode(session, candidateIds);
+      const episode = asEpisode(session, candidateIds, committedClaims);
       const [pred, ref, judge] = await Promise.all([
         embed(result.claims.map((c) => c.content)),
         embed(episode.expected.claims.map((c) => c.content)),
-        options.judge?.(episode, result),
+        options.judge?.(episode, result, { now: SESSION_NOW }),
       ]);
       if (judge?.error) options.log?.(`${session.id}: judge failed: ${judge.error}`);
       const metrics = scoreEpisode({

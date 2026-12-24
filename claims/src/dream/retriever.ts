@@ -7,7 +7,7 @@
  */
 import type { CandidateClaim, DreamingConfig } from "@whimsync/core";
 import {
-  bm25QueryText,
+  bm25QueryTextFromChunks,
   bm25Rank,
   meanPoolNormalized,
   reciprocalRankFusion,
@@ -29,17 +29,29 @@ export function liveClaims(session: DreamSession, now = SESSION_NOW): PriorClaim
   );
 }
 
-export function createSessionRetriever(
+export interface MutableSessionRetriever {
+  retrieve: (chunkTexts: string[]) => Promise<CandidateClaim[]>;
+  /** Mirrors production sequential commits: drops superseded IDs and adds new active claims. */
+  commit: (update: { added: PriorClaim[]; supersededIds: string[] }) => void;
+}
+
+const isLiveClaim = (claim: PriorClaim, now = SESSION_NOW) =>
+  !claim.forgetAfter || new Date(claim.forgetAfter).getTime() > now.getTime();
+
+export function createMutableSessionRetriever(
   session: DreamSession,
   config: DreamingConfig["retrieval"],
   embed: Embedder,
   now = SESSION_NOW,
-) {
-  const pool = liveClaims(session, now);
+): MutableSessionRetriever {
+  let pool = liveClaims(session, now);
   const byId = new Map(pool.map((c) => [c.id, c]));
+  // Monotonic insertion sequence breaks ageDays ties so newest commits win (matching recorded_at DESC).
+  let nextSeq = 0;
+  const seqById = new Map(pool.map((c) => [c.id, nextSeq++]));
   const signals = retrievalSignals(config.strategy);
 
-  return async (chunkTexts: string[]): Promise<CandidateClaim[]> => {
+  const retrieve = async (chunkTexts: string[]): Promise<CandidateClaim[]> => {
     if (!pool.length || config.topK === 0) return [];
     const lists: string[][] = [];
     if (signals.vector) {
@@ -57,7 +69,7 @@ export function createSessionRetriever(
     if (signals.bm25) {
       lists.push(
         bm25Rank(
-          bm25QueryText(chunkTexts.join("\n\n")),
+          bm25QueryTextFromChunks(chunkTexts),
           pool.map((c) => ({ id: c.id, text: c.content })),
         ).slice(0, config.topK),
       );
@@ -65,7 +77,11 @@ export function createSessionRetriever(
     const pinned = signals.recent
       ? pool
           .filter((c) => c.sameSource)
-          .sort((a, b) => (a.ageDays ?? 30) - (b.ageDays ?? 30))
+          .sort(
+            (a, b) =>
+              (a.ageDays ?? 30) - (b.ageDays ?? 30) ||
+              (seqById.get(b.id) ?? 0) - (seqById.get(a.id) ?? 0),
+          )
           .slice(0, config.recentK)
           .map((c) => c.id)
       : [];
@@ -75,4 +91,32 @@ export function createSessionRetriever(
       .filter((c): c is PriorClaim => Boolean(c))
       .map((c) => ({ id: c.id, content: c.content, kind: c.kind, recordedAt: recordedAt(c, now) }));
   };
+
+  const commit: MutableSessionRetriever["commit"] = ({ added, supersededIds }) => {
+    if (supersededIds.length) {
+      const removed = new Set(supersededIds);
+      pool = pool.filter((c) => !removed.has(c.id));
+      for (const id of removed) {
+        byId.delete(id);
+        seqById.delete(id);
+      }
+    }
+    for (const claim of added) {
+      if (byId.has(claim.id) || !isLiveClaim(claim, now)) continue;
+      pool.push(claim);
+      byId.set(claim.id, claim);
+      seqById.set(claim.id, nextSeq++);
+    }
+  };
+
+  return { retrieve, commit };
+}
+
+export function createSessionRetriever(
+  session: DreamSession,
+  config: DreamingConfig["retrieval"],
+  embed: Embedder,
+  now = SESSION_NOW,
+) {
+  return createMutableSessionRetriever(session, config, embed, now).retrieve;
 }

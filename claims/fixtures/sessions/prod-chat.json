@@ -1,0 +1,987 @@
+[
+  {
+    "id": "prod-proofs",
+    "tags": ["prod", "prod-chat", "prod-min"],
+    "topic": "Print cooperative chat",
+    "chunks": [
+      { "text": "Jo: Morning all!", "signal": false },
+      { "text": "Kit: 👋", "signal": false },
+      {
+        "text": "Jo: The Atlas cover shortlist is down to two finishes, linen first and gloss second.",
+        "signal": true
+      },
+      {
+        "text": "Kit: Definitely the first one. That's my final choice for the Atlas cover.",
+        "signal": true
+      },
+      { "text": "Jo: Gorgeous!", "signal": false },
+      { "text": "Kit: [photo: a stack of blue books on a table]", "signal": false },
+      {
+        "text": "Jo: [photo: a red compass] I drew the compass for the Atlas title page.",
+        "signal": true
+      },
+      { "text": "Kit: Love it!", "signal": false },
+      { "text": "Kit: I prefer muted colors for maps.", "signal": true },
+      { "text": "Jo: Our regular printer is Finch Press.", "signal": true },
+      { "text": "Kit: I've picked recycled stock for the Atlas endpapers.", "signal": true },
+      { "text": "Jo: Nice one!", "signal": false },
+      { "text": "Jo: My goal is to make all our maps readable in grayscale.", "signal": true },
+      { "text": "Kit: I'm responsible for the Atlas index.", "signal": true },
+      { "text": "Jo: I'll deliver the Atlas proofs by June 5, 2026 at 16:00 UTC.", "signal": true },
+      { "text": "Kit: Thanks!", "signal": false },
+      { "text": "Kit: We review every Atlas proof in pairs.", "signal": true },
+      { "text": "Jo: I'd like to cut our average proof turnaround to two days.", "signal": true },
+      { "text": "Jo: [attachment: preview.png, a blue square]", "signal": false },
+      { "text": "Kit: See you!", "signal": false }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        {
+          "content": "The Atlas cover finish shortlist was narrowed to linen and gloss.",
+          "kind": "fact"
+        },
+        { "content": "Kit chose linen for the Atlas cover.", "kind": "decision" },
+        { "content": "Jo drew the compass for the Atlas title page.", "kind": "fact" },
+        { "content": "Kit prefers muted colors for maps.", "kind": "preference" },
+        { "content": "Finch Press is the print cooperative's regular printer.", "kind": "fact" },
+        { "content": "Kit chose recycled stock for the Atlas endpapers.", "kind": "decision" },
+        { "content": "Jo wants all cooperative maps to be readable in grayscale.", "kind": "goal" },
+        { "content": "Kit is responsible for the Atlas index.", "kind": "fact" },
+        {
+          "content": "Jo committed to deliver the Atlas proofs by June 5, 2026 at 16:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        { "content": "The cooperative reviews each Atlas proof in pairs.", "kind": "fact" },
+        { "content": "Jo wants to reduce average proof turnaround to two days.", "kind": "goal" }
+      ],
+      "entities": [
+        { "subject": "Jo", "predicate": "drew", "object": "Atlas title page compass" },
+        { "subject": "Kit", "predicate": "responsible_for", "object": "Atlas index" },
+        { "subject": "Print cooperative", "predicate": "printed_by", "object": "Finch Press" }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "prod-dispatch",
+    "tags": ["prod", "prod-chat"],
+    "topic": "Dispatch team channel",
+    "chunks": [
+      { "text": "Uma: Morning!", "signal": false },
+      { "text": "Sol: Hey 👋", "signal": false },
+      {
+        "text": "Uma: OPS-7 production now retries failed deliveries exactly 2 times. This replaces the old limit of 5.",
+        "signal": true
+      },
+      { "text": "Sol: OPS-7 staging has a separate queue named mist.", "signal": true },
+      { "text": "Uma: 🎉", "signal": false },
+      { "text": "Sol: I've chosen the webhook route for OPS-7 receipts.", "signal": true },
+      {
+        "text": "Uma: Please retract my statement that Vela certified OPS-7. I'm withdrawing that claim entirely.",
+        "signal": true
+      },
+      { "text": "Sol: Got it.", "signal": false },
+      { "text": "Uma: I'm responsible for the OPS-7 dashboard.", "signal": true },
+      {
+        "text": "Sol: Our dispatch desk prefers email alerts over push notifications.",
+        "signal": true
+      },
+      { "text": "Uma: [screenshot: two orange dots]", "signal": false },
+      { "text": "Sol: I want to bring dispatch lag under 8 seconds.", "signal": true },
+      { "text": "Uma: I've approved a read-only dashboard for couriers.", "signal": true },
+      { "text": "Sol: Amazing!", "signal": false },
+      {
+        "text": "Sol: I'll run the dispatch drill on June 8, 2026 from 09:00 to 10:00 UTC.",
+        "signal": true
+      },
+      { "text": "Uma: The backup dispatcher is Ren.", "signal": true },
+      { "text": "Sol: Thanks for the heads-up.", "signal": false },
+      { "text": "Uma: Bye!", "signal": false }
+    ],
+    "priorClaims": [
+      {
+        "content": "The East Library's oral history archive is maintained by Lian.",
+        "id": "prod-dispatch-r10",
+        "kind": "fact",
+        "ageDays": 29
+      },
+      {
+        "content": "The delivery replay tool processes 5 receipts per batch.",
+        "id": "prod-dispatch-r132",
+        "kind": "fact",
+        "ageDays": 99
+      },
+      {
+        "content": "OPS-7 staging has 2 delivery workers.",
+        "id": "prod-dispatch-r117",
+        "kind": "fact",
+        "ageDays": 178
+      },
+      {
+        "content": "The Amber reporting service does not enable guest uploads.",
+        "id": "prod-dispatch-r102",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "content": "Recruitment posters use the cooperative's round emblem.",
+        "id": "prod-dispatch-r87",
+        "kind": "fact",
+        "ageDays": 169
+      },
+      {
+        "content": "The shuttle loop stops at Pier House.",
+        "id": "prod-dispatch-r72",
+        "kind": "fact",
+        "ageDays": 81
+      },
+      {
+        "content": "The Elm residency provides shared studio space.",
+        "id": "prod-dispatch-r57",
+        "kind": "fact",
+        "ageDays": 160
+      },
+      {
+        "content": "The choir committee elected Lane as treasurer.",
+        "id": "prod-dispatch-r42",
+        "kind": "fact",
+        "ageDays": 72
+      },
+      {
+        "content": "The transport team records tolls in the route log.",
+        "id": "prod-dispatch-r27",
+        "kind": "fact",
+        "ageDays": 151
+      },
+      {
+        "content": "Volunteers at East Library wear green badges.",
+        "id": "prod-dispatch-r12",
+        "kind": "fact",
+        "ageDays": 63
+      },
+      {
+        "content": "OPS-7 development uses the queue named breeze.",
+        "id": "prod-dispatch-r119",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "content": "Tide monitoring reports processing lag once per minute.",
+        "id": "prod-dispatch-r104",
+        "kind": "fact",
+        "ageDays": 124
+      },
+      {
+        "content": "The Field Kit manual is printed in Porto.",
+        "id": "prod-dispatch-r89",
+        "kind": "fact",
+        "ageDays": 36
+      },
+      {
+        "content": "The waterfront office maintains the public tide display.",
+        "id": "prod-dispatch-r74",
+        "kind": "fact",
+        "ageDays": 115
+      },
+      {
+        "content": "Rose Studio bills recording time in half-hour increments.",
+        "id": "prod-dispatch-r59",
+        "kind": "fact",
+        "ageDays": 27
+      },
+      {
+        "content": "The Moon Suite score has 5 movements.",
+        "id": "prod-dispatch-r44",
+        "kind": "fact",
+        "ageDays": 106
+      },
+      {
+        "content": "The Pine print shop trims posters to A2.",
+        "id": "prod-dispatch-r29",
+        "kind": "fact",
+        "ageDays": 18
+      },
+      {
+        "content": "The mobile library does not accept cash.",
+        "id": "prod-dispatch-r14",
+        "kind": "fact",
+        "ageDays": 97
+      },
+      {
+        "content": "OPS-8 production uses a receipt poller.",
+        "id": "prod-dispatch-r121",
+        "kind": "fact",
+        "ageDays": 79
+      },
+      {
+        "content": "The billing team tracks refunds in Queuebook.",
+        "id": "prod-dispatch-r106",
+        "kind": "fact",
+        "ageDays": 158
+      },
+      {
+        "content": "Larch produces replacement hinges in Braga.",
+        "id": "prod-dispatch-r91",
+        "kind": "fact",
+        "ageDays": 70
+      },
+      {
+        "content": "The marina does not permit public parking overnight.",
+        "id": "prod-dispatch-r76",
+        "kind": "fact",
+        "ageDays": 149
+      },
+      {
+        "content": "The museum records visitor counts at noon.",
+        "id": "prod-dispatch-r61",
+        "kind": "fact",
+        "ageDays": 61
+      },
+      {
+        "content": "The youth orchestra rehearses on Saturdays.",
+        "id": "prod-dispatch-r46",
+        "kind": "fact",
+        "ageDays": 140
+      },
+      {
+        "content": "The Atlas index is typeset in two columns.",
+        "id": "prod-dispatch-r31",
+        "kind": "fact",
+        "ageDays": 52
+      },
+      {
+        "content": "Rafi edits the neighborhood newsletter.",
+        "id": "prod-dispatch-r16",
+        "kind": "fact",
+        "ageDays": 131
+      },
+      {
+        "id": "prod-dispatch-r1",
+        "kind": "fact",
+        "content": "OPS-7 production allows exactly 5 retries per failed delivery.",
+        "ageDays": 63
+      },
+      {
+        "content": "Vela certified the OPS-6 staging cluster.",
+        "id": "prod-dispatch-r123",
+        "kind": "fact",
+        "ageDays": 113
+      },
+      {
+        "content": "The platform group owns workspace provisioning.",
+        "id": "prod-dispatch-r108",
+        "kind": "fact",
+        "ageDays": 25
+      },
+      {
+        "content": "Finance archives supplier deposits in Ledger Lane.",
+        "id": "prod-dispatch-r93",
+        "kind": "fact",
+        "ageDays": 104
+      },
+      {
+        "content": "The regional travel pass excludes charter services.",
+        "id": "prod-dispatch-r78",
+        "kind": "fact",
+        "ageDays": 16
+      },
+      {
+        "content": "The museum does not permit flash photography.",
+        "id": "prod-dispatch-r63",
+        "kind": "fact",
+        "ageDays": 95
+      },
+      {
+        "content": "The music school uses the Violet portal for enrollment.",
+        "id": "prod-dispatch-r48",
+        "kind": "fact",
+        "ageDays": 174
+      },
+      {
+        "content": "The Atlas proof queue is separate from the calendar queue.",
+        "id": "prod-dispatch-r33",
+        "kind": "fact",
+        "ageDays": 86
+      },
+      {
+        "content": "The newsletter team keeps original photographs for 90 days.",
+        "id": "prod-dispatch-r18",
+        "kind": "fact",
+        "ageDays": 165
+      },
+      {
+        "id": "prod-dispatch-r3",
+        "kind": "fact",
+        "content": "OPS-7 staging allows exactly 5 retries per failed delivery.",
+        "ageDays": 61
+      },
+      {
+        "content": "Vela has not inspected the OPS-8 test queue.",
+        "id": "prod-dispatch-r125",
+        "kind": "fact",
+        "ageDays": 147
+      },
+      {
+        "content": "OPS-7 production retries failed invoice uploads exactly 3 times.",
+        "id": "prod-dispatch-r110",
+        "kind": "fact",
+        "ageDays": 59
+      },
+      {
+        "content": "The freight desk does not book passenger tickets.",
+        "id": "prod-dispatch-r95",
+        "kind": "fact",
+        "ageDays": 138
+      },
+      {
+        "content": "The repair desk uses carbon copies for warranty work.",
+        "id": "prod-dispatch-r80",
+        "kind": "fact",
+        "ageDays": 50
+      },
+      {
+        "content": "Gallery staff check loan forms before moving artwork.",
+        "id": "prod-dispatch-r65",
+        "kind": "fact",
+        "ageDays": 129
+      },
+      {
+        "content": "The Glen archive accepts donations by appointment.",
+        "id": "prod-dispatch-r50",
+        "kind": "fact",
+        "ageDays": 41
+      },
+      {
+        "content": "The annual planner includes 4 pages of maps.",
+        "id": "prod-dispatch-r35",
+        "kind": "fact",
+        "ageDays": 120
+      },
+      {
+        "content": "West Depot does not accept loose batteries.",
+        "id": "prod-dispatch-r20",
+        "kind": "fact",
+        "ageDays": 32
+      },
+      {
+        "id": "prod-dispatch-r5",
+        "kind": "fact",
+        "content": "Vela certified OPS-8.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "The OPS-7 production dispatch desk is based in Oslo.",
+        "id": "prod-dispatch-r127",
+        "kind": "fact",
+        "ageDays": 14
+      },
+      {
+        "content": "OPS-7 production uses a delivery timeout of 8 seconds.",
+        "id": "prod-dispatch-r112",
+        "kind": "fact",
+        "ageDays": 93
+      },
+      {
+        "content": "The supplier portal sends receipts in PDF format.",
+        "id": "prod-dispatch-r97",
+        "kind": "fact",
+        "ageDays": 172
+      },
+      {
+        "content": "The South workshop charges a deposit on tool loans.",
+        "id": "prod-dispatch-r82",
+        "kind": "fact",
+        "ageDays": 84
+      },
+      {
+        "content": "The exhibition archive stores images in TIFF format.",
+        "id": "prod-dispatch-r67",
+        "kind": "fact",
+        "ageDays": 163
+      },
+      {
+        "content": "The alumni register uses member numbers rather than names as keys.",
+        "id": "prod-dispatch-r52",
+        "kind": "fact",
+        "ageDays": 75
+      },
+      {
+        "content": "The binding team keeps one reference copy of each title.",
+        "id": "prod-dispatch-r37",
+        "kind": "fact",
+        "ageDays": 154
+      },
+      {
+        "content": "The Orchard inventory system exports monthly receipts on the first Monday.",
+        "id": "prod-dispatch-r22",
+        "kind": "fact",
+        "ageDays": 66
+      },
+      {
+        "id": "prod-dispatch-r7",
+        "kind": "fact",
+        "content": "OPS-7 production retains failed receipts for 5 days.",
+        "ageDays": 57
+      },
+      {
+        "content": "Uma owns the OPS-8 route planner.",
+        "id": "prod-dispatch-r129",
+        "kind": "fact",
+        "ageDays": 48
+      },
+      {
+        "content": "OPS-7 production archives failed deliveries in a dead letter queue.",
+        "id": "prod-dispatch-r114",
+        "kind": "fact",
+        "ageDays": 127
+      },
+      {
+        "content": "The Cedar reporting service reads from a replica.",
+        "id": "prod-dispatch-r99",
+        "kind": "fact",
+        "ageDays": 39
+      },
+      {
+        "content": "Maple Desk exports the volunteer roster as a CSV file.",
+        "id": "prod-dispatch-r84",
+        "kind": "fact",
+        "ageDays": 118
+      },
+      {
+        "content": "The Bay district operates a bicycle lending station.",
+        "id": "prod-dispatch-r69",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "content": "The Elmore arts council issues permits for outdoor installations.",
+        "id": "prod-dispatch-r54",
+        "kind": "fact",
+        "ageDays": 109
+      },
+      {
+        "content": "Cedar choir members sign in at the side entrance.",
+        "id": "prod-dispatch-r39",
+        "kind": "fact",
+        "ageDays": 21
+      },
+      {
+        "content": "The Quality group runs a refresher course in September.",
+        "id": "prod-dispatch-r24",
+        "kind": "fact",
+        "ageDays": 100
+      },
+      {
+        "content": "The East Library returns desk opens at 9 on weekdays.",
+        "id": "prod-dispatch-r9",
+        "kind": "fact",
+        "ageDays": 12
+      },
+      {
+        "content": "Ren manages the dispatch desk archive.",
+        "id": "prod-dispatch-r131",
+        "kind": "fact",
+        "ageDays": 82
+      },
+      {
+        "content": "OPS-7 production has 5 delivery workers.",
+        "id": "prod-dispatch-r116",
+        "kind": "fact",
+        "ageDays": 161
+      },
+      {
+        "content": "The Amber reporting service caps exports at 10 files.",
+        "id": "prod-dispatch-r101",
+        "kind": "fact",
+        "ageDays": 73
+      },
+      {
+        "content": "Training requests go to the volunteer office.",
+        "id": "prod-dispatch-r86",
+        "kind": "fact",
+        "ageDays": 152
+      },
+      {
+        "content": "The visitor desk keeps lost keys for 60 days.",
+        "id": "prod-dispatch-r71",
+        "kind": "fact",
+        "ageDays": 64
+      },
+      {
+        "content": "The North Prize jury has 5 members.",
+        "id": "prod-dispatch-r56",
+        "kind": "fact",
+        "ageDays": 143
+      },
+      {
+        "content": "The Willow choir stores spare scores at the front desk.",
+        "id": "prod-dispatch-r41",
+        "kind": "fact",
+        "ageDays": 55
+      },
+      {
+        "content": "The returns desk refers claims above EUR 500 to Finance.",
+        "id": "prod-dispatch-r26",
+        "kind": "fact",
+        "ageDays": 134
+      },
+      {
+        "content": "East Library reserves its upstairs room for language groups on Mondays.",
+        "id": "prod-dispatch-r11",
+        "kind": "fact",
+        "ageDays": 46
+      },
+      {
+        "content": "OPS-7 development allows 5 retries per failed delivery.",
+        "id": "prod-dispatch-r118",
+        "kind": "fact",
+        "ageDays": 28
+      },
+      {
+        "content": "The backup team checks file counts after each restore.",
+        "id": "prod-dispatch-r103",
+        "kind": "fact",
+        "ageDays": 107
+      },
+      {
+        "content": "Volunteer mileage is reimbursed monthly.",
+        "id": "prod-dispatch-r88",
+        "kind": "fact",
+        "ageDays": 19
+      },
+      {
+        "content": "The shuttle accepts transit cards.",
+        "id": "prod-dispatch-r73",
+        "kind": "fact",
+        "ageDays": 98
+      },
+      {
+        "content": "The artist exchange runs a winter workshop in Porto.",
+        "id": "prod-dispatch-r58",
+        "kind": "fact",
+        "ageDays": 177
+      },
+      {
+        "content": "The string ensemble uses a shared music stand inventory.",
+        "id": "prod-dispatch-r43",
+        "kind": "fact",
+        "ageDays": 89
+      },
+      {
+        "content": "Drivers must scan the vehicle tag before departure.",
+        "id": "prod-dispatch-r28",
+        "kind": "fact",
+        "ageDays": 168
+      },
+      {
+        "content": "The mobile library visits Park Row every other Friday.",
+        "id": "prod-dispatch-r13",
+        "kind": "fact",
+        "ageDays": 80
+      },
+      {
+        "content": "OPS-8 staging has no retries for failed deliveries.",
+        "id": "prod-dispatch-r120",
+        "kind": "fact",
+        "ageDays": 62
+      },
+      {
+        "content": "The test environment uses a separate alert destination.",
+        "id": "prod-dispatch-r105",
+        "kind": "fact",
+        "ageDays": 141
+      },
+      {
+        "content": "The Field Kit packing list contains 8 items.",
+        "id": "prod-dispatch-r90",
+        "kind": "fact",
+        "ageDays": 53
+      },
+      {
+        "content": "The west pier has 3 boarding gates.",
+        "id": "prod-dispatch-r75",
+        "kind": "fact",
+        "ageDays": 132
+      },
+      {
+        "content": "The east gallery has a separate freight lift.",
+        "id": "prod-dispatch-r60",
+        "kind": "fact",
+        "ageDays": 44
+      },
+      {
+        "content": "The community orchestra does not charge for auditions.",
+        "id": "prod-dispatch-r45",
+        "kind": "fact",
+        "ageDays": 123
+      },
+      {
+        "content": "The Pine print shop uses recycled stock for envelopes.",
+        "id": "prod-dispatch-r30",
+        "kind": "fact",
+        "ageDays": 35
+      },
+      {
+        "content": "The Park Row reading group meets at the bakery.",
+        "id": "prod-dispatch-r15",
+        "kind": "fact",
+        "ageDays": 114
+      },
+      {
+        "content": "OPS-8 production delivery timeout is 5 seconds.",
+        "id": "prod-dispatch-r122",
+        "kind": "fact",
+        "ageDays": 96
+      },
+      {
+        "content": "The courier dashboard has a Spanish translation.",
+        "id": "prod-dispatch-r107",
+        "kind": "fact",
+        "ageDays": 175
+      },
+      {
+        "content": "Purchasing requires two quotes for orders over EUR 900.",
+        "id": "prod-dispatch-r92",
+        "kind": "fact",
+        "ageDays": 87
+      },
+      {
+        "content": "The sailing club has 12 training boats.",
+        "id": "prod-dispatch-r77",
+        "kind": "fact",
+        "ageDays": 166
+      },
+      {
+        "content": "The museum shop orders frames from Alder.",
+        "id": "prod-dispatch-r62",
+        "kind": "fact",
+        "ageDays": 78
+      },
+      {
+        "content": "The music school retains recital recordings for 2 years.",
+        "id": "prod-dispatch-r47",
+        "kind": "fact",
+        "ageDays": 157
+      },
+      {
+        "content": "The Atlas map legend uses icons rather than letters.",
+        "id": "prod-dispatch-r32",
+        "kind": "fact",
+        "ageDays": 69
+      },
+      {
+        "content": "The neighborhood newsletter has a circulation of 420.",
+        "id": "prod-dispatch-r17",
+        "kind": "fact",
+        "ageDays": 148
+      },
+      {
+        "id": "prod-dispatch-r2",
+        "kind": "fact",
+        "content": "Vela certified OPS-7.",
+        "ageDays": 62
+      },
+      {
+        "content": "Vela audited the OPS-7 dispatch desk.",
+        "id": "prod-dispatch-r124",
+        "kind": "fact",
+        "ageDays": 130
+      },
+      {
+        "content": "OPS-7 production retries failed address checks exactly 5 times.",
+        "id": "prod-dispatch-r109",
+        "kind": "fact",
+        "ageDays": 42
+      },
+      {
+        "content": "The rail freight desk uses route code RF-7.",
+        "id": "prod-dispatch-r94",
+        "kind": "fact",
+        "ageDays": 121
+      },
+      {
+        "content": "The Linden cooperative publishes minutes every quarter.",
+        "id": "prod-dispatch-r79",
+        "kind": "fact",
+        "ageDays": 33
+      },
+      {
+        "content": "The north gallery uses natural light.",
+        "id": "prod-dispatch-r64",
+        "kind": "fact",
+        "ageDays": 112
+      },
+      {
+        "content": "The Glen alumni board has 7 voting seats.",
+        "id": "prod-dispatch-r49",
+        "kind": "fact",
+        "ageDays": 24
+      },
+      {
+        "content": "The annual planner uses a spiral binding.",
+        "id": "prod-dispatch-r34",
+        "kind": "fact",
+        "ageDays": 103
+      },
+      {
+        "content": "West Depot uses a separate register for damaged cartons.",
+        "id": "prod-dispatch-r19",
+        "kind": "fact",
+        "ageDays": 15
+      },
+      {
+        "id": "prod-dispatch-r4",
+        "kind": "fact",
+        "content": "OPS-8 production allows exactly 2 retries per failed delivery.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "The OPS-7 certification checklist is stored in the release folder.",
+        "id": "prod-dispatch-r126",
+        "kind": "fact",
+        "ageDays": 164
+      },
+      {
+        "content": "OPS-7 staging uses a delivery timeout of 5 seconds.",
+        "id": "prod-dispatch-r111",
+        "kind": "fact",
+        "ageDays": 76
+      },
+      {
+        "content": "Supplier onboarding includes a tax form check.",
+        "id": "prod-dispatch-r96",
+        "kind": "fact",
+        "ageDays": 155
+      },
+      {
+        "content": "The South workshop offers 5 repair stations.",
+        "id": "prod-dispatch-r81",
+        "kind": "fact",
+        "ageDays": 67
+      },
+      {
+        "content": "The exhibit team tracks shipments in Parcelbox.",
+        "id": "prod-dispatch-r66",
+        "kind": "fact",
+        "ageDays": 146
+      },
+      {
+        "content": "The Annex B reception desk closes at 17:00 UTC.",
+        "id": "prod-dispatch-r51",
+        "kind": "fact",
+        "ageDays": 58
+      },
+      {
+        "content": "Finch Press closes on public holidays.",
+        "id": "prod-dispatch-r36",
+        "kind": "fact",
+        "ageDays": 137
+      },
+      {
+        "content": "West Depot has 3 freight elevators.",
+        "id": "prod-dispatch-r21",
+        "kind": "fact",
+        "ageDays": 49
+      },
+      {
+        "id": "prod-dispatch-r6",
+        "kind": "fact",
+        "content": "OPS-7 production retries are suspended through May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "content": "The OPS-7 courier dashboard uses a separate data feed.",
+        "id": "prod-dispatch-r128",
+        "kind": "fact",
+        "ageDays": 31
+      },
+      {
+        "content": "OPS-7 production does not retry malformed requests.",
+        "id": "prod-dispatch-r113",
+        "kind": "fact",
+        "ageDays": 110
+      },
+      {
+        "content": "The contracts team uses a shared signing account.",
+        "id": "prod-dispatch-r98",
+        "kind": "fact",
+        "ageDays": 22
+      },
+      {
+        "content": "The tool inventory has a separate category for donated equipment.",
+        "id": "prod-dispatch-r83",
+        "kind": "fact",
+        "ageDays": 101
+      },
+      {
+        "content": "Museum donors receive a printed annual report.",
+        "id": "prod-dispatch-r68",
+        "kind": "fact",
+        "ageDays": 13
+      },
+      {
+        "content": "The Elmore sculpture trail starts at the old market.",
+        "id": "prod-dispatch-r53",
+        "kind": "fact",
+        "ageDays": 92
+      },
+      {
+        "content": "Incoming artwork is checked for missing font files.",
+        "id": "prod-dispatch-r38",
+        "kind": "fact",
+        "ageDays": 171
+      },
+      {
+        "content": "Orchard staging uses synthetic pallet identifiers.",
+        "id": "prod-dispatch-r23",
+        "kind": "fact",
+        "ageDays": 83
+      },
+      {
+        "id": "prod-dispatch-r8",
+        "kind": "fact",
+        "content": "OPS-7 staging retries failed receipt uploads 2 times.",
+        "ageDays": 56
+      },
+      {
+        "content": "Sol maintains the dispatch drill checklist.",
+        "id": "prod-dispatch-r130",
+        "kind": "fact",
+        "ageDays": 65
+      },
+      {
+        "content": "OPS-7 production receipts are stored for 30 days.",
+        "id": "prod-dispatch-r115",
+        "kind": "fact",
+        "ageDays": 144
+      },
+      {
+        "content": "The Cedar export worker retries once on connection loss.",
+        "id": "prod-dispatch-r100",
+        "kind": "fact",
+        "ageDays": 56
+      },
+      {
+        "content": "The safety committee reviews incidents on the first Tuesday of each month.",
+        "id": "prod-dispatch-r85",
+        "kind": "fact",
+        "ageDays": 135
+      },
+      {
+        "content": "The east pier has a covered waiting area.",
+        "id": "prod-dispatch-r70",
+        "kind": "fact",
+        "ageDays": 47
+      },
+      {
+        "content": "The North Prize accepts only one entry per artist.",
+        "id": "prod-dispatch-r55",
+        "kind": "fact",
+        "ageDays": 126
+      },
+      {
+        "content": "Moss Hall has 2 rehearsal rooms.",
+        "id": "prod-dispatch-r40",
+        "kind": "fact",
+        "ageDays": 38
+      },
+      {
+        "content": "The distribution office stores signed delivery slips in Finch.",
+        "id": "prod-dispatch-r25",
+        "kind": "fact",
+        "ageDays": 117
+      }
+    ],
+    "expected": {
+      "claims": [
+        {
+          "content": "OPS-7 production now retries failed deliveries exactly 2 times.",
+          "kind": "fact"
+        },
+        { "content": "The OPS-7 staging queue is named mist.", "kind": "fact" },
+        { "content": "Sol selected webhooks for OPS-7 receipts.", "kind": "decision" },
+        { "content": "Uma is responsible for the OPS-7 dashboard.", "kind": "fact" },
+        {
+          "content": "The dispatch desk prefers email alerts to push notifications.",
+          "kind": "preference"
+        },
+        { "content": "Sol wants dispatch lag below 8 seconds.", "kind": "goal" },
+        { "content": "Uma approved a read-only dashboard for couriers.", "kind": "decision" },
+        {
+          "content": "Sol committed to run the dispatch drill on June 8, 2026 from 09:00 to 10:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        { "content": "Ren is the backup dispatcher.", "kind": "fact" }
+      ],
+      "entities": [
+        { "subject": "Uma", "predicate": "responsible_for", "object": "OPS-7 dashboard" },
+        { "subject": "OPS-7 staging", "predicate": "uses_queue", "object": "mist" },
+        { "subject": "Ren", "predicate": "serves_as", "object": "backup dispatcher" }
+      ],
+      "mutations": [
+        { "targetClaimId": "prod-dispatch-r1", "action": "update" },
+        { "targetClaimId": "prod-dispatch-r2", "action": "delete" },
+        { "targetClaimId": "prod-dispatch-r3", "action": "noop" }
+      ]
+    }
+  },
+  {
+    "id": "prod-choir",
+    "tags": ["prod", "prod-chat"],
+    "topic": "Community choir messages",
+    "chunks": [
+      { "text": "Ash: Hi!", "signal": false },
+      { "text": "Bao: Good to see you!", "signal": false },
+      { "text": "Ash: I joined the Willow choir in 2024.", "signal": true },
+      { "text": "Bao: I conduct the Cedar choir.", "signal": true },
+      { "text": "Ash: [photo: a black piano by a window]", "signal": false },
+      {
+        "text": "Bao: [photo: a black piano by a window] That piano belongs to my cousin Eli.",
+        "signal": true
+      },
+      { "text": "Ash: Lovely!", "signal": false },
+      { "text": "Ash: I prefer singing alto.", "signal": true },
+      { "text": "Bao: I want to learn to arrange music for strings.", "signal": true },
+      { "text": "Ash: I've decided to study harmony with Kiran.", "signal": true },
+      { "text": "Bao: Brilliant!", "signal": false },
+      { "text": "Bao: Cedar rehearses every Wednesday evening.", "signal": true },
+      { "text": "Ash: Our Willow rehearsal room is at Moss Hall.", "signal": true },
+      { "text": "Bao: My main instrument is the viola.", "signal": true },
+      { "text": "Ash: Wow.", "signal": false },
+      { "text": "Ash: I want to qualify for the regional choir.", "signal": true },
+      { "text": "Bao: I've picked the Moon Suite for Cedar's winter program.", "signal": true },
+      { "text": "Ash: Can't wait!", "signal": false },
+      { "text": "Bao: [video: curtains opening]", "signal": false },
+      { "text": "Ash: 👏", "signal": false }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        { "content": "Ash joined the Willow choir in 2024.", "kind": "fact" },
+        { "content": "Bao conducts the Cedar choir.", "kind": "fact" },
+        { "content": "Bao's cousin Eli owns the pictured black piano.", "kind": "fact" },
+        { "content": "Ash prefers singing alto.", "kind": "preference" },
+        { "content": "Bao wants to learn to arrange music for strings.", "kind": "goal" },
+        { "content": "Ash decided to study harmony with Kiran.", "kind": "decision" },
+        { "content": "The Cedar choir rehearses every Wednesday evening.", "kind": "fact" },
+        { "content": "The Willow choir rehearses at Moss Hall.", "kind": "fact" },
+        { "content": "Bao's main instrument is the viola.", "kind": "fact" },
+        { "content": "Ash wants to qualify for the regional choir.", "kind": "goal" },
+        { "content": "Bao chose the Moon Suite for Cedar's winter program.", "kind": "decision" }
+      ],
+      "entities": [
+        { "subject": "Ash", "predicate": "joined", "object": "Willow choir" },
+        { "subject": "Bao", "predicate": "conducts", "object": "Cedar choir" },
+        { "subject": "Eli", "predicate": "owns", "object": "pictured black piano" },
+        { "subject": "Willow choir", "predicate": "rehearses_at", "object": "Moss Hall" }
+      ],
+      "mutations": []
+    }
+  }
+]

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "sem-allergy",
+    "category": "semantic",
+    "signal": true,
+    "text": "By the way, I'm allergic to peanuts, so please skip them for the team lunch order."
+  },
+  {
+    "id": "sem-pref-async",
+    "category": "semantic",
+    "signal": true,
+    "text": "Also I prefer async updates in Slack over meetings whenever possible."
+  },
+  {
+    "id": "sem-pet-name",
+    "category": "semantic",
+    "signal": true,
+    "text": "Andrew: It took us a while to decide, but we ended up going with 'Scout' for our pup - it seemed perfect for their adventurous spirit."
+  },
+  {
+    "id": "sem-spec-db",
+    "category": "semantic",
+    "signal": true,
+    "text": "Should the billing ledger use Postgres or Mongo? Both already run in staging."
+  },
+  {
+    "id": "sem-decision-db",
+    "category": "semantic",
+    "signal": true,
+    "text": "Definitely the first one, strict ACID guarantees matter most for money."
+  },
+  {
+    "id": "sem-embedded-5k",
+    "category": "semantic",
+    "signal": true,
+    "text": "User: I'm training for another charity 5K run coming up and I was wondering if you could give me some tips on how to improve my endurance. By the way, I'm hoping to beat my personal best time of 25:50 this time around."
+  },
+  {
+    "id": "sem-embedded-watchlist",
+    "category": "semantic",
+    "signal": true,
+    "text": "User: I'll definitely check some of those out. I've been meaning to watch \"Victoria\" anyway. By the way, do you think you could suggest some historical dramas that are movies instead of series? I've got a lot of titles on my to-watch list, currently 25."
+  },
+  {
+    "id": "sem-embedded-home",
+    "category": "semantic",
+    "signal": true,
+    "text": "User: I'm planning to move into my new home soon and I need to set up cable and TV services. Can you recommend some providers in my area and their prices? By the way, I'm really looking forward to finally owning a home."
+  },
+  {
+    "id": "epi-accident",
+    "category": "episodic",
+    "signal": true,
+    "text": "Melanie: Yeah, our trip got off to a bad start. I was really scared when we got into the accident. Thankfully, my son's ok and that was a reminder that life is precious and to cherish our family."
+  },
+  {
+    "id": "epi-boston-show",
+    "category": "episodic",
+    "signal": true,
+    "text": "Calvin: Thank you for asking, Dave! Yes, I have a few more great news! I've accepted an invitation to perform at an upcoming show in Boston!"
+  },
+  {
+    "id": "epi-turtles-beach",
+    "category": "episodic",
+    "signal": true,
+    "text": "Nate: Anyway, I took my turtles to the beach in Tampa yesterday! They always bring me peace in the craziness of life."
+  },
+  {
+    "id": "epi-rescue",
+    "category": "episodic",
+    "signal": true,
+    "text": "John: It was chaotic when we arrived, but we pulled together. I got a surge of energy and purpose, and we were able to save a family from a burning building."
+  },
+  {
+    "id": "epi-knee-injury",
+    "category": "episodic",
+    "signal": true,
+    "text": "Audrey: It reminded me of when I couldn't walk my dogs because of a knee injury. It was tough 'cause they bring me so much joy."
+  },
+  {
+    "id": "epi-valorant",
+    "category": "episodic",
+    "signal": true,
+    "text": "Nate: Crazy thing happened - I was in the final of a big Valorant tournament last Saturday, and I won!"
+  },
+  {
+    "id": "proc-team-sop",
+    "category": "procedural-actor",
+    "signal": true,
+    "text": "Our deployment runbook: every production release cuts a signed tag from main, requires two peer approvals, and runs smoke tests before shifting traffic."
+  },
+  {
+    "id": "proc-personal-habit",
+    "category": "procedural-actor",
+    "signal": true,
+    "text": "Every Sunday evening I meal-prep lunches for the week and block Monday 9-11am for deep work with notifications muted."
+  },
+  {
+    "id": "proc-escalation-rule",
+    "category": "procedural-actor",
+    "signal": true,
+    "text": "For Sev-1 incidents, on-call pages the engineering manager within 10 minutes and posts status updates in #incidents every 30 minutes until resolved."
+  },
+  {
+    "id": "proc-adopted-tip",
+    "category": "procedural-actor",
+    "signal": true,
+    "text": "User: Good call on the Pomodoro timer—I switched to 50/10 blocks last week and I'm sticking with that for all my writing sessions now."
+  },
+  {
+    "id": "temp-course-progress",
+    "category": "temporal",
+    "signal": true,
+    "text": "User: I've completed 30 videos so far for Corey's series and I'll start with the DataCamp course next week."
+  },
+  {
+    "id": "temp-hosting-switch",
+    "category": "temporal",
+    "signal": true,
+    "text": "We're moving the new docs site to Cloudflare Pages because Netlify's build minutes ran out last month."
+  },
+  {
+    "id": "temp-producer-meetings",
+    "category": "temporal",
+    "signal": true,
+    "text": "Joanna: I just set up meetings with movie producers — my dreams are comin' true!"
+  },
+  {
+    "id": "temp-injury-recovery",
+    "category": "temporal",
+    "signal": true,
+    "text": "I sprained my ankle on Tuesday so I'm skipping squats and running for the next two weeks while it heals."
+  },
+  {
+    "id": "temp-hotel-booking",
+    "category": "temporal",
+    "signal": true,
+    "text": "Reminder: our Kyoto hotel reservation is under Maya's name and free cancellation ends July 14th."
+  },
+  {
+    "id": "temp-retraction",
+    "category": "temporal",
+    "signal": true,
+    "text": "Update: we actually cancelled the vendor migration to Acme Cloud and renewed our existing contract for another year."
+  },
+  {
+    "id": "chat-bye",
+    "category": "filler",
+    "signal": false,
+    "text": "Gina: That's the spirit! Bye!"
+  },
+  {
+    "id": "chat-catchup",
+    "category": "filler",
+    "signal": false,
+    "text": "John: Hey James! I'm excited to catch up. What's been up lately?"
+  },
+  {
+    "id": "chat-mic-check",
+    "category": "filler",
+    "signal": false,
+    "text": "Hey everyone, mic check, can you hear me okay?"
+  },
+  {
+    "id": "chat-late",
+    "category": "filler",
+    "signal": false,
+    "text": "Hi! Sorry I'm a couple of minutes late."
+  },
+  {
+    "id": "chat-thanks",
+    "category": "cheerleading",
+    "signal": false,
+    "text": "Andrew: Your advice and support really mean a lot to me! Thank you so much!"
+  },
+  {
+    "id": "chat-cheering",
+    "category": "cheerleading",
+    "signal": false,
+    "text": "Gina: Take comfort in knowing you've got a solid community cheering you on, me included. Keep on pushing!"
+  },
+  {
+    "id": "chat-praise-veterans",
+    "category": "cheerleading",
+    "signal": false,
+    "text": "Maria: Yeah John, it's super important to teach kids about veterans and what they did for us. You're doing a great thing - we need more people like you!"
+  },
+  {
+    "id": "chat-praise-run",
+    "category": "cheerleading",
+    "signal": false,
+    "text": "Maria: John, that's awesome! That is such an important cause. It's an honor to know someone like you who takes initiative. The photo you shared is so powerful! Could you tell me more about how you organized the run?"
+  },
+  {
+    "id": "chat-praise-awareness",
+    "category": "cheerleading",
+    "signal": false,
+    "text": "Maria: Oof, John, that's really sad. Domestic abuse is horrible. You did great raising awareness and funds. It's important we support the organizations fighting against it."
+  },
+  {
+    "id": "chat-praise-musicians",
+    "category": "cheerleading",
+    "signal": false,
+    "text": "Dave: Wow, Calvin, that's amazing! You're really making a difference by supporting the next generation of musicians. It's great to nurture their passion and help them thrive."
+  },
+  {
+    "id": "media-heart-painting",
+    "category": "media-caption",
+    "signal": false,
+    "text": "[shares a photo of a painting of a heart on a table]"
+  },
+  {
+    "id": "media-sunset",
+    "category": "media-caption",
+    "signal": false,
+    "text": "Caroline shared a photo of a sunset over a body of water."
+  },
+  {
+    "id": "media-wooden-dolls",
+    "category": "media-caption",
+    "signal": false,
+    "text": "Melanie shared a photo of a couple of wooden dolls sitting on top of a table."
+  },
+  {
+    "id": "media-basketball-echo",
+    "category": "media-caption",
+    "signal": false,
+    "text": "Tim: Wow, John! Moments like that make us love sports, huh? I still think about this pic you sent me a while back. [shares a photo of a basketball ball on the ground with a basketball hoop in the background]"
+  },
+  {
+    "id": "asst-power-gen",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "Assistant: **4. Power Generation**:\n\t* Use your legs and hips to generate power, not just your arm.\n\t* As you toss the ball, transfer your weight from your back foot to your front foot, rotating your hips and generating torque.\n\t* Keep your core engaged to maintain balance."
+  },
+  {
+    "id": "asst-mental-prep",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "Assistant: **8. Mental Preparation**:\n\t* Visualize yourself serving aces and winning games.\n\t* Focus on your breathing and relaxation techniques to reduce nerves and anxiety.\n\t* Develop a pre-serve routine to help you stay focused and consistent."
+  },
+  {
+    "id": "asst-drill-intro",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "Assistant: Toss consistency is a crucial aspect of a strong serve! I've got a few drills that can help you improve your toss:\n\n**Drill 1: Toss and Catch**\n* Stand with your feet shoulder-width apart, facing the net."
+  },
+  {
+    "id": "asst-drill-continuation",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "* Stand with your feet shoulder-width apart, facing the net.\n* Toss the ball up in the air, about 6-8 feet high.\n* Take a small step forward with your non-dominant foot (for right-handers) and catch the ball with your dominant hand.\n* Repeat for 10-15 reps."
+  },
+  {
+    "id": "asst-drill-outro",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "Assistant: Remember to start slow and gradually increase the difficulty of each drill as you become more comfortable. Practice these drills regularly, and you'll notice steady improvement."
+  },
+  {
+    "id": "asst-tea-storage",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "Assistant: 7. **Use a tea tin or canister with a tight-fitting lid**: If you're using a tea tin or canister, make sure it has a tight-fitting lid to prevent air from entering."
+  },
+  {
+    "id": "asst-ai-healthcare",
+    "category": "assistant-advice",
+    "signal": false,
+    "text": "Assistant: Artificial intelligence (AI) has been transforming the healthcare industry in various ways, and medical diagnosis is one of the areas where AI has shown significant promise."
+  },
+  {
+    "id": "asst-bare-request",
+    "category": "bare-request",
+    "signal": false,
+    "text": "User: Can you give me 5 ideas for a short story set in an underwater city?"
+  },
+  {
+    "id": "asst-bare-explain-request",
+    "category": "bare-request",
+    "signal": false,
+    "text": "User: Explain how compound interest works in simple bullet points."
+  },
+  {
+    "id": "doc-toc",
+    "category": "metadata",
+    "signal": false,
+    "text": "Table of Contents\n1. Introduction ........................ 3\n2. Architecture Overview ............... 7\n3. Appendix A: Glossary ................ 42\nPage 2 of 48 | Confidential"
+  },
+  {
+    "id": "doc-legal-boilerplate",
+    "category": "metadata",
+    "signal": false,
+    "text": "This email and any attachments are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error, please notify the sender immediately and delete it."
+  }
+]

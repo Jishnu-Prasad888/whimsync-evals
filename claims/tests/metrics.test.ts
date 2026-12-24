@@ -154,6 +154,23 @@ describe("bench metrics", () => {
     expect(scoreMutations([], []).accuracy).toBeNull();
   });
 
+  test("repeated target mutations fail instead of letting the last action win", () => {
+    const { accuracy, confusion } = scoreMutations(
+      [
+        { targetClaimId: "b", action: "delete", reason: "wrong earlier action" },
+        {
+          targetClaimId: "b",
+          action: "update",
+          replacementTempId: "c1",
+          reason: "later update",
+        },
+      ],
+      [{ targetClaimId: "b", action: "update" }],
+    );
+    expect(accuracy).toBe(0);
+    expect(confusion).toEqual({ "update->repeated": 1 });
+  });
+
   test("evidence must be a verbatim substring", () => {
     const ev = scoreEvidence(result(), episode.rawText);
     expect(ev.validity).toBe(0.5);

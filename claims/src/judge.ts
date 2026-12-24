@@ -70,36 +70,59 @@ export interface JudgeMetrics {
   judgeClaimPrecision: number | null;
   /** Expected claims fully covered by a `matches` or `compound` prediction. */
   judgeClaimRecall: number | null;
+  /** Expected claims covered by `matches`, `compound`, or 2+ complementary `partial` predictions. */
+  judgeClaimRecallAtomic?: number | null;
   compoundRate: number | null;
   noiseRate: number | null;
   unsupportedRate: number | null;
   /** Predicted triples that match an expected one or are valid but unlisted. */
   judgeEntityPrecision: number | null;
-  counts: Record<ClaimLabel, number> & { nPred: number; nRef: number; covered: number };
+  counts: Record<ClaimLabel, number> & {
+    nPred: number;
+    nRef: number;
+    covered: number;
+    coveredAtomic?: number;
+  };
   entityCounts: Record<EntityLabel, number> & { nPred: number };
 }
 
 export const RUBRIC = `\
-You are evaluating a memory extractor. It reads one CONVERSATION from a user and returns
-CLAIMS worth storing long-term about the user (facts, preferences, decisions, goals) and
-ENTITY TRIPLES (subject, predicate, object). You also get the EXPECTED claims and triples
-written by a human for the same conversation.
+You are evaluating a memory extractor. It reads one CONVERSATION and returns
+CLAIMS worth storing (facts, preferences, decisions, goals) with optional
+occurredAt / forgetAfter timestamps, and ENTITY TRIPLES (subject, predicate,
+object). You also get the EXPECTED claims and triples written by a human for
+the same conversation, plus any PRIOR_CLAIMS shown to the extractor.
+
+Retention policy (domain-agnostic):
+The deciding question is whether retaining a claim would materially improve a
+future response, decision, action, or understanding of the actor across
+semantic/static, episodic, procedural, or dynamic/temporal memory.
+- Time-bounded commitments, deadlines, upcoming events, or consequential
+  temporary states with a justified forgetAfter are valid (do NOT mark them
+  noise merely for being temporary).
+- Adding forgetAfter does NOT make a passing remark or low-utility immediate
+  detail worth storing.
+- A durable fact embedded inside a casual question or request IS valid to store.
 
 Label every PREDICTED claim with exactly one label:
 - matches: states the same fact as exactly one expected claim (wording may differ).
 - compound: merges two or more expected claims into one claim. List all of them.
 - partial: covers only part of one expected claim, or is vaguer in a way that loses meaning.
 - valid_extra: not in the expected list, but true per the conversation and worth remembering.
-- noise: small talk, a question the user asked, a transient remark (weather, greetings), or
-  anything a memory system should not store.
-- unsupported: not stated or implied by the conversation, contradicts it, or drops a hedge
-  (states as certain what the user said was uncertain).
+- noise: small talk, pure reactions/echoes, unanswered requests without durable facts,
+  or low-utility ephemeral details that should not be stored.
+- unsupported: not stated or implied by the conversation, contradicts it, overstates
+  modality/drops a hedge (states as certain/adopted what was tentative or merely
+  suggested), misattributes actor/authorship/ownership/participation, or copies an
+  attribute from PRIOR_CLAIMS that conflicts with the conversation. Relative dates
+  resolved accurately against <REFERENCE_TIME> (e.g. "yesterday" or "last Friday")
+  are supported, not fabricated.
 For matches, compound and partial, list the indices of the expected claims it covers.
 
-Label every PREDICTED triple:
+Label every PREDICTED triple (which may include optional context and reason fields):
 - matches: same relationship as an expected triple (predicate phrasing may differ).
-- valid_extra: not expected, but a correct and useful relationship stated in the conversation.
-- invalid: wrong, unsupported, redundant with another predicted triple, or not a relationship.
+- valid_extra: not expected, but a correct, complete, and useful relationship stated in the conversation (use context/reason to judge situational scope, e.g. which event or project a choice applies to).
+- invalid: wrong, unsupported, tentative/unexecuted state treated as established, wrong subject/direction/semantic role, missing direct object on (subject, predicate, object) itself (reason does not excuse a broken core edge), tautological, redundant duplicate of another predicted triple, derived from a noise/transient claim, or not a useful relationship.
 
 Judge meaning, not wording. Do not reward or penalise length. Give a short reason for each
 label, quoting the conversation when it helps. Respond with JSON only, matching the schema.`;
@@ -146,6 +169,17 @@ const numbered = (items: string[]) =>
 const triple = (t: { subject: string; predicate: string; object: string }) =>
   `(${t.subject}, ${t.predicate}, ${t.object})`;
 
+function formatPredictedEntity(
+  e: CognitiveExtractionResult["entityRelationships"][number],
+): string {
+  const base = triple(e);
+  const extra = [
+    ...(e.context?.trim() ? [`context="${e.context.trim()}"`] : []),
+    ...(e.reason?.trim() ? [`reason="${e.reason.trim()}"`] : []),
+  ];
+  return extra.length ? `${base} [${extra.join("; ")}]` : base;
+}
+
 /** Triples the extractor returned, in the same shape as the fixtures. */
 export function predictedTriples(result: CognitiveExtractionResult) {
   return result.entityRelationships.map((e) => ({
@@ -155,17 +189,36 @@ export function predictedTriples(result: CognitiveExtractionResult) {
   }));
 }
 
-export function buildJudgePrompt(episode: BenchEpisode, result: CognitiveExtractionResult): string {
+function formatPredictedClaim(claim: CognitiveExtractionResult["claims"][number]): string {
+  const meta = [
+    claim.kind,
+    ...(claim.occurredAt ? [`occurredAt=${claim.occurredAt}`] : []),
+    ...(claim.forgetAfter ? [`forgetAfter=${claim.forgetAfter}`] : []),
+  ];
+  return `(${meta.join(", ")}) ${claim.content}`;
+}
+
+export function buildJudgePrompt(
+  episode: BenchEpisode,
+  result: CognitiveExtractionResult,
+  options?: { now?: Date },
+): string {
   const expectedTriples = episode.expected.entities;
   return [
     RUBRIC,
+    ...(options?.now ? [`<REFERENCE_TIME>\n${options.now.toISOString()}\n</REFERENCE_TIME>`] : []),
+    ...(episode.candidateClaims.length
+      ? [
+          `<PRIOR_CLAIMS>\n${numbered(episode.candidateClaims.map((c) => `[${c.id}] (${c.kind}) ${c.content}`))}\n</PRIOR_CLAIMS>`,
+        ]
+      : []),
     `<CONVERSATION>\n${episode.rawText}\n</CONVERSATION>`,
     `<EXPECTED_CLAIMS>\n${numbered(episode.expected.claims.map((c) => `(${c.kind}) ${c.content}`))}\n</EXPECTED_CLAIMS>`,
-    `<PREDICTED_CLAIMS>\n${numbered(result.claims.map((c) => `(${c.kind}) ${c.content}`))}\n</PREDICTED_CLAIMS>`,
+    `<PREDICTED_CLAIMS>\n${numbered(result.claims.map(formatPredictedClaim))}\n</PREDICTED_CLAIMS>`,
     expectedTriples
       ? `<EXPECTED_TRIPLES>\n${numbered(expectedTriples.map(triple))}\n</EXPECTED_TRIPLES>`
       : "<EXPECTED_TRIPLES>\n(not specified for this conversation: judge predicted triples against the conversation alone)\n</EXPECTED_TRIPLES>",
-    `<PREDICTED_TRIPLES>\n${numbered(predictedTriples(result).map(triple))}\n</PREDICTED_TRIPLES>`,
+    `<PREDICTED_TRIPLES>\n${numbered(result.entityRelationships.map(formatPredictedEntity))}\n</PREDICTED_TRIPLES>`,
   ].join("\n\n");
 }
 
@@ -244,11 +297,20 @@ const zeros = <K extends string>(keys: readonly K[]) =>
 export function judgeMetrics(verdict: ClaimJudgeVerdict, nRef: number): JudgeMetrics {
   const counts = zeros(CLAIM_LABELS);
   const covered = new Set<number>();
+  const partialCounts = new Map<number, number>();
   for (const c of verdict.claims) {
     counts[c.label]++;
     if (c.label === "matches" || c.label === "compound") {
       for (const r of c.expected) covered.add(r);
+    } else if (c.label === "partial") {
+      for (const r of c.expected) {
+        partialCounts.set(r, (partialCounts.get(r) ?? 0) + 1);
+      }
     }
+  }
+  const coveredAtomic = new Set(covered);
+  for (const [refIdx, n] of partialCounts) {
+    if (n >= 2) coveredAtomic.add(refIdx);
   }
   const entityCounts = zeros(ENTITY_LABELS);
   for (const e of verdict.entities) entityCounts[e.label]++;
@@ -261,13 +323,14 @@ export function judgeMetrics(verdict: ClaimJudgeVerdict, nRef: number): JudgeMet
       counts.matches + counts.compound + counts.partial + counts.valid_extra,
     ),
     judgeClaimRecall: nRef ? covered.size / nRef : null,
+    judgeClaimRecallAtomic: nRef ? coveredAtomic.size / nRef : null,
     compoundRate: rate(counts.compound),
     noiseRate: rate(counts.noise),
     unsupportedRate: rate(counts.unsupported),
     judgeEntityPrecision: nEntPred
       ? (entityCounts.matches + entityCounts.valid_extra) / nEntPred
       : null,
-    counts: { ...counts, nPred, nRef, covered: covered.size },
+    counts: { ...counts, nPred, nRef, covered: covered.size, coveredAtomic: coveredAtomic.size },
     entityCounts: { ...entityCounts, nPred: nEntPred },
   };
 }
@@ -300,12 +363,13 @@ export interface ClaimJudgeOptions {
 export type ClaimJudge = (
   episode: BenchEpisode,
   result: CognitiveExtractionResult,
+  options?: { now?: Date },
 ) => Promise<JudgeRecord>;
 
 const MAX_ERROR_CHARS = 300;
 
 export function createClaimJudge(options: ClaimJudgeOptions): ClaimJudge {
-  return async (episode, result) => {
+  return async (episode, result, judgeOptions) => {
     const base = { model: options.model, promptVersion: PROMPT_VERSION };
     const sizes = {
       nPred: result.claims.length,
@@ -322,7 +386,8 @@ export function createClaimJudge(options: ClaimJudgeOptions): ClaimJudge {
     }
     try {
       const { value, attempts, latencyMs } = await withRetry(
-        () => options.generate(buildJudgePrompt(episode, result), VERDICT_JSON_SCHEMA),
+        () =>
+          options.generate(buildJudgePrompt(episode, result, judgeOptions), VERDICT_JSON_SCHEMA),
         { limiter: options.limiter, maxRetries: options.maxRetries },
       );
       const text = typeof value === "string" ? value : value.text;

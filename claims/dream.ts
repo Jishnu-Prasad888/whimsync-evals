@@ -12,6 +12,7 @@
  * claims/results/, grouped by --group, so the web UI and
  * `bun run eval -- compare claims:<A> claims:<B>` compare them.
  */
+import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -21,6 +22,8 @@ import {
   mergeDreamingConfig,
   resolveDreamingConfig,
 } from "@whimsync/core";
+import { JEV_NOISE_RUBRICS } from "@whimsync/worker/cognitive/noiseGate";
+import { systemInstructionFor } from "@whimsync/worker/prompts/prompts";
 import { getAiClient } from "@whimsync/worker/services/aiClient";
 import { generateTextEmbeddingsBatch } from "@whimsync/worker/services/embeddingService";
 import { catalogFor } from "./src/catalog";
@@ -46,6 +49,19 @@ import { createClaimJudge, type JudgeModel, PROMPT_VERSION } from "./src/judge";
 import { gitSha, ResultStore, readRecords, utcTimestamp } from "./src/results";
 import { runKey } from "./src/runner";
 import { combineRuns, formatSummary } from "./src/summary";
+
+const sha256Short = (value: string) =>
+  createHash("sha256").update(value).digest("hex").slice(0, 12);
+
+function gitDiffHash(cwd: string): string | null {
+  try {
+    const proc = Bun.spawnSync(["git", "diff", "HEAD"], { cwd, stdout: "pipe", stderr: "ignore" });
+    if (proc.exitCode !== 0 || !proc.stdout.length) return null;
+    return createHash("sha256").update(proc.stdout).digest("hex").slice(0, 12);
+  } catch {
+    return null;
+  }
+}
 
 const SUITE_DIR = import.meta.dir;
 const WHIMSYNC_ROOT = resolve(SUITE_DIR, "../../whimsync");
@@ -300,6 +316,15 @@ async function runVariant(
       timestamp,
       gitSha: gitSha(WHIMSYNC_ROOT),
       evalsSha: gitSha(SUITE_DIR),
+      reproducibility: {
+        promptDefaultHash: sha256Short(systemInstructionFor("default")),
+        promptStrictHash: sha256Short(systemInstructionFor("strict")),
+        jevRubricHash: sha256Short(JSON.stringify(JEV_NOISE_RUBRICS)),
+        judgePromptVersion: cli.judge ? PROMPT_VERSION : null,
+        fixturesHash: sha256Short(JSON.stringify(sessions)),
+        whimsyncDiffHash: gitDiffHash(WHIMSYNC_ROOT),
+        evalsDiffHash: gitDiffHash(SUITE_DIR),
+      },
       model: variant.config.consolidation.model,
       embeddingModel: process.env.EMBEDDING_MODEL,
       simThreshold: cli.simThreshold,

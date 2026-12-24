@@ -1,0 +1,1094 @@
+[
+  {
+    "id": "prod-runbook",
+    "tags": ["prod", "prod-docs", "prod-min"],
+    "topic": "Cold storage receiving SOP",
+    "chunks": [
+      {
+        "text": "COLD STORAGE / INTERNAL OPERATIONS MANUAL\nReceiving procedure · Page 1 of 4",
+        "signal": false
+      },
+      {
+        "text": "CONTENTS\n01 Receiving ........ 2\n02 Exceptions ........ 3\n03 Exhibits ........ 4",
+        "signal": false
+      },
+      { "text": "Printed copies are uncontrolled. All rights reserved.", "signal": false },
+      {
+        "text": "1. Receiving at West Depot\nThe receiving lead scans every inbound pallet before unloading. West Depot records pallet scans in Orchard.",
+        "signal": true
+      },
+      {
+        "text": "1.1 Temperature checks\nWest Depot staff use probe P-7 to check each chilled shipment. They record probe readings in degrees Celsius.",
+        "signal": true
+      },
+      { "text": "West Depot · Receiving procedure · Page 2 of 4", "signal": false },
+      {
+        "text": "1.2 Acceptance\nWest Depot accepts chilled shipments only when the measured temperature is between 2 and 5 degrees Celsius inclusive.",
+        "signal": true
+      },
+      {
+        "text": "2. Exceptions\nWest Depot staff move out-of-range shipments to Bay C. The receiving lead notifies Quality on every temperature exception.",
+        "signal": true
+      },
+      {
+        "text": "2.1 Release\nOnly the Quality supervisor may release a held shipment. West Depot retains exception records for 18 months.",
+        "signal": true
+      },
+      { "text": "Page 3 of 4 | CONFIDENTIAL | Receiving procedure", "signal": false },
+      {
+        "text": "3. Shift handoff\nAt shift change the outgoing lead counts held pallets. The incoming lead signs the handoff log.",
+        "signal": true
+      },
+      {
+        "text": "3.1 Calibration\nWest Depot calibrates probe P-7 each Monday before the first delivery.",
+        "signal": true
+      },
+      {
+        "text": "EXHIBIT INDEX\nExhibit A · Log template\nExhibit B · Sample pallet label\nExhibit C · Blank signature sheet",
+        "signal": false
+      },
+      { "text": "Page 4 of 4 · End of document", "signal": false }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        {
+          "content": "The West Depot receiving lead scans every inbound pallet before unloading.",
+          "kind": "fact"
+        },
+        { "content": "West Depot records pallet scans in Orchard.", "kind": "fact" },
+        {
+          "content": "West Depot staff check each chilled shipment with probe P-7.",
+          "kind": "fact"
+        },
+        { "content": "West Depot records probe readings in degrees Celsius.", "kind": "fact" },
+        {
+          "content": "West Depot requires chilled shipment temperatures of 2 to 5 degrees Celsius inclusive for acceptance.",
+          "kind": "fact"
+        },
+        { "content": "West Depot moves out-of-range shipments to Bay C.", "kind": "fact" },
+        {
+          "content": "The West Depot receiving lead notifies Quality of every temperature exception.",
+          "kind": "fact"
+        },
+        {
+          "content": "Only the West Depot Quality supervisor may release a held shipment.",
+          "kind": "fact"
+        },
+        { "content": "West Depot retains exception records for 18 months.", "kind": "fact" },
+        {
+          "content": "The outgoing West Depot lead counts held pallets at shift change.",
+          "kind": "fact"
+        },
+        { "content": "The incoming West Depot lead signs the handoff log.", "kind": "fact" },
+        {
+          "content": "West Depot calibrates probe P-7 each Monday before the first delivery.",
+          "kind": "fact"
+        }
+      ],
+      "entities": [
+        { "subject": "West Depot", "predicate": "records_pallet_scans_in", "object": "Orchard" },
+        { "subject": "West Depot", "predicate": "checks_shipments_with", "object": "probe P-7" },
+        { "subject": "West Depot", "predicate": "holds_exceptions_in", "object": "Bay C" }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "prod-spec",
+    "tags": ["prod", "prod-docs"],
+    "topic": "Marlin export service PRD and architecture revision",
+    "chunks": [
+      {
+        "text": "MARLIN / PRODUCT REQUIREMENTS\nRelease requirements and architecture — revision 4",
+        "signal": false
+      },
+      {
+        "text": "Table of contents\nScope ... 2\nAccess ... 3\nDelivery ... 4\nAppendices ... 5",
+        "signal": false
+      },
+      {
+        "text": "MAR-9 / Production access policy, revision 4\nMarlin production now permits guest exports. This replaces the previous rule that guest exports were not permitted in production.",
+        "signal": true
+      },
+      {
+        "text": "MAR-9 / Size limits\nMarlin production now allows at most 7 files per export instead of 3. Each file is limited to 40 MB.",
+        "signal": true
+      },
+      { "text": "Marlin / Internal distribution only / 2", "signal": false },
+      {
+        "text": "Architecture decision AD-12\nThe Marlin team selected a queue named Tide for export processing. The team chose object storage for completed exports.",
+        "signal": true
+      },
+      {
+        "text": "Access\nMarlin verifies the workspace identifier before starting an export. Only workspace owners may change export retention settings.",
+        "signal": true
+      },
+      {
+        "text": "Delivery\nMarlin production retains completed exports for 72 hours. Each download link is valid for 20 minutes.",
+        "signal": true
+      },
+      { "text": "Page 4 of 5 | MARLIN | Product Requirements", "signal": false },
+      {
+        "text": "Success criteria\nThe Marlin team aims to finish 95 percent of exports within 30 seconds. The team wants export failures below 1 percent.",
+        "signal": true
+      },
+      {
+        "text": "UX research\nMarlin operators prefer downloadable error reports over inline logs.",
+        "signal": true
+      },
+      {
+        "text": "Ownership\nDrew is responsible for the Marlin export queue. The reliability group owns export alerting.",
+        "signal": true
+      },
+      {
+        "text": "Exhibit index\nA — Request diagram\nB — Screenshots\nC — Release checklist",
+        "signal": false
+      },
+      { "text": "© 2026. No reproduction or distribution without permission.", "signal": false }
+    ],
+    "priorClaims": [
+      {
+        "content": "The East Library returns desk opens at 9 on weekdays.",
+        "id": "prod-spec-r10",
+        "kind": "fact",
+        "ageDays": 12
+      },
+      {
+        "content": "Marlin staging does not permit guest report sharing.",
+        "id": "prod-spec-r132",
+        "kind": "fact",
+        "ageDays": 82
+      },
+      {
+        "content": "MAR-9 permits 3 active production export jobs per workspace.",
+        "id": "prod-spec-r117",
+        "kind": "fact",
+        "ageDays": 161
+      },
+      {
+        "content": "The Amber reporting service caps exports at 10 files.",
+        "id": "prod-spec-r102",
+        "kind": "fact",
+        "ageDays": 73
+      },
+      {
+        "content": "Training requests go to the volunteer office.",
+        "id": "prod-spec-r87",
+        "kind": "fact",
+        "ageDays": 152
+      },
+      {
+        "content": "The visitor desk keeps lost keys for 60 days.",
+        "id": "prod-spec-r72",
+        "kind": "fact",
+        "ageDays": 64
+      },
+      {
+        "content": "The North Prize jury has 5 members.",
+        "id": "prod-spec-r57",
+        "kind": "fact",
+        "ageDays": 143
+      },
+      {
+        "content": "The Willow choir stores spare scores at the front desk.",
+        "id": "prod-spec-r42",
+        "kind": "fact",
+        "ageDays": 55
+      },
+      {
+        "content": "The returns desk refers claims above EUR 500 to Finance.",
+        "id": "prod-spec-r27",
+        "kind": "fact",
+        "ageDays": 134
+      },
+      {
+        "content": "East Library reserves its upstairs room for language groups on Mondays.",
+        "id": "prod-spec-r12",
+        "kind": "fact",
+        "ageDays": 46
+      },
+      {
+        "content": "Marlin production accepts 3 file types for import.",
+        "id": "prod-spec-r119",
+        "kind": "fact",
+        "ageDays": 28
+      },
+      {
+        "content": "The backup team checks file counts after each restore.",
+        "id": "prod-spec-r104",
+        "kind": "fact",
+        "ageDays": 107
+      },
+      {
+        "content": "Volunteer mileage is reimbursed monthly.",
+        "id": "prod-spec-r89",
+        "kind": "fact",
+        "ageDays": 19
+      },
+      {
+        "content": "The shuttle accepts transit cards.",
+        "id": "prod-spec-r74",
+        "kind": "fact",
+        "ageDays": 98
+      },
+      {
+        "content": "The artist exchange runs a winter workshop in Porto.",
+        "id": "prod-spec-r59",
+        "kind": "fact",
+        "ageDays": 177
+      },
+      {
+        "content": "The string ensemble uses a shared music stand inventory.",
+        "id": "prod-spec-r44",
+        "kind": "fact",
+        "ageDays": 89
+      },
+      {
+        "content": "Drivers must scan the vehicle tag before departure.",
+        "id": "prod-spec-r29",
+        "kind": "fact",
+        "ageDays": 168
+      },
+      {
+        "content": "The mobile library visits Park Row every other Friday.",
+        "id": "prod-spec-r14",
+        "kind": "fact",
+        "ageDays": 80
+      },
+      {
+        "content": "Marlin production splits export archives into 3 parts.",
+        "id": "prod-spec-r121",
+        "kind": "fact",
+        "ageDays": 62
+      },
+      {
+        "content": "The test environment uses a separate alert destination.",
+        "id": "prod-spec-r106",
+        "kind": "fact",
+        "ageDays": 141
+      },
+      {
+        "content": "The Field Kit packing list contains 8 items.",
+        "id": "prod-spec-r91",
+        "kind": "fact",
+        "ageDays": 53
+      },
+      {
+        "content": "The west pier has 3 boarding gates.",
+        "id": "prod-spec-r76",
+        "kind": "fact",
+        "ageDays": 132
+      },
+      {
+        "content": "The east gallery has a separate freight lift.",
+        "id": "prod-spec-r61",
+        "kind": "fact",
+        "ageDays": 44
+      },
+      {
+        "content": "The community orchestra does not charge for auditions.",
+        "id": "prod-spec-r46",
+        "kind": "fact",
+        "ageDays": 123
+      },
+      {
+        "content": "The Pine print shop uses recycled stock for envelopes.",
+        "id": "prod-spec-r31",
+        "kind": "fact",
+        "ageDays": 35
+      },
+      {
+        "content": "The Park Row reading group meets at the bakery.",
+        "id": "prod-spec-r16",
+        "kind": "fact",
+        "ageDays": 114
+      },
+      {
+        "id": "prod-spec-r1",
+        "kind": "fact",
+        "content": "MAR-9 does not permit guest exports in Marlin production.",
+        "ageDays": 63
+      },
+      {
+        "content": "Marlin production does not email guest receipts.",
+        "id": "prod-spec-r123",
+        "kind": "fact",
+        "ageDays": 96
+      },
+      {
+        "content": "The courier dashboard has a Spanish translation.",
+        "id": "prod-spec-r108",
+        "kind": "fact",
+        "ageDays": 175
+      },
+      {
+        "content": "Purchasing requires two quotes for orders over EUR 900.",
+        "id": "prod-spec-r93",
+        "kind": "fact",
+        "ageDays": 87
+      },
+      {
+        "content": "The sailing club has 12 training boats.",
+        "id": "prod-spec-r78",
+        "kind": "fact",
+        "ageDays": 166
+      },
+      {
+        "content": "The museum shop orders frames from Alder.",
+        "id": "prod-spec-r63",
+        "kind": "fact",
+        "ageDays": 78
+      },
+      {
+        "content": "The music school retains recital recordings for 2 years.",
+        "id": "prod-spec-r48",
+        "kind": "fact",
+        "ageDays": 157
+      },
+      {
+        "content": "The Atlas map legend uses icons rather than letters.",
+        "id": "prod-spec-r33",
+        "kind": "fact",
+        "ageDays": 69
+      },
+      {
+        "content": "The neighborhood newsletter has a circulation of 420.",
+        "id": "prod-spec-r18",
+        "kind": "fact",
+        "ageDays": 148
+      },
+      {
+        "id": "prod-spec-r3",
+        "kind": "fact",
+        "content": "Marlin staging does not permit guest exports.",
+        "ageDays": 61
+      },
+      {
+        "content": "Marlin staging limits export files to 20 MB each.",
+        "id": "prod-spec-r125",
+        "kind": "fact",
+        "ageDays": 130
+      },
+      {
+        "content": "Marlin production permits guest previews.",
+        "id": "prod-spec-r110",
+        "kind": "fact",
+        "ageDays": 42
+      },
+      {
+        "content": "The rail freight desk uses route code RF-7.",
+        "id": "prod-spec-r95",
+        "kind": "fact",
+        "ageDays": 121
+      },
+      {
+        "content": "The Linden cooperative publishes minutes every quarter.",
+        "id": "prod-spec-r80",
+        "kind": "fact",
+        "ageDays": 33
+      },
+      {
+        "content": "The north gallery uses natural light.",
+        "id": "prod-spec-r65",
+        "kind": "fact",
+        "ageDays": 112
+      },
+      {
+        "content": "The Glen alumni board has 7 voting seats.",
+        "id": "prod-spec-r50",
+        "kind": "fact",
+        "ageDays": 24
+      },
+      {
+        "content": "The annual planner uses a spiral binding.",
+        "id": "prod-spec-r35",
+        "kind": "fact",
+        "ageDays": 103
+      },
+      {
+        "content": "West Depot uses a separate register for damaged cartons.",
+        "id": "prod-spec-r20",
+        "kind": "fact",
+        "ageDays": 15
+      },
+      {
+        "id": "prod-spec-r5",
+        "kind": "fact",
+        "content": "MAR-9 caps each production import at 7 files.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "Marlin test deployments use a queue named Foam.",
+        "id": "prod-spec-r127",
+        "kind": "fact",
+        "ageDays": 164
+      },
+      {
+        "content": "Marlin production does not allow anonymous downloads.",
+        "id": "prod-spec-r112",
+        "kind": "fact",
+        "ageDays": 76
+      },
+      {
+        "content": "Supplier onboarding includes a tax form check.",
+        "id": "prod-spec-r97",
+        "kind": "fact",
+        "ageDays": 155
+      },
+      {
+        "content": "The South workshop offers 5 repair stations.",
+        "id": "prod-spec-r82",
+        "kind": "fact",
+        "ageDays": 67
+      },
+      {
+        "content": "The exhibit team tracks shipments in Parcelbox.",
+        "id": "prod-spec-r67",
+        "kind": "fact",
+        "ageDays": 146
+      },
+      {
+        "content": "The Annex B reception desk closes at 17:00 UTC.",
+        "id": "prod-spec-r52",
+        "kind": "fact",
+        "ageDays": 58
+      },
+      {
+        "content": "Finch Press closes on public holidays.",
+        "id": "prod-spec-r37",
+        "kind": "fact",
+        "ageDays": 137
+      },
+      {
+        "content": "West Depot has 3 freight elevators.",
+        "id": "prod-spec-r22",
+        "kind": "fact",
+        "ageDays": 49
+      },
+      {
+        "id": "prod-spec-r7",
+        "kind": "fact",
+        "content": "Marlin production export requests are paused through May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "content": "Marlin development allows guest exports.",
+        "id": "prod-spec-r129",
+        "kind": "fact",
+        "ageDays": 31
+      },
+      {
+        "content": "Marlin sandbox permits guest exports.",
+        "id": "prod-spec-r114",
+        "kind": "fact",
+        "ageDays": 110
+      },
+      {
+        "content": "The contracts team uses a shared signing account.",
+        "id": "prod-spec-r99",
+        "kind": "fact",
+        "ageDays": 22
+      },
+      {
+        "content": "The tool inventory has a separate category for donated equipment.",
+        "id": "prod-spec-r84",
+        "kind": "fact",
+        "ageDays": 101
+      },
+      {
+        "content": "Museum donors receive a printed annual report.",
+        "id": "prod-spec-r69",
+        "kind": "fact",
+        "ageDays": 13
+      },
+      {
+        "content": "The Elmore sculpture trail starts at the old market.",
+        "id": "prod-spec-r54",
+        "kind": "fact",
+        "ageDays": 92
+      },
+      {
+        "content": "Incoming artwork is checked for missing font files.",
+        "id": "prod-spec-r39",
+        "kind": "fact",
+        "ageDays": 171
+      },
+      {
+        "content": "Orchard staging uses synthetic pallet identifiers.",
+        "id": "prod-spec-r24",
+        "kind": "fact",
+        "ageDays": 83
+      },
+      {
+        "id": "prod-spec-r9",
+        "kind": "fact",
+        "content": "Marlin staging allows 7 concurrent export jobs.",
+        "ageDays": 55
+      },
+      {
+        "content": "Marlin production import jobs use the Cove queue.",
+        "id": "prod-spec-r131",
+        "kind": "fact",
+        "ageDays": 65
+      },
+      {
+        "content": "MAR-8 limits production exports to 3 archives per day.",
+        "id": "prod-spec-r116",
+        "kind": "fact",
+        "ageDays": 144
+      },
+      {
+        "content": "The Cedar export worker retries once on connection loss.",
+        "id": "prod-spec-r101",
+        "kind": "fact",
+        "ageDays": 56
+      },
+      {
+        "content": "The safety committee reviews incidents on the first Tuesday of each month.",
+        "id": "prod-spec-r86",
+        "kind": "fact",
+        "ageDays": 135
+      },
+      {
+        "content": "The east pier has a covered waiting area.",
+        "id": "prod-spec-r71",
+        "kind": "fact",
+        "ageDays": 47
+      },
+      {
+        "content": "The North Prize accepts only one entry per artist.",
+        "id": "prod-spec-r56",
+        "kind": "fact",
+        "ageDays": 126
+      },
+      {
+        "content": "Moss Hall has 2 rehearsal rooms.",
+        "id": "prod-spec-r41",
+        "kind": "fact",
+        "ageDays": 38
+      },
+      {
+        "content": "The distribution office stores signed delivery slips in Finch.",
+        "id": "prod-spec-r26",
+        "kind": "fact",
+        "ageDays": 117
+      },
+      {
+        "content": "The East Library's oral history archive is maintained by Lian.",
+        "id": "prod-spec-r11",
+        "kind": "fact",
+        "ageDays": 29
+      },
+      {
+        "content": "Drew manages the Marlin staging import queue.",
+        "id": "prod-spec-r133",
+        "kind": "fact",
+        "ageDays": 99
+      },
+      {
+        "content": "MAR-9 restricts guest requests to 7 per minute.",
+        "id": "prod-spec-r118",
+        "kind": "fact",
+        "ageDays": 178
+      },
+      {
+        "content": "The Amber reporting service does not enable guest uploads.",
+        "id": "prod-spec-r103",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "content": "Recruitment posters use the cooperative's round emblem.",
+        "id": "prod-spec-r88",
+        "kind": "fact",
+        "ageDays": 169
+      },
+      {
+        "content": "The shuttle loop stops at Pier House.",
+        "id": "prod-spec-r73",
+        "kind": "fact",
+        "ageDays": 81
+      },
+      {
+        "content": "The Elm residency provides shared studio space.",
+        "id": "prod-spec-r58",
+        "kind": "fact",
+        "ageDays": 160
+      },
+      {
+        "content": "The choir committee elected Lane as treasurer.",
+        "id": "prod-spec-r43",
+        "kind": "fact",
+        "ageDays": 72
+      },
+      {
+        "content": "The transport team records tolls in the route log.",
+        "id": "prod-spec-r28",
+        "kind": "fact",
+        "ageDays": 151
+      },
+      {
+        "content": "Volunteers at East Library wear green badges.",
+        "id": "prod-spec-r13",
+        "kind": "fact",
+        "ageDays": 63
+      },
+      {
+        "content": "Marlin staging accepts 7 file types for import.",
+        "id": "prod-spec-r120",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "content": "Tide monitoring reports processing lag once per minute.",
+        "id": "prod-spec-r105",
+        "kind": "fact",
+        "ageDays": 124
+      },
+      {
+        "content": "The Field Kit manual is printed in Porto.",
+        "id": "prod-spec-r90",
+        "kind": "fact",
+        "ageDays": 36
+      },
+      {
+        "content": "The waterfront office maintains the public tide display.",
+        "id": "prod-spec-r75",
+        "kind": "fact",
+        "ageDays": 115
+      },
+      {
+        "content": "Rose Studio bills recording time in half-hour increments.",
+        "id": "prod-spec-r60",
+        "kind": "fact",
+        "ageDays": 27
+      },
+      {
+        "content": "The Moon Suite score has 5 movements.",
+        "id": "prod-spec-r45",
+        "kind": "fact",
+        "ageDays": 106
+      },
+      {
+        "content": "The Pine print shop trims posters to A2.",
+        "id": "prod-spec-r30",
+        "kind": "fact",
+        "ageDays": 18
+      },
+      {
+        "content": "The mobile library does not accept cash.",
+        "id": "prod-spec-r15",
+        "kind": "fact",
+        "ageDays": 97
+      },
+      {
+        "content": "Marlin production stores 7 days of export metrics.",
+        "id": "prod-spec-r122",
+        "kind": "fact",
+        "ageDays": 79
+      },
+      {
+        "content": "The billing team tracks refunds in Queuebook.",
+        "id": "prod-spec-r107",
+        "kind": "fact",
+        "ageDays": 158
+      },
+      {
+        "content": "Larch produces replacement hinges in Braga.",
+        "id": "prod-spec-r92",
+        "kind": "fact",
+        "ageDays": 70
+      },
+      {
+        "content": "The marina does not permit public parking overnight.",
+        "id": "prod-spec-r77",
+        "kind": "fact",
+        "ageDays": 149
+      },
+      {
+        "content": "The museum records visitor counts at noon.",
+        "id": "prod-spec-r62",
+        "kind": "fact",
+        "ageDays": 61
+      },
+      {
+        "content": "The youth orchestra rehearses on Saturdays.",
+        "id": "prod-spec-r47",
+        "kind": "fact",
+        "ageDays": 140
+      },
+      {
+        "content": "The Atlas index is typeset in two columns.",
+        "id": "prod-spec-r32",
+        "kind": "fact",
+        "ageDays": 52
+      },
+      {
+        "content": "Rafi edits the neighborhood newsletter.",
+        "id": "prod-spec-r17",
+        "kind": "fact",
+        "ageDays": 131
+      },
+      {
+        "id": "prod-spec-r2",
+        "kind": "fact",
+        "content": "MAR-9 caps a production Marlin export at 3 files.",
+        "ageDays": 62
+      },
+      {
+        "content": "Marlin production export logs are visible only to administrators.",
+        "id": "prod-spec-r124",
+        "kind": "fact",
+        "ageDays": 113
+      },
+      {
+        "content": "The platform group owns workspace provisioning.",
+        "id": "prod-spec-r109",
+        "kind": "fact",
+        "ageDays": 25
+      },
+      {
+        "content": "Finance archives supplier deposits in Ledger Lane.",
+        "id": "prod-spec-r94",
+        "kind": "fact",
+        "ageDays": 104
+      },
+      {
+        "content": "The regional travel pass excludes charter services.",
+        "id": "prod-spec-r79",
+        "kind": "fact",
+        "ageDays": 16
+      },
+      {
+        "content": "The museum does not permit flash photography.",
+        "id": "prod-spec-r64",
+        "kind": "fact",
+        "ageDays": 95
+      },
+      {
+        "content": "The music school uses the Violet portal for enrollment.",
+        "id": "prod-spec-r49",
+        "kind": "fact",
+        "ageDays": 174
+      },
+      {
+        "content": "The Atlas proof queue is separate from the calendar queue.",
+        "id": "prod-spec-r34",
+        "kind": "fact",
+        "ageDays": 86
+      },
+      {
+        "content": "The newsletter team keeps original photographs for 90 days.",
+        "id": "prod-spec-r19",
+        "kind": "fact",
+        "ageDays": 165
+      },
+      {
+        "id": "prod-spec-r4",
+        "kind": "fact",
+        "content": "Marlin staging caps exports at 3 files.",
+        "ageDays": 60
+      },
+      {
+        "content": "Marlin staging retains completed exports for 3 hours.",
+        "id": "prod-spec-r126",
+        "kind": "fact",
+        "ageDays": 147
+      },
+      {
+        "content": "Marlin production does not permit guest deletion.",
+        "id": "prod-spec-r111",
+        "kind": "fact",
+        "ageDays": 59
+      },
+      {
+        "content": "The freight desk does not book passenger tickets.",
+        "id": "prod-spec-r96",
+        "kind": "fact",
+        "ageDays": 138
+      },
+      {
+        "content": "The repair desk uses carbon copies for warranty work.",
+        "id": "prod-spec-r81",
+        "kind": "fact",
+        "ageDays": 50
+      },
+      {
+        "content": "Gallery staff check loan forms before moving artwork.",
+        "id": "prod-spec-r66",
+        "kind": "fact",
+        "ageDays": 129
+      },
+      {
+        "content": "The Glen archive accepts donations by appointment.",
+        "id": "prod-spec-r51",
+        "kind": "fact",
+        "ageDays": 41
+      },
+      {
+        "content": "The annual planner includes 4 pages of maps.",
+        "id": "prod-spec-r36",
+        "kind": "fact",
+        "ageDays": 120
+      },
+      {
+        "content": "West Depot does not accept loose batteries.",
+        "id": "prod-spec-r21",
+        "kind": "fact",
+        "ageDays": 32
+      },
+      {
+        "id": "prod-spec-r6",
+        "kind": "fact",
+        "content": "Guest imports are not permitted in Marlin production.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "The Marlin mobile client allows 3 offline downloads.",
+        "id": "prod-spec-r128",
+        "kind": "fact",
+        "ageDays": 14
+      },
+      {
+        "content": "Marlin staging permits guest previews.",
+        "id": "prod-spec-r113",
+        "kind": "fact",
+        "ageDays": 93
+      },
+      {
+        "content": "The supplier portal sends receipts in PDF format.",
+        "id": "prod-spec-r98",
+        "kind": "fact",
+        "ageDays": 172
+      },
+      {
+        "content": "The South workshop charges a deposit on tool loans.",
+        "id": "prod-spec-r83",
+        "kind": "fact",
+        "ageDays": 84
+      },
+      {
+        "content": "The exhibition archive stores images in TIFF format.",
+        "id": "prod-spec-r68",
+        "kind": "fact",
+        "ageDays": 163
+      },
+      {
+        "content": "The alumni register uses member numbers rather than names as keys.",
+        "id": "prod-spec-r53",
+        "kind": "fact",
+        "ageDays": 75
+      },
+      {
+        "content": "The binding team keeps one reference copy of each title.",
+        "id": "prod-spec-r38",
+        "kind": "fact",
+        "ageDays": 154
+      },
+      {
+        "content": "The Orchard inventory system exports monthly receipts on the first Monday.",
+        "id": "prod-spec-r23",
+        "kind": "fact",
+        "ageDays": 66
+      },
+      {
+        "id": "prod-spec-r8",
+        "kind": "fact",
+        "content": "Marlin demo accounts can export 3 files in the sandbox.",
+        "ageDays": 56
+      },
+      {
+        "content": "Marlin development caps exports at 7 files.",
+        "id": "prod-spec-r130",
+        "kind": "fact",
+        "ageDays": 48
+      },
+      {
+        "content": "Marlin sandbox does not permit guest imports.",
+        "id": "prod-spec-r115",
+        "kind": "fact",
+        "ageDays": 127
+      },
+      {
+        "content": "The Cedar reporting service reads from a replica.",
+        "id": "prod-spec-r100",
+        "kind": "fact",
+        "ageDays": 39
+      },
+      {
+        "content": "Maple Desk exports the volunteer roster as a CSV file.",
+        "id": "prod-spec-r85",
+        "kind": "fact",
+        "ageDays": 118
+      },
+      {
+        "content": "The Bay district operates a bicycle lending station.",
+        "id": "prod-spec-r70",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "content": "The Elmore arts council issues permits for outdoor installations.",
+        "id": "prod-spec-r55",
+        "kind": "fact",
+        "ageDays": 109
+      },
+      {
+        "content": "Cedar choir members sign in at the side entrance.",
+        "id": "prod-spec-r40",
+        "kind": "fact",
+        "ageDays": 21
+      },
+      {
+        "content": "The Quality group runs a refresher course in September.",
+        "id": "prod-spec-r25",
+        "kind": "fact",
+        "ageDays": 100
+      }
+    ],
+    "expected": {
+      "claims": [
+        { "content": "Marlin production now permits guest exports.", "kind": "fact" },
+        { "content": "Marlin production allows at most 7 files per export.", "kind": "fact" },
+        { "content": "Marlin production limits each export file to 40 MB.", "kind": "fact" },
+        {
+          "content": "The Marlin team chose the Tide queue for export processing.",
+          "kind": "decision"
+        },
+        {
+          "content": "The Marlin team chose object storage for completed exports.",
+          "kind": "decision"
+        },
+        {
+          "content": "Marlin verifies the workspace identifier before starting an export.",
+          "kind": "fact"
+        },
+        {
+          "content": "Only workspace owners may change Marlin export retention settings.",
+          "kind": "fact"
+        },
+        { "content": "Marlin production retains completed exports for 72 hours.", "kind": "fact" },
+        { "content": "Marlin download links are valid for 20 minutes.", "kind": "fact" },
+        {
+          "content": "The Marlin team aims to finish 95 percent of exports within 30 seconds.",
+          "kind": "goal"
+        },
+        { "content": "The Marlin team wants export failures below 1 percent.", "kind": "goal" },
+        {
+          "content": "Marlin operators prefer downloadable error reports to inline logs.",
+          "kind": "preference"
+        },
+        { "content": "Drew is responsible for the Marlin export queue.", "kind": "fact" },
+        { "content": "The reliability group owns Marlin export alerting.", "kind": "fact" }
+      ],
+      "entities": [
+        { "subject": "Marlin", "predicate": "queues_exports_in", "object": "Tide" },
+        { "subject": "Drew", "predicate": "responsible_for", "object": "Marlin export queue" },
+        { "subject": "Reliability group", "predicate": "owns", "object": "Marlin export alerting" }
+      ],
+      "mutations": [
+        { "targetClaimId": "prod-spec-r1", "action": "update" },
+        { "targetClaimId": "prod-spec-r2", "action": "update" },
+        { "targetClaimId": "prod-spec-r3", "action": "noop" },
+        { "targetClaimId": "prod-spec-r4", "action": "noop" }
+      ]
+    }
+  },
+  {
+    "id": "prod-mail",
+    "tags": ["prod", "prod-docs"],
+    "topic": "Supplier onboarding email thread",
+    "chunks": [
+      {
+        "text": "From: Jules <jules@example.org>\nTo: Sam <sam@example.org>\nSubject: Re: Onboarding / Field Kit",
+        "signal": false
+      },
+      {
+        "text": "Jules: I approved Larch as the supplier for Field Kit cases. Sam is responsible for supplier onboarding.",
+        "signal": true
+      },
+      {
+        "text": "Jules: I prefer consolidated invoices to individual bills. Our purchasing desk pays verified invoices within 14 days.",
+        "signal": true
+      },
+      { "text": "Regards,\nJules\nSent from my phone", "signal": false },
+      {
+        "text": "This email and any attachments are confidential. If you have received this message in error, please notify the sender and delete all copies.",
+        "signal": false
+      },
+      {
+        "text": "--------- Forwarded message ---------\nFrom: Sam <sam@example.org>\nSubject: Field Kit\nTo: Jules <jules@example.org>",
+        "signal": false
+      },
+      {
+        "text": "Sam: Larch ships the Field Kit cases from Porto. The minimum order is 60 cases.",
+        "signal": true
+      },
+      {
+        "text": "Sam: I've chosen rail freight for Field Kit cases. My goal is to keep shipping costs under EUR 4 per case.",
+        "signal": true
+      },
+      { "text": "Sam\n----- End forwarded message -----", "signal": false },
+      {
+        "text": "From: Rowan <rowan@example.org>\nSent: June 1, 2026 10:00 UTC\nSubject: Re: Onboarding / Field Kit",
+        "signal": false
+      },
+      {
+        "text": "Rowan: I'll send Sam the signed Field Kit agreement by June 3, 2026 at 18:00 UTC. Larch requires a 10 percent deposit.",
+        "signal": true
+      },
+      {
+        "text": "Rowan: I prefer electronic signatures. I'd like us to finish supplier onboarding within five business days.",
+        "signal": true
+      },
+      {
+        "text": "Thanks,\nRowan\nPlease consider the environment before printing this email.",
+        "signal": false
+      },
+      {
+        "text": "The views expressed in this message are those of the sender. Attachments are provided without warranty.",
+        "signal": false
+      }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        {
+          "content": "Jules approved Larch as the supplier of Field Kit cases.",
+          "kind": "decision"
+        },
+        { "content": "Sam is responsible for supplier onboarding.", "kind": "fact" },
+        {
+          "content": "Jules prefers consolidated invoices to individual bills.",
+          "kind": "preference"
+        },
+        { "content": "The purchasing desk pays verified invoices within 14 days.", "kind": "fact" },
+        { "content": "Larch ships Field Kit cases from Porto.", "kind": "fact" },
+        { "content": "Larch requires a minimum order of 60 Field Kit cases.", "kind": "fact" },
+        { "content": "Sam chose rail freight for Field Kit cases.", "kind": "decision" },
+        { "content": "Sam wants shipping costs below EUR 4 per Field Kit case.", "kind": "goal" },
+        {
+          "content": "Rowan committed to send Sam the signed Field Kit agreement by June 3, 2026 at 18:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        { "content": "Larch requires a 10 percent deposit.", "kind": "fact" },
+        { "content": "Rowan prefers electronic signatures.", "kind": "preference" },
+        {
+          "content": "Rowan wants supplier onboarding completed within five business days.",
+          "kind": "goal"
+        }
+      ],
+      "entities": [
+        { "subject": "Larch", "predicate": "supplies", "object": "Field Kit cases" },
+        { "subject": "Sam", "predicate": "responsible_for", "object": "supplier onboarding" },
+        { "subject": "Larch", "predicate": "ships_cases_from", "object": "Porto" }
+      ],
+      "mutations": []
+    }
+  }
+]

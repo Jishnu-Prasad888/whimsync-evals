@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "prod-ferry",
+    "tags": ["prod", "prod-transcript"],
+    "topic": "Harbor ferry service review",
+    "chunks": [
+      {
+        "text": "Mara: Let's open the harbor review with the boarding policy. People keep asking whether the new number counts bikes or people, so I'll spell it out. The Harbor Loop passenger limit is now exactly 84 per sailing, replacing the old limit of 96. That is the number I want everyone to take away from this discussion.\nTeo: For bicycles, the Harbor Loop has space for 8 per crossing. I'm the person responsible for the boarding checklist. When I say checklist I mean the one at the gate, just to avoid any confusion.\nInez: Can we shift to the signs? I've approved a pictogram rather than a block of text for the bicycle queue. For passenger notices I personally prefer large print to all caps. Those are separate points, one is the sign decision and the other is my preference.\nMara: Good. My goal is to bring average boarding time below six minutes. I'll deliver the revised Harbor Loop capacity notice by June 4, 2026 at 15:00 UTC. Any questions about the wording before we move on?\nInez: I prefer dark lettering on a white background for dock signs.",
+        "signal": true
+      },
+      {
+        "text": "Teo: Let's get the maintenance piece into the record. Harbor Loop deck crews inspect the ramps before every departure. They record each inspection in Docklog. That's the name of the application, in case the audio makes it sound like two words. The person responsible for ramp repairs is Inez.\nInez: Correct. For replacement ramp surfaces I've selected ribbed rubber. Can we pause a moment? Sorry, go ahead. I also want us to halve the number of ramp slips over a full operating season. Please distinguish that goal from any claim that we've already achieved it.\nMara: Moving to ticketing, the Harbor Loop ticket desk accepts contactless cards. Our desk team prefers printed receipts to emailed ones. I know we've moved between subjects quickly, so let me hand back to Teo before we close this item.\nTeo: I'll lead a ramp safety workshop on June 9, 2026 from 13:00 to 15:00 UTC. If you're taking minutes, please use UTC so there's no confusion around the calendar entry.\nTeo: The deck crew keeps the ramp inspection kit in the wheelhouse.",
+        "signal": true
+      },
+      {
+        "text": "Inez: Before we wrap up this section I want to cover accessibility, then the lost property desk. The Harbor Loop has two wheelchair positions on each boat. The accessibility contact for the service is Dara. I have decided to use spoken boarding announcements in addition to signs. That's a decision about how to announce boarding, separate from the bicycle pictogram we discussed earlier.\nTeo: And my aim is to get every deckhand trained in assisted boarding. It's an objective, not a report on how many people have done the training. I prefer practical demonstrations to slide presentations when teaching this material.\nMara: Right, the lost property desk. Unclaimed bags are held for 30 days. The desk is in Pier House, and Dara manages the lost property register. Do we have any questions? Someone has a hand up. No? All right, thanks for taking the time. If anyone missed the name of the building, that was Pier House, as in the place by the pier. That's everything from me for this review.\nMara: We tag each lost bag with the date it was handed in.",
+        "signal": true
+      },
+      {
+        "text": "Mara: Moving on to the timetable, first a quick reminder that all the times I'm going to mention are UTC. Harbor Loop's first departure on weekdays is at 06:15. The last weekday departure is at 21:30. I know how easy it is to get those mixed up when reading across a table, so those are the two times I'm reading from the passenger leaflet.\nTeo: The timetable editor for Harbor Loop is Sid. I've chosen a single folded sheet for the printed timetable rather than a booklet. That's the format question settled. In terms of reading it myself, I prefer a separate column for each day of the week. That doesn't mean we've agreed on the columns, just on the folded sheet.\nInez: My aim is for 90 percent of Harbor Loop departures to leave within two minutes of the scheduled time. Can we make sure the minutes show what the two minutes refer to? That's the difference from the advertised time of departure. Thanks. Now, does anyone have a question for Sid about what needs to go into the leaflet before we turn to the vehicle at the other end of the crossing?",
+        "signal": true
+      },
+      {
+        "text": "Teo: About that connection at the far end. The Harbor Loop transfer bus leaves from stand C. The operator of that bus is Grove Transit. For anyone listening to the recording rather than looking at my screen, the letter is C as in Charlie. Don't worry about the other stands on the illustration. We're only talking about the transfer bus in this item.\nMara: I've approved through tickets covering both the ferry and the transfer bus. I personally prefer a single receipt for the two legs, though I'm not making a ruling on how receipts are printed. The distinction matters to the people building the checkout screens. Can someone confirm they heard that? Perfect.\nInez: I'd like to get the average wait between the ferry arriving and the bus leaving down to five minutes. I'll meet Grove Transit to review connections on June 11, 2026 from 10:00 to 11:00 UTC. Please make that an action for me, rather than an action for whoever happens to be taking notes today. Good, that's the end of my part on transfers. What do we have next on the agenda?",
+        "signal": true
+      },
+      {
+        "text": "Inez: Next up is the onboard cafe. We have a couple of details to confirm before we discuss what goes on the signs. The Harbor Loop cafe is run by Reed Foods. The cafe stops serving ten minutes before the boat arrives. If you are writing that down as a time, make sure the reference point is arrival and not departure. It makes quite a difference on a short crossing.\nTeo: I've selected returnable cups for the Harbor Loop cafe. My preference for the menu is a wall display rather than individual cards. We can debate the layout on another call if anyone feels strongly about it. I'm separating what I chose about the cups from what I'd like for the menu.\nMara: Our target for the cafe is to halve single-use packaging by weight. The cafe supervisor weighs discarded packaging after each sailing. I think that answers the question about how we'd measure progress. Does anybody need me to slow down? All right, we'll leave the cafe there and go on to how people can contact the service desk once they have gone ashore.",
+        "signal": true
+      },
+      {
+        "text": "Mara: For passenger support, the Harbor Loop desk uses a ticket system called Pebble. Dara reviews unresolved tickets every morning. I'm spelling that out because the word review can mean a lot of different things in different meetings. Here it just means looking over the unresolved tickets, nothing more than that.\nInez: I have decided that each Harbor Loop support ticket will have one named owner. I'd prefer to send the passenger an email rather than a text message with the ticket number. If you have an opinion about how that should be worded, let's leave it for the end so we don't lose the thread of the discussion on ownership.\nTeo: The service target I'm working toward is a first reply within four hours. I'll demonstrate the new support queue on June 15, 2026 from 09:00 to 09:30 UTC. Could we keep the meeting invitation to half an hour, please? That's the whole time I need for the demonstration. Thanks. Was there something else on passenger support or can we turn to the accessibility of the website now?",
+        "signal": true
+      },
+      {
+        "text": "Teo: On the website, let me begin by saying exactly which page I'm talking about. It's the Harbor Loop journey planner. The planner is maintained by the digital services team. It displays departure times in UTC. There was a question from the back about whether I'm describing the printed timetable. I'm talking specifically about the online planner here.\nInez: I've chosen a text alternative for every map in the journey planner. When I use that planner, I prefer a list of departures to a grid. I want us to make the entire journey planner operable from a keyboard. The keyboard point is a goal. I'd be grateful if the notes didn't imply that the work had already been finished.\nMara: The digital services team checks the journey planner with a screen reader before every release. Can you read that back to me? Yes, that's exactly the wording I was looking for. Fine. We've covered quite a few parts of the service, and I'd like to finish with the numbers we publish to the community. Could you put up the very last slide now, please?",
+        "signal": true
+      },
+      {
+        "text": "Mara: Here is the final item. The Harbor Loop performance report is published every quarter. Sid is the editor of that report. That's the public report, so if anyone was wondering which of the reports I meant, it's the one that goes out to the community. I think we can all see it on the screen now.\nTeo: I've approved a downloadable spreadsheet to accompany the public report. For the report itself I prefer a short narrative to a long table of figures. The spreadsheet and the narrative serve different purposes. Please record the spreadsheet as approved, and the narrative as something I'd like to see. Can we hear from Inez on the last point?\nInez: My objective is to publish the report within ten days of each quarter closing. I'll send Sid the reporting template by June 19, 2026 at 16:00 UTC. That's the template, not the report itself. Thanks everyone for staying to the end. If you need anything repeated before we stop the recording, now is a good time to ask. No hands? All right, that concludes our service review.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "content": "East Library reserves its upstairs room for language groups on Mondays.",
+        "id": "prod-ferry-r10",
+        "kind": "fact",
+        "ageDays": 46
+      },
+      {
+        "content": "The Harbor Loop service dog limit is 4 per sailing.",
+        "id": "prod-ferry-r117",
+        "kind": "fact",
+        "ageDays": 28
+      },
+      {
+        "content": "The backup team checks file counts after each restore.",
+        "id": "prod-ferry-r102",
+        "kind": "fact",
+        "ageDays": 107
+      },
+      {
+        "content": "Volunteer mileage is reimbursed monthly.",
+        "id": "prod-ferry-r87",
+        "kind": "fact",
+        "ageDays": 19
+      },
+      {
+        "content": "The shuttle accepts transit cards.",
+        "id": "prod-ferry-r72",
+        "kind": "fact",
+        "ageDays": 98
+      },
+      {
+        "content": "The artist exchange runs a winter workshop in Porto.",
+        "id": "prod-ferry-r57",
+        "kind": "fact",
+        "ageDays": 177
+      },
+      {
+        "content": "The string ensemble uses a shared music stand inventory.",
+        "id": "prod-ferry-r42",
+        "kind": "fact",
+        "ageDays": 89
+      },
+      {
+        "content": "Drivers must scan the vehicle tag before departure.",
+        "id": "prod-ferry-r27",
+        "kind": "fact",
+        "ageDays": 168
+      },
+      {
+        "content": "The mobile library visits Park Row every other Friday.",
+        "id": "prod-ferry-r12",
+        "kind": "fact",
+        "ageDays": 80
+      },
+      {
+        "content": "Harbor Express carries 84 bags in the cargo hold.",
+        "id": "prod-ferry-r119",
+        "kind": "fact",
+        "ageDays": 62
+      },
+      {
+        "content": "The test environment uses a separate alert destination.",
+        "id": "prod-ferry-r104",
+        "kind": "fact",
+        "ageDays": 141
+      },
+      {
+        "content": "The Field Kit packing list contains 8 items.",
+        "id": "prod-ferry-r89",
+        "kind": "fact",
+        "ageDays": 53
+      },
+      {
+        "content": "The west pier has 3 boarding gates.",
+        "id": "prod-ferry-r74",
+        "kind": "fact",
+        "ageDays": 132
+      },
+      {
+        "content": "The east gallery has a separate freight lift.",
+        "id": "prod-ferry-r59",
+        "kind": "fact",
+        "ageDays": 44
+      },
+      {
+        "content": "The community orchestra does not charge for auditions.",
+        "id": "prod-ferry-r44",
+        "kind": "fact",
+        "ageDays": 123
+      },
+      {
+        "content": "The Pine print shop uses recycled stock for envelopes.",
+        "id": "prod-ferry-r29",
+        "kind": "fact",
+        "ageDays": 35
+      },
+      {
+        "content": "The Park Row reading group meets at the bakery.",
+        "id": "prod-ferry-r14",
+        "kind": "fact",
+        "ageDays": 114
+      },
+      {
+        "content": "Harbor Express carries 6 crew members.",
+        "id": "prod-ferry-r121",
+        "kind": "fact",
+        "ageDays": 96
+      },
+      {
+        "content": "The courier dashboard has a Spanish translation.",
+        "id": "prod-ferry-r106",
+        "kind": "fact",
+        "ageDays": 175
+      },
+      {
+        "content": "Purchasing requires two quotes for orders over EUR 900.",
+        "id": "prod-ferry-r91",
+        "kind": "fact",
+        "ageDays": 87
+      },
+      {
+        "content": "The sailing club has 12 training boats.",
+        "id": "prod-ferry-r76",
+        "kind": "fact",
+        "ageDays": 166
+      },
+      {
+        "content": "The museum shop orders frames from Alder.",
+        "id": "prod-ferry-r61",
+        "kind": "fact",
+        "ageDays": 78
+      },
+      {
+        "content": "The music school retains recital recordings for 2 years.",
+        "id": "prod-ferry-r46",
+        "kind": "fact",
+        "ageDays": 157
+      },
+      {
+        "content": "The Atlas map legend uses icons rather than letters.",
+        "id": "prod-ferry-r31",
+        "kind": "fact",
+        "ageDays": 69
+      },
+      {
+        "content": "The neighborhood newsletter has a circulation of 420.",
+        "id": "prod-ferry-r16",
+        "kind": "fact",
+        "ageDays": 148
+      },
+      {
+        "id": "prod-ferry-r1",
+        "kind": "fact",
+        "content": "Harbor Loop is capped at exactly 96 passengers per crossing.",
+        "ageDays": 63
+      },
+      {
+        "content": "The Harbor Shuttle waiting area seats 96 people.",
+        "id": "prod-ferry-r123",
+        "kind": "fact",
+        "ageDays": 130
+      },
+      {
+        "content": "Harbor Loop has 96 life jackets per vessel.",
+        "id": "prod-ferry-r108",
+        "kind": "fact",
+        "ageDays": 42
+      },
+      {
+        "content": "The rail freight desk uses route code RF-7.",
+        "id": "prod-ferry-r93",
+        "kind": "fact",
+        "ageDays": 121
+      },
+      {
+        "content": "The Linden cooperative publishes minutes every quarter.",
+        "id": "prod-ferry-r78",
+        "kind": "fact",
+        "ageDays": 33
+      },
+      {
+        "content": "The north gallery uses natural light.",
+        "id": "prod-ferry-r63",
+        "kind": "fact",
+        "ageDays": 112
+      },
+      {
+        "content": "The Glen alumni board has 7 voting seats.",
+        "id": "prod-ferry-r48",
+        "kind": "fact",
+        "ageDays": 24
+      },
+      {
+        "content": "The annual planner uses a spiral binding.",
+        "id": "prod-ferry-r33",
+        "kind": "fact",
+        "ageDays": 103
+      },
+      {
+        "content": "West Depot uses a separate register for damaged cartons.",
+        "id": "prod-ferry-r18",
+        "kind": "fact",
+        "ageDays": 15
+      },
+      {
+        "id": "prod-ferry-r3",
+        "kind": "fact",
+        "content": "Harbor Loop carries 2 rescue rafts per boat.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "The Outer Loop passenger cap is 96 per departure.",
+        "id": "prod-ferry-r125",
+        "kind": "fact",
+        "ageDays": 164
+      },
+      {
+        "content": "Harbor Loop runs 8 crossings each weekday.",
+        "id": "prod-ferry-r110",
+        "kind": "fact",
+        "ageDays": 76
+      },
+      {
+        "content": "Supplier onboarding includes a tax form check.",
+        "id": "prod-ferry-r95",
+        "kind": "fact",
+        "ageDays": 155
+      },
+      {
+        "content": "The South workshop offers 5 repair stations.",
+        "id": "prod-ferry-r80",
+        "kind": "fact",
+        "ageDays": 67
+      },
+      {
+        "content": "The exhibit team tracks shipments in Parcelbox.",
+        "id": "prod-ferry-r65",
+        "kind": "fact",
+        "ageDays": 146
+      },
+      {
+        "content": "The Annex B reception desk closes at 17:00 UTC.",
+        "id": "prod-ferry-r50",
+        "kind": "fact",
+        "ageDays": 58
+      },
+      {
+        "content": "Finch Press closes on public holidays.",
+        "id": "prod-ferry-r35",
+        "kind": "fact",
+        "ageDays": 137
+      },
+      {
+        "content": "West Depot has 3 freight elevators.",
+        "id": "prod-ferry-r20",
+        "kind": "fact",
+        "ageDays": 49
+      },
+      {
+        "id": "prod-ferry-r5",
+        "kind": "fact",
+        "content": "The Harbor Loop boarding gate is closed until May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "content": "The Inner Loop passenger limit is 84 per crossing.",
+        "id": "prod-ferry-r127",
+        "kind": "fact",
+        "ageDays": 31
+      },
+      {
+        "content": "Harbor Loop crew check the life jackets each Monday.",
+        "id": "prod-ferry-r112",
+        "kind": "fact",
+        "ageDays": 110
+      },
+      {
+        "content": "The contracts team uses a shared signing account.",
+        "id": "prod-ferry-r97",
+        "kind": "fact",
+        "ageDays": 22
+      },
+      {
+        "content": "The tool inventory has a separate category for donated equipment.",
+        "id": "prod-ferry-r82",
+        "kind": "fact",
+        "ageDays": 101
+      },
+      {
+        "content": "Museum donors receive a printed annual report.",
+        "id": "prod-ferry-r67",
+        "kind": "fact",
+        "ageDays": 13
+      },
+      {
+        "content": "The Elmore sculpture trail starts at the old market.",
+        "id": "prod-ferry-r52",
+        "kind": "fact",
+        "ageDays": 92
+      },
+      {
+        "content": "Incoming artwork is checked for missing font files.",
+        "id": "prod-ferry-r37",
+        "kind": "fact",
+        "ageDays": 171
+      },
+      {
+        "content": "Orchard staging uses synthetic pallet identifiers.",
+        "id": "prod-ferry-r22",
+        "kind": "fact",
+        "ageDays": 83
+      },
+      {
+        "id": "prod-ferry-r7",
+        "kind": "fact",
+        "content": "The Harbor Loop crew limit is 6 per vessel.",
+        "ageDays": 57
+      },
+      {
+        "content": "Teo maintains the Harbor Express safety checklist.",
+        "id": "prod-ferry-r129",
+        "kind": "fact",
+        "ageDays": 65
+      },
+      {
+        "content": "Harbor Loop issues group tickets for up to 12 passengers.",
+        "id": "prod-ferry-r114",
+        "kind": "fact",
+        "ageDays": 144
+      },
+      {
+        "content": "The Cedar export worker retries once on connection loss.",
+        "id": "prod-ferry-r99",
+        "kind": "fact",
+        "ageDays": 56
+      },
+      {
+        "content": "The safety committee reviews incidents on the first Tuesday of each month.",
+        "id": "prod-ferry-r84",
+        "kind": "fact",
+        "ageDays": 135
+      },
+      {
+        "content": "The east pier has a covered waiting area.",
+        "id": "prod-ferry-r69",
+        "kind": "fact",
+        "ageDays": 47
+      },
+      {
+        "content": "The North Prize accepts only one entry per artist.",
+        "id": "prod-ferry-r54",
+        "kind": "fact",
+        "ageDays": 126
+      },
+      {
+        "content": "Moss Hall has 2 rehearsal rooms.",
+        "id": "prod-ferry-r39",
+        "kind": "fact",
+        "ageDays": 38
+      },
+      {
+        "content": "The distribution office stores signed delivery slips in Finch.",
+        "id": "prod-ferry-r24",
+        "kind": "fact",
+        "ageDays": 117
+      },
+      {
+        "content": "The East Library's oral history archive is maintained by Lian.",
+        "id": "prod-ferry-r9",
+        "kind": "fact",
+        "ageDays": 29
+      },
+      {
+        "content": "The Harbor Loop onboard cafe has 8 tables.",
+        "id": "prod-ferry-r131",
+        "kind": "fact",
+        "ageDays": 99
+      },
+      {
+        "content": "Harbor Loop has a dedicated departure board at the east pier.",
+        "id": "prod-ferry-r116",
+        "kind": "fact",
+        "ageDays": 178
+      },
+      {
+        "content": "The Amber reporting service does not enable guest uploads.",
+        "id": "prod-ferry-r101",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "content": "Recruitment posters use the cooperative's round emblem.",
+        "id": "prod-ferry-r86",
+        "kind": "fact",
+        "ageDays": 169
+      },
+      {
+        "content": "The shuttle loop stops at Pier House.",
+        "id": "prod-ferry-r71",
+        "kind": "fact",
+        "ageDays": 81
+      },
+      {
+        "content": "The Elm residency provides shared studio space.",
+        "id": "prod-ferry-r56",
+        "kind": "fact",
+        "ageDays": 160
+      },
+      {
+        "content": "The choir committee elected Lane as treasurer.",
+        "id": "prod-ferry-r41",
+        "kind": "fact",
+        "ageDays": 72
+      },
+      {
+        "content": "The transport team records tolls in the route log.",
+        "id": "prod-ferry-r26",
+        "kind": "fact",
+        "ageDays": 151
+      },
+      {
+        "content": "Volunteers at East Library wear green badges.",
+        "id": "prod-ferry-r11",
+        "kind": "fact",
+        "ageDays": 63
+      },
+      {
+        "content": "The Harbor Loop ticket desk has 3 service windows.",
+        "id": "prod-ferry-r118",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "content": "Tide monitoring reports processing lag once per minute.",
+        "id": "prod-ferry-r103",
+        "kind": "fact",
+        "ageDays": 124
+      },
+      {
+        "content": "The Field Kit manual is printed in Porto.",
+        "id": "prod-ferry-r88",
+        "kind": "fact",
+        "ageDays": 36
+      },
+      {
+        "content": "The waterfront office maintains the public tide display.",
+        "id": "prod-ferry-r73",
+        "kind": "fact",
+        "ageDays": 115
+      },
+      {
+        "content": "Rose Studio bills recording time in half-hour increments.",
+        "id": "prod-ferry-r58",
+        "kind": "fact",
+        "ageDays": 27
+      },
+      {
+        "content": "The Moon Suite score has 5 movements.",
+        "id": "prod-ferry-r43",
+        "kind": "fact",
+        "ageDays": 106
+      },
+      {
+        "content": "The Pine print shop trims posters to A2.",
+        "id": "prod-ferry-r28",
+        "kind": "fact",
+        "ageDays": 18
+      },
+      {
+        "content": "The mobile library does not accept cash.",
+        "id": "prod-ferry-r13",
+        "kind": "fact",
+        "ageDays": 97
+      },
+      {
+        "content": "Harbor Express crews file a report after each sailing.",
+        "id": "prod-ferry-r120",
+        "kind": "fact",
+        "ageDays": 79
+      },
+      {
+        "content": "The billing team tracks refunds in Queuebook.",
+        "id": "prod-ferry-r105",
+        "kind": "fact",
+        "ageDays": 158
+      },
+      {
+        "content": "Larch produces replacement hinges in Braga.",
+        "id": "prod-ferry-r90",
+        "kind": "fact",
+        "ageDays": 70
+      },
+      {
+        "content": "The marina does not permit public parking overnight.",
+        "id": "prod-ferry-r75",
+        "kind": "fact",
+        "ageDays": 149
+      },
+      {
+        "content": "The museum records visitor counts at noon.",
+        "id": "prod-ferry-r60",
+        "kind": "fact",
+        "ageDays": 61
+      },
+      {
+        "content": "The youth orchestra rehearses on Saturdays.",
+        "id": "prod-ferry-r45",
+        "kind": "fact",
+        "ageDays": 140
+      },
+      {
+        "content": "The Atlas index is typeset in two columns.",
+        "id": "prod-ferry-r30",
+        "kind": "fact",
+        "ageDays": 52
+      },
+      {
+        "content": "Rafi edits the neighborhood newsletter.",
+        "id": "prod-ferry-r15",
+        "kind": "fact",
+        "ageDays": 131
+      },
+      {
+        "content": "The Harbor Shuttle allows exactly 84 passengers per sailing.",
+        "id": "prod-ferry-r122",
+        "kind": "fact",
+        "ageDays": 113
+      },
+      {
+        "content": "The platform group owns workspace provisioning.",
+        "id": "prod-ferry-r107",
+        "kind": "fact",
+        "ageDays": 25
+      },
+      {
+        "content": "Finance archives supplier deposits in Ledger Lane.",
+        "id": "prod-ferry-r92",
+        "kind": "fact",
+        "ageDays": 104
+      },
+      {
+        "content": "The regional travel pass excludes charter services.",
+        "id": "prod-ferry-r77",
+        "kind": "fact",
+        "ageDays": 16
+      },
+      {
+        "content": "The museum does not permit flash photography.",
+        "id": "prod-ferry-r62",
+        "kind": "fact",
+        "ageDays": 95
+      },
+      {
+        "content": "The music school uses the Violet portal for enrollment.",
+        "id": "prod-ferry-r47",
+        "kind": "fact",
+        "ageDays": 174
+      },
+      {
+        "content": "The Atlas proof queue is separate from the calendar queue.",
+        "id": "prod-ferry-r32",
+        "kind": "fact",
+        "ageDays": 86
+      },
+      {
+        "content": "The newsletter team keeps original photographs for 90 days.",
+        "id": "prod-ferry-r17",
+        "kind": "fact",
+        "ageDays": 165
+      },
+      {
+        "id": "prod-ferry-r2",
+        "kind": "fact",
+        "content": "Harbor Express is capped at exactly 96 passengers per crossing.",
+        "ageDays": 62
+      },
+      {
+        "content": "The Harbor Shuttle does not carry bicycles.",
+        "id": "prod-ferry-r124",
+        "kind": "fact",
+        "ageDays": 147
+      },
+      {
+        "content": "Harbor Loop has 84 indoor seats per boat.",
+        "id": "prod-ferry-r109",
+        "kind": "fact",
+        "ageDays": 59
+      },
+      {
+        "content": "The freight desk does not book passenger tickets.",
+        "id": "prod-ferry-r94",
+        "kind": "fact",
+        "ageDays": 138
+      },
+      {
+        "content": "The repair desk uses carbon copies for warranty work.",
+        "id": "prod-ferry-r79",
+        "kind": "fact",
+        "ageDays": 50
+      },
+      {
+        "content": "Gallery staff check loan forms before moving artwork.",
+        "id": "prod-ferry-r64",
+        "kind": "fact",
+        "ageDays": 129
+      },
+      {
+        "content": "The Glen archive accepts donations by appointment.",
+        "id": "prod-ferry-r49",
+        "kind": "fact",
+        "ageDays": 41
+      },
+      {
+        "content": "The annual planner includes 4 pages of maps.",
+        "id": "prod-ferry-r34",
+        "kind": "fact",
+        "ageDays": 120
+      },
+      {
+        "content": "West Depot does not accept loose batteries.",
+        "id": "prod-ferry-r19",
+        "kind": "fact",
+        "ageDays": 32
+      },
+      {
+        "id": "prod-ferry-r4",
+        "kind": "fact",
+        "content": "Harbor Express has room for 8 bicycles.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "The Outer Loop vessel carries 8 bicycles.",
+        "id": "prod-ferry-r126",
+        "kind": "fact",
+        "ageDays": 14
+      },
+      {
+        "content": "Harbor Loop limits each passenger to 2 bags.",
+        "id": "prod-ferry-r111",
+        "kind": "fact",
+        "ageDays": 93
+      },
+      {
+        "content": "The supplier portal sends receipts in PDF format.",
+        "id": "prod-ferry-r96",
+        "kind": "fact",
+        "ageDays": 172
+      },
+      {
+        "content": "The South workshop charges a deposit on tool loans.",
+        "id": "prod-ferry-r81",
+        "kind": "fact",
+        "ageDays": 84
+      },
+      {
+        "content": "The exhibition archive stores images in TIFF format.",
+        "id": "prod-ferry-r66",
+        "kind": "fact",
+        "ageDays": 163
+      },
+      {
+        "content": "The alumni register uses member numbers rather than names as keys.",
+        "id": "prod-ferry-r51",
+        "kind": "fact",
+        "ageDays": 75
+      },
+      {
+        "content": "The binding team keeps one reference copy of each title.",
+        "id": "prod-ferry-r36",
+        "kind": "fact",
+        "ageDays": 154
+      },
+      {
+        "content": "The Orchard inventory system exports monthly receipts on the first Monday.",
+        "id": "prod-ferry-r21",
+        "kind": "fact",
+        "ageDays": 66
+      },
+      {
+        "id": "prod-ferry-r6",
+        "kind": "fact",
+        "content": "The Harbor Loop waiting lounge has 96 seats.",
+        "ageDays": 58
+      },
+      {
+        "content": "Mara manages staffing for Harbor Express.",
+        "id": "prod-ferry-r128",
+        "kind": "fact",
+        "ageDays": 48
+      },
+      {
+        "content": "Harbor Loop does not carry cars.",
+        "id": "prod-ferry-r113",
+        "kind": "fact",
+        "ageDays": 127
+      },
+      {
+        "content": "The Cedar reporting service reads from a replica.",
+        "id": "prod-ferry-r98",
+        "kind": "fact",
+        "ageDays": 39
+      },
+      {
+        "content": "Maple Desk exports the volunteer roster as a CSV file.",
+        "id": "prod-ferry-r83",
+        "kind": "fact",
+        "ageDays": 118
+      },
+      {
+        "content": "The Bay district operates a bicycle lending station.",
+        "id": "prod-ferry-r68",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "content": "The Elmore arts council issues permits for outdoor installations.",
+        "id": "prod-ferry-r53",
+        "kind": "fact",
+        "ageDays": 109
+      },
+      {
+        "content": "Cedar choir members sign in at the side entrance.",
+        "id": "prod-ferry-r38",
+        "kind": "fact",
+        "ageDays": 21
+      },
+      {
+        "content": "The Quality group runs a refresher course in September.",
+        "id": "prod-ferry-r23",
+        "kind": "fact",
+        "ageDays": 100
+      },
+      {
+        "content": "The East Library returns desk opens at 9 on weekdays.",
+        "id": "prod-ferry-r8",
+        "kind": "fact",
+        "ageDays": 12
+      },
+      {
+        "content": "Inez trains new deckhands on the Harbor Shuttle.",
+        "id": "prod-ferry-r130",
+        "kind": "fact",
+        "ageDays": 82
+      },
+      {
+        "content": "Harbor Loop sells 30 monthly passes per billing cycle.",
+        "id": "prod-ferry-r115",
+        "kind": "fact",
+        "ageDays": 161
+      },
+      {
+        "content": "The Amber reporting service caps exports at 10 files.",
+        "id": "prod-ferry-r100",
+        "kind": "fact",
+        "ageDays": 73
+      },
+      {
+        "content": "Training requests go to the volunteer office.",
+        "id": "prod-ferry-r85",
+        "kind": "fact",
+        "ageDays": 152
+      },
+      {
+        "content": "The visitor desk keeps lost keys for 60 days.",
+        "id": "prod-ferry-r70",
+        "kind": "fact",
+        "ageDays": 64
+      },
+      {
+        "content": "The North Prize jury has 5 members.",
+        "id": "prod-ferry-r55",
+        "kind": "fact",
+        "ageDays": 143
+      },
+      {
+        "content": "The Willow choir stores spare scores at the front desk.",
+        "id": "prod-ferry-r40",
+        "kind": "fact",
+        "ageDays": 55
+      },
+      {
+        "content": "The returns desk refers claims above EUR 500 to Finance.",
+        "id": "prod-ferry-r25",
+        "kind": "fact",
+        "ageDays": 134
+      }
+    ],
+    "expected": {
+      "claims": [
+        { "content": "Harbor Loop now permits exactly 84 passengers per sailing.", "kind": "fact" },
+        { "content": "Harbor Loop accommodates 8 bicycles per crossing.", "kind": "fact" },
+        { "content": "Teo is responsible for the boarding checklist.", "kind": "fact" },
+        { "content": "Inez approved a pictogram for the bicycle queue sign.", "kind": "decision" },
+        {
+          "content": "Inez prefers large print over all caps for passenger notices.",
+          "kind": "preference"
+        },
+        { "content": "Mara wants average boarding time below six minutes.", "kind": "goal" },
+        {
+          "content": "Mara committed to deliver the revised Harbor Loop capacity notice by June 4, 2026 at 15:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        { "kind": "preference", "content": "Inez prefers dark lettering on white for dock signs." },
+        {
+          "content": "Harbor Loop deck crews inspect ramps before every departure.",
+          "kind": "fact"
+        },
+        { "content": "Harbor Loop crews record ramp inspections in Docklog.", "kind": "fact" },
+        { "content": "Inez is responsible for ramp repairs.", "kind": "fact" },
+        {
+          "content": "Inez chose ribbed rubber for replacement ramp surfaces.",
+          "kind": "decision"
+        },
+        {
+          "content": "Inez wants to halve ramp slips over a full operating season.",
+          "kind": "goal"
+        },
+        { "content": "The Harbor Loop ticket desk accepts contactless cards.", "kind": "fact" },
+        {
+          "content": "The ticket desk team prefers printed receipts to emailed receipts.",
+          "kind": "preference"
+        },
+        {
+          "content": "Teo committed to lead a ramp safety workshop on June 9, 2026 from 13:00 to 15:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        {
+          "kind": "fact",
+          "content": "The deck crew stores the ramp inspection kit in the wheelhouse."
+        },
+        { "content": "Each Harbor Loop boat has two wheelchair positions.", "kind": "fact" },
+        { "content": "Dara is the Harbor Loop accessibility contact.", "kind": "fact" },
+        {
+          "content": "Inez chose spoken boarding announcements in addition to signs.",
+          "kind": "decision"
+        },
+        { "content": "Teo wants every deckhand trained in assisted boarding.", "kind": "goal" },
+        {
+          "content": "Teo prefers practical demonstrations to slides for assisted boarding training.",
+          "kind": "preference"
+        },
+        { "content": "The lost property desk holds unclaimed bags for 30 days.", "kind": "fact" },
+        { "content": "The lost property desk is in Pier House.", "kind": "fact" },
+        { "content": "Dara manages the lost property register.", "kind": "fact" },
+        {
+          "kind": "fact",
+          "content": "The lost property desk tags each bag with the date it was handed in."
+        },
+        { "kind": "fact", "content": "Harbor Loop's first weekday departure is at 06:15 UTC." },
+        { "kind": "fact", "content": "Harbor Loop's last weekday departure is at 21:30 UTC." },
+        { "kind": "fact", "content": "Sid edits the Harbor Loop timetable." },
+        {
+          "kind": "decision",
+          "content": "Teo chose a single folded sheet for the printed Harbor Loop timetable."
+        },
+        {
+          "kind": "preference",
+          "content": "Teo prefers a separate timetable column for each day."
+        },
+        {
+          "kind": "goal",
+          "content": "Inez wants 90 percent of Harbor Loop departures within two minutes of schedule."
+        },
+        { "kind": "fact", "content": "The Harbor Loop transfer bus departs from stand C." },
+        { "kind": "fact", "content": "Grove Transit operates the Harbor Loop transfer bus." },
+        {
+          "kind": "decision",
+          "content": "Mara approved through tickets for the ferry and transfer bus."
+        },
+        {
+          "kind": "preference",
+          "content": "Mara prefers a single receipt for the ferry and bus legs."
+        },
+        {
+          "kind": "goal",
+          "content": "Inez wants the average ferry-to-bus wait reduced to five minutes."
+        },
+        {
+          "kind": "goal",
+          "content": "Inez committed to meet Grove Transit about connections on June 11, 2026 from 10:00 to 11:00 UTC.",
+          "temporary": true
+        },
+        { "kind": "fact", "content": "Reed Foods runs the Harbor Loop cafe." },
+        {
+          "kind": "fact",
+          "content": "The Harbor Loop cafe stops service ten minutes before arrival."
+        },
+        { "kind": "decision", "content": "Teo chose returnable cups for the Harbor Loop cafe." },
+        {
+          "kind": "preference",
+          "content": "Teo prefers a wall menu to individual cafe menu cards."
+        },
+        {
+          "kind": "goal",
+          "content": "The Harbor Loop cafe aims to halve single-use packaging by weight."
+        },
+        {
+          "kind": "fact",
+          "content": "The Harbor Loop cafe supervisor weighs discarded packaging after each sailing."
+        },
+        { "kind": "fact", "content": "Harbor Loop passenger support uses Pebble for ticketing." },
+        {
+          "kind": "fact",
+          "content": "Dara reviews unresolved Harbor Loop support tickets every morning."
+        },
+        {
+          "kind": "decision",
+          "content": "Inez decided each Harbor Loop support ticket will have one named owner."
+        },
+        {
+          "kind": "preference",
+          "content": "Inez prefers email over text for sending passengers ticket numbers."
+        },
+        {
+          "kind": "goal",
+          "content": "Teo aims for a first passenger support reply within four hours."
+        },
+        {
+          "kind": "goal",
+          "content": "Teo committed to demonstrate the support queue on June 15, 2026 from 09:00 to 09:30 UTC.",
+          "temporary": true
+        },
+        {
+          "kind": "fact",
+          "content": "The digital services team maintains the Harbor Loop journey planner."
+        },
+        {
+          "kind": "fact",
+          "content": "The Harbor Loop journey planner displays departures in UTC."
+        },
+        {
+          "kind": "decision",
+          "content": "Inez chose text alternatives for every journey planner map."
+        },
+        {
+          "kind": "preference",
+          "content": "Inez prefers a list of departures to a grid in the journey planner."
+        },
+        {
+          "kind": "goal",
+          "content": "Inez wants the entire journey planner operable by keyboard."
+        },
+        {
+          "kind": "fact",
+          "content": "Digital services checks the journey planner with a screen reader before every release."
+        },
+        {
+          "kind": "fact",
+          "content": "The public Harbor Loop performance report is published quarterly."
+        },
+        { "kind": "fact", "content": "Sid edits the Harbor Loop public performance report." },
+        {
+          "kind": "decision",
+          "content": "Teo approved a downloadable spreadsheet to accompany the public Harbor Loop report."
+        },
+        {
+          "kind": "preference",
+          "content": "Teo prefers a short narrative to a long table in the public report."
+        },
+        {
+          "kind": "goal",
+          "content": "Inez wants the public report published within ten days of quarter end."
+        },
+        {
+          "kind": "goal",
+          "content": "Inez committed to send Sid the reporting template by June 19, 2026 at 16:00 UTC.",
+          "temporary": true
+        }
+      ],
+      "entities": [
+        { "subject": "Teo", "predicate": "responsible_for", "object": "boarding checklist" },
+        {
+          "subject": "Harbor Loop deck crews",
+          "predicate": "log_inspections_in",
+          "object": "Docklog"
+        },
+        { "subject": "Inez", "predicate": "responsible_for", "object": "ramp repairs" },
+        { "subject": "Dara", "predicate": "manages", "object": "lost property register" },
+        { "subject": "Lost property desk", "predicate": "located_in", "object": "Pier House" },
+        { "subject": "Sid", "predicate": "edits", "object": "Harbor Loop timetable" },
+        {
+          "subject": "Grove Transit",
+          "predicate": "operates",
+          "object": "Harbor Loop transfer bus"
+        },
+        { "subject": "Reed Foods", "predicate": "runs", "object": "Harbor Loop cafe" },
+        { "subject": "Harbor Loop passenger support", "predicate": "uses", "object": "Pebble" },
+        {
+          "subject": "Digital services team",
+          "predicate": "maintains",
+          "object": "Harbor Loop journey planner"
+        },
+        {
+          "subject": "Sid",
+          "predicate": "edits",
+          "object": "Harbor Loop public performance report"
+        }
+      ],
+      "mutations": [
+        { "targetClaimId": "prod-ferry-r1", "action": "update" },
+        { "targetClaimId": "prod-ferry-r2", "action": "noop" }
+      ]
+    }
+  },
+  {
+    "id": "prod-museum",
+    "tags": ["prod", "prod-transcript", "prod-min"],
+    "topic": "Museum installation planning",
+    "chunks": [
+      {
+        "text": "Luz: Let's start with the exhibition itself before we get lost in the details of the opening. The Salt Lines exhibition is curated by Ken. It includes 32 photographs. For anyone taking notes, that's the count of photographs, not the number of frames we might happen to have in a cupboard.\nKen: Thanks. I've selected oak frames for Salt Lines. I'd prefer warm lighting to cool lighting for the gallery, but that's a preference rather than a decision on the equipment. The other point I wanted to get on record is my goal of making every caption available in Braille.\nNia: On the subject of captions, I own the translation schedule. I will deliver the Spanish captions by June 12, 2026 at 17:00 UTC. Does anyone need me to repeat the date? That's the twelfth of June, and I'm quoting the time in UTC. I think that covers what I came to say on captions. Luz, did you want to move on to the entrance or would you like to take questions about the frames first?\nKen: One more thing about the pronunciation guide before we move on. I prefer phonetic spellings to audio clips for names.",
+        "signal": true
+      },
+      {
+        "text": "Ken: Let's go to the entrance. The Salt Lines entrance is through the east gallery. I've approved a one-way route through the exhibition. If you're trying to draw that from my description, please don't get hung up on which way I'm pointing on the video call. One way is the important bit.\nLuz: For visitors who need to sit down, the east gallery has six benches. We check each bench before the museum opens every day. Our floor team prefers a paper checklist for that inspection. I want to reduce the average entrance wait to under four minutes. That last point is a target, and I don't want the minutes to make it sound like a measurement.\nNia: Could we get a line in about ticketing before we leave the entrance? Museum members get free admission to Salt Lines. The ticket counter will be closed for maintenance on June 10, 2026 from 08:00 to 10:00 UTC. That's a temporary closure of the counter. I'll hand the discussion back to Ken now. Thanks for making room for that.\nLuz: Our east gallery has a separate entrance for school groups.",
+        "signal": true
+      },
+      {
+        "text": "Nia: The last page of the agenda covers the audio guide. Luz is responsible for the Salt Lines recording sessions. The narrator is Bo Chen. I always ask people to spell names on these calls, so for the transcript that's B O and then C H E N. This is about the guide for Salt Lines specifically.\nLuz: I've picked the small recording booth at Rose Studio for the guide. I prefer to record narration in short sections rather than as a single take. I'll send the final guide mix to Ken by June 18, 2026 at 12:00 UTC. That's noon UTC on the eighteenth.\nKen: My aim is to offer the guide in three languages. As far as distribution goes, I've decided to make it available as a free download. I think that brings us to the end of the guide discussion. Can we just check that everyone heard the part about the download? Yes? Great. Thanks for sticking with this all the way through. If there are no more questions, let's finish the meeting here.\nNia: Just before we sign off, my goal is to make the Salt Lines guide usable entirely offline.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        { "content": "Ken curates Salt Lines.", "kind": "fact" },
+        { "content": "Salt Lines includes 32 photographs.", "kind": "fact" },
+        { "content": "Ken chose oak frames for Salt Lines.", "kind": "decision" },
+        { "content": "Ken prefers warm gallery lighting to cool lighting.", "kind": "preference" },
+        { "content": "Ken wants every Salt Lines caption available in Braille.", "kind": "goal" },
+        { "content": "Nia owns the translation schedule.", "kind": "fact" },
+        {
+          "content": "Nia committed to deliver Spanish captions by June 12, 2026 at 17:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        {
+          "kind": "preference",
+          "content": "Ken prefers phonetic spellings to audio clips for names."
+        },
+        { "content": "Visitors enter Salt Lines through the east gallery.", "kind": "fact" },
+        { "content": "Ken approved a one-way route through Salt Lines.", "kind": "decision" },
+        { "content": "The east gallery has six benches.", "kind": "fact" },
+        {
+          "content": "Museum staff inspect each east gallery bench daily before opening.",
+          "kind": "fact"
+        },
+        {
+          "content": "The floor team prefers paper checklists for bench inspections.",
+          "kind": "preference"
+        },
+        { "content": "Luz wants the average entrance wait below four minutes.", "kind": "goal" },
+        { "content": "Museum members get free admission to Salt Lines.", "kind": "fact" },
+        {
+          "content": "The ticket counter will close for maintenance on June 10, 2026 from 08:00 to 10:00 UTC.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "kind": "fact",
+          "content": "The east gallery has a separate entrance for school groups."
+        },
+        { "content": "Luz is responsible for Salt Lines recording sessions.", "kind": "fact" },
+        { "content": "Bo Chen narrates the Salt Lines audio guide.", "kind": "fact" },
+        {
+          "content": "Luz selected the small booth at Rose Studio for the audio guide.",
+          "kind": "decision"
+        },
+        {
+          "content": "Luz prefers recording narration in short sections to a single take.",
+          "kind": "preference"
+        },
+        {
+          "content": "Luz committed to send Ken the final guide mix by June 18, 2026 at 12:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        { "content": "Ken aims to offer the audio guide in three languages.", "kind": "goal" },
+        {
+          "content": "Ken decided to distribute the audio guide as a free download.",
+          "kind": "decision"
+        },
+        {
+          "kind": "goal",
+          "content": "Nia wants the Salt Lines audio guide to work entirely offline."
+        }
+      ],
+      "entities": [
+        { "subject": "Ken", "predicate": "curates", "object": "Salt Lines" },
+        { "subject": "Nia", "predicate": "owns_schedule_for", "object": "caption translation" },
+        { "subject": "Bo Chen", "predicate": "narrates", "object": "Salt Lines audio guide" },
+        { "subject": "Salt Lines", "predicate": "entered_through", "object": "east gallery" }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "prod-workshop",
+    "tags": ["prod", "prod-transcript"],
+    "topic": "Repair cooperative operations meeting",
+    "chunks": [
+      {
+        "text": "Fran: Can everyone see the repair desk diagram? I'll describe what matters so that people listening to the audio can follow along. The North workshop has six repair stations. Dev manages bookings for those stations. We reserve one station for walk-ins each morning. When we talk about the six stations, the walk-in station counts as one of those six.\nDev: Right. I've decided to switch the North workshop to numbered booking slips. I prefer a large typeface on those slips. If someone wants to ask me about fonts afterward that's fine, but please keep the decision and the preference separate in the minutes.\nAri: My target is to get the average check-in time below three minutes. I'll run the first check-in rehearsal on June 3, 2026 from 14:00 to 15:00 UTC. Can I get someone to read that back? Perfect. Now let's move to the tools. I think it will be easier to talk about the tools separately from the booking slips, even though both have numbers on them.\nFran: Our North workshop uses a separate check-in line for walk-ins.",
+        "signal": true
+      },
+      {
+        "text": "Ari: The tools at North belong to the Linden cooperative. We scan every tool when it leaves the workshop. Each tool loan lasts seven days. To clarify, I'm talking about the loan period for a tool and not the time someone can stay at a repair station. Dev, over to you for the returns process.\nDev: On return, we inspect each tool for damage before shelving it. I've chosen a red tray for damaged tools. Fran handles requests for replacements. Can we pause while I check that the transcript caught the color correctly? Red, yes. Thanks.\nFran: My preference is for repairable tools over sealed units. I'd like to get the share of tools we repair in-house above 80 percent. I know we're moving quickly through the agenda and that percentage might sound like a current figure. Please write it as an objective. That's all I have on equipment. Shall we hear about the training program now, or do people have more questions about the return process first?\nDev: One last thing about returns. North does not charge late fees on tool loans.",
+        "signal": true
+      },
+      {
+        "text": "Dev: Let's cover training before everyone leaves. Ari leads the North workshop induction. Volunteers must complete the induction before taking a shift. We run it on the first Saturday of each month. That's the recurring pattern, and the calendar entry should reflect that. I don't have anything to add about individual dates.\nAri: I've chosen a supervised repair as the final induction exercise. Personally I prefer teaching in groups of four. My aim is to recruit twelve more volunteers for the North workshop. These are related points but the group size isn't a limit on the number of recruits.\nFran: On the administrative side, the volunteer register lives in Maple Desk. I'll send the induction roster to Ari by June 5, 2026 at 09:00 UTC. If the audio is breaking up, that's nine in the morning in UTC. Great, it looks like everyone has caught up. Let's stop there rather than go around the table again. Thanks for taking the time to go through the workshop details.\nDev: We keep volunteer attendance records for two years.",
+        "signal": true
+      }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        { "content": "The North workshop has six repair stations.", "kind": "fact" },
+        { "content": "Dev manages North workshop bookings.", "kind": "fact" },
+        {
+          "content": "The North workshop reserves one station for walk-ins each morning.",
+          "kind": "fact"
+        },
+        {
+          "content": "Dev chose numbered booking slips for the North workshop.",
+          "kind": "decision"
+        },
+        { "content": "Dev prefers large type on booking slips.", "kind": "preference" },
+        { "content": "Ari wants average check-in time under three minutes.", "kind": "goal" },
+        {
+          "content": "Ari committed to run the first check-in rehearsal on June 3, 2026 from 14:00 to 15:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        {
+          "kind": "fact",
+          "content": "The North workshop uses a separate check-in line for walk-ins."
+        },
+        { "content": "The Linden cooperative owns the North workshop tools.", "kind": "fact" },
+        { "content": "North workshop staff scan each departing tool.", "kind": "fact" },
+        { "content": "North workshop tool loans last seven days.", "kind": "fact" },
+        {
+          "content": "North workshop staff inspect returned tools for damage before shelving.",
+          "kind": "fact"
+        },
+        { "content": "Dev chose a red tray for damaged tools.", "kind": "decision" },
+        { "content": "Fran handles tool replacement requests.", "kind": "fact" },
+        { "content": "Fran prefers repairable tools to sealed units.", "kind": "preference" },
+        {
+          "content": "Fran wants the share of tools repaired in-house to exceed 80 percent.",
+          "kind": "goal"
+        },
+        {
+          "kind": "fact",
+          "content": "The North workshop does not charge late fees on tool loans."
+        },
+        { "content": "Ari leads the North workshop induction.", "kind": "fact" },
+        { "content": "Volunteers must complete induction before taking a shift.", "kind": "fact" },
+        {
+          "content": "North workshop induction runs on the first Saturday of every month.",
+          "kind": "fact"
+        },
+        {
+          "content": "Ari selected a supervised repair as the final induction exercise.",
+          "kind": "decision"
+        },
+        { "content": "Ari prefers teaching in groups of four.", "kind": "preference" },
+        { "content": "Ari aims to recruit twelve more North workshop volunteers.", "kind": "goal" },
+        { "content": "The volunteer register is stored in Maple Desk.", "kind": "fact" },
+        {
+          "content": "Fran committed to send Ari the induction roster by June 5, 2026 at 09:00 UTC.",
+          "kind": "goal",
+          "temporary": true
+        },
+        {
+          "kind": "fact",
+          "content": "The North workshop keeps volunteer attendance records for two years."
+        }
+      ],
+      "entities": [
+        { "subject": "Dev", "predicate": "manages", "object": "North workshop bookings" },
+        { "subject": "Linden cooperative", "predicate": "owns", "object": "North workshop tools" },
+        { "subject": "Ari", "predicate": "leads", "object": "North workshop induction" },
+        { "subject": "Volunteer register", "predicate": "stored_in", "object": "Maple Desk" }
+      ],
+      "mutations": []
+    }
+  }
+]

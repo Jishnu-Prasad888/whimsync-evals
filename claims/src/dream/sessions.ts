@@ -159,8 +159,12 @@ export function selectSessions(
 export const sessionText = (s: DreamSession) => s.chunks.map((c) => c.text).join("\n\n");
 
 /** The session seen as a claims-suite episode, so its scorer and judge apply. */
-export function asEpisode(session: DreamSession, candidateIds: string[]): BenchEpisode {
-  const byId = new Map(session.priorClaims.map((c) => [c.id, c]));
+export function asEpisode(
+  session: DreamSession,
+  candidateIds: string[],
+  extraClaims: PriorClaim[] = [],
+): BenchEpisode {
+  const byId = new Map([...session.priorClaims, ...extraClaims].map((c) => [c.id, c]));
   return {
     id: session.id,
     tags: session.tags,

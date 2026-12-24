@@ -1,0 +1,1866 @@
+[
+  {
+    "id": "prod-studio",
+    "tags": ["prod", "prod-assistant", "prod-min"],
+    "topic": "Home recording setup",
+    "chunks": [
+      { "text": "User: Hi! Can you help with some recording questions?", "signal": false },
+      { "text": "Assistant: Absolutely. What are you recording?", "signal": false },
+      {
+        "text": "User: How should I arrange a mic if I record audiobooks in my spare bedroom?",
+        "signal": true
+      },
+      { "text": "Assistant: 1. Try pointing the mic away from the window.", "signal": false },
+      {
+        "text": "Assistant: 2. Hang a duvet behind you. Heavy fabric can reduce reflections.",
+        "signal": false
+      },
+      { "text": "User: For my sessions I prefer standing up. Any placement tips?", "signal": true },
+      { "text": "Assistant: Try a boom arm or a tall floor stand.", "signal": false },
+      { "text": "User: I've decided to use a tall floor stand for narration.", "signal": true },
+      { "text": "Assistant: Excellent choice! Want a level check?", "signal": false },
+      { "text": "User: Yes. I use a Birch M2 mic. What should I watch for?", "signal": true },
+      { "text": "Assistant: 1. Speak a line at your normal level.", "signal": false },
+      { "text": "Assistant: 2. Repeat it louder and watch the peak meter.", "signal": false },
+      { "text": "Assistant: 3. Leave some headroom. A limiter is optional.", "signal": false },
+      {
+        "text": "User: Correction for my River audiobook master. Its sample rate is now 48 kHz instead of 44.1 kHz. Can you explain resampling?",
+        "signal": true
+      },
+      {
+        "text": "Assistant: Resampling changes the number of samples per second.",
+        "signal": false
+      },
+      { "text": "User: River's preview goes out in mono. Does that matter?", "signal": true },
+      {
+        "text": "Assistant: Mono describes the channel count. Think of it separately from sample rate.",
+        "signal": false
+      },
+      {
+        "text": "User: Also retract my earlier claim that Northlight sponsors River. I have no verified sponsor information.",
+        "signal": true
+      },
+      { "text": "Assistant: Understood.", "signal": false },
+      {
+        "text": "User: I want to narrate an entire novel without outsourcing any chapters. How do I build stamina?",
+        "signal": true
+      },
+      { "text": "Assistant: Try five minutes of reading and a short break.", "signal": false },
+      { "text": "Assistant: Then repeat and slowly increase the duration.", "signal": false },
+      {
+        "text": "User: My voice coach is Lee Park. Can you draft a question for Lee?",
+        "signal": true
+      },
+      { "text": "Assistant: \"How long should my first reading block be?\"", "signal": false },
+      { "text": "User: Thanks!", "signal": false },
+      { "text": "Assistant: You're welcome.", "signal": false },
+      { "text": "User: One more thing. I always save a raw take before editing.", "signal": true },
+      {
+        "text": "User: I prefer feedback as timestamped notes. How can I request that politely?",
+        "signal": true
+      }
+    ],
+    "priorClaims": [
+      {
+        "content": "The East Library's oral history archive is maintained by Lian.",
+        "id": "prod-studio-r10",
+        "kind": "fact",
+        "ageDays": 29
+      },
+      {
+        "content": "The Ridge master uses a sampling frequency of 44.1 kHz.",
+        "id": "prod-studio-r132",
+        "kind": "fact",
+        "ageDays": 99
+      },
+      {
+        "content": "The River audiobook has 12 chapters.",
+        "id": "prod-studio-r117",
+        "kind": "fact",
+        "ageDays": 178
+      },
+      {
+        "content": "The Amber reporting service does not enable guest uploads.",
+        "id": "prod-studio-r102",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "content": "Recruitment posters use the cooperative's round emblem.",
+        "id": "prod-studio-r87",
+        "kind": "fact",
+        "ageDays": 169
+      },
+      {
+        "content": "The shuttle loop stops at Pier House.",
+        "id": "prod-studio-r72",
+        "kind": "fact",
+        "ageDays": 81
+      },
+      {
+        "content": "The Elm residency provides shared studio space.",
+        "id": "prod-studio-r57",
+        "kind": "fact",
+        "ageDays": 160
+      },
+      {
+        "content": "The choir committee elected Lane as treasurer.",
+        "id": "prod-studio-r42",
+        "kind": "fact",
+        "ageDays": 72
+      },
+      {
+        "content": "The transport team records tolls in the route log.",
+        "id": "prod-studio-r27",
+        "kind": "fact",
+        "ageDays": 151
+      },
+      {
+        "content": "Volunteers at East Library wear green badges.",
+        "id": "prod-studio-r12",
+        "kind": "fact",
+        "ageDays": 63
+      },
+      {
+        "content": "Northlight distributes the Ridge audiobook preview.",
+        "id": "prod-studio-r119",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "content": "Tide monitoring reports processing lag once per minute.",
+        "id": "prod-studio-r104",
+        "kind": "fact",
+        "ageDays": 124
+      },
+      {
+        "content": "The Field Kit manual is printed in Porto.",
+        "id": "prod-studio-r89",
+        "kind": "fact",
+        "ageDays": 36
+      },
+      {
+        "content": "The waterfront office maintains the public tide display.",
+        "id": "prod-studio-r74",
+        "kind": "fact",
+        "ageDays": 115
+      },
+      {
+        "content": "Rose Studio bills recording time in half-hour increments.",
+        "id": "prod-studio-r59",
+        "kind": "fact",
+        "ageDays": 27
+      },
+      {
+        "content": "The Moon Suite score has 5 movements.",
+        "id": "prod-studio-r44",
+        "kind": "fact",
+        "ageDays": 106
+      },
+      {
+        "content": "The Pine print shop trims posters to A2.",
+        "id": "prod-studio-r29",
+        "kind": "fact",
+        "ageDays": 18
+      },
+      {
+        "content": "The mobile library does not accept cash.",
+        "id": "prod-studio-r14",
+        "kind": "fact",
+        "ageDays": 97
+      },
+      {
+        "content": "User edits the Ridge audiobook on Sundays.",
+        "id": "prod-studio-r121",
+        "kind": "fact",
+        "ageDays": 79
+      },
+      {
+        "content": "The billing team tracks refunds in Queuebook.",
+        "id": "prod-studio-r106",
+        "kind": "fact",
+        "ageDays": 158
+      },
+      {
+        "content": "Larch produces replacement hinges in Braga.",
+        "id": "prod-studio-r91",
+        "kind": "fact",
+        "ageDays": 70
+      },
+      {
+        "content": "The marina does not permit public parking overnight.",
+        "id": "prod-studio-r76",
+        "kind": "fact",
+        "ageDays": 149
+      },
+      {
+        "content": "The museum records visitor counts at noon.",
+        "id": "prod-studio-r61",
+        "kind": "fact",
+        "ageDays": 61
+      },
+      {
+        "content": "The youth orchestra rehearses on Saturdays.",
+        "id": "prod-studio-r46",
+        "kind": "fact",
+        "ageDays": 140
+      },
+      {
+        "content": "The Atlas index is typeset in two columns.",
+        "id": "prod-studio-r31",
+        "kind": "fact",
+        "ageDays": 52
+      },
+      {
+        "content": "Rafi edits the neighborhood newsletter.",
+        "id": "prod-studio-r16",
+        "kind": "fact",
+        "ageDays": 131
+      },
+      {
+        "id": "prod-studio-r1",
+        "kind": "fact",
+        "content": "The sampling frequency of the River audiobook master is 44.1 kHz.",
+        "ageDays": 63
+      },
+      {
+        "content": "User keeps two spare microphone cables.",
+        "id": "prod-studio-r123",
+        "kind": "fact",
+        "ageDays": 113
+      },
+      {
+        "content": "The platform group owns workspace provisioning.",
+        "id": "prod-studio-r108",
+        "kind": "fact",
+        "ageDays": 25
+      },
+      {
+        "content": "Finance archives supplier deposits in Ledger Lane.",
+        "id": "prod-studio-r93",
+        "kind": "fact",
+        "ageDays": 104
+      },
+      {
+        "content": "The regional travel pass excludes charter services.",
+        "id": "prod-studio-r78",
+        "kind": "fact",
+        "ageDays": 16
+      },
+      {
+        "content": "The museum does not permit flash photography.",
+        "id": "prod-studio-r63",
+        "kind": "fact",
+        "ageDays": 95
+      },
+      {
+        "content": "The music school uses the Violet portal for enrollment.",
+        "id": "prod-studio-r48",
+        "kind": "fact",
+        "ageDays": 174
+      },
+      {
+        "content": "The Atlas proof queue is separate from the calendar queue.",
+        "id": "prod-studio-r33",
+        "kind": "fact",
+        "ageDays": 86
+      },
+      {
+        "content": "The newsletter team keeps original photographs for 90 days.",
+        "id": "prod-studio-r18",
+        "kind": "fact",
+        "ageDays": 165
+      },
+      {
+        "id": "prod-studio-r3",
+        "kind": "fact",
+        "content": "River's preview file has a sampling frequency of 44.1 kHz.",
+        "ageDays": 61
+      },
+      {
+        "content": "User labels raw narration files by chapter number.",
+        "id": "prod-studio-r125",
+        "kind": "fact",
+        "ageDays": 147
+      },
+      {
+        "content": "The River audiobook preview is encoded at 16 bits.",
+        "id": "prod-studio-r110",
+        "kind": "fact",
+        "ageDays": 59
+      },
+      {
+        "content": "The freight desk does not book passenger tickets.",
+        "id": "prod-studio-r95",
+        "kind": "fact",
+        "ageDays": 138
+      },
+      {
+        "content": "The repair desk uses carbon copies for warranty work.",
+        "id": "prod-studio-r80",
+        "kind": "fact",
+        "ageDays": 50
+      },
+      {
+        "content": "Gallery staff check loan forms before moving artwork.",
+        "id": "prod-studio-r65",
+        "kind": "fact",
+        "ageDays": 129
+      },
+      {
+        "content": "The Glen archive accepts donations by appointment.",
+        "id": "prod-studio-r50",
+        "kind": "fact",
+        "ageDays": 41
+      },
+      {
+        "content": "The annual planner includes 4 pages of maps.",
+        "id": "prod-studio-r35",
+        "kind": "fact",
+        "ageDays": 120
+      },
+      {
+        "content": "West Depot does not accept loose batteries.",
+        "id": "prod-studio-r20",
+        "kind": "fact",
+        "ageDays": 32
+      },
+      {
+        "id": "prod-studio-r5",
+        "kind": "fact",
+        "content": "The River master is delivered as a WAV file.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "User's cohost uses a floor stand for interviews.",
+        "id": "prod-studio-r127",
+        "kind": "fact",
+        "ageDays": 14
+      },
+      {
+        "content": "The River audiobook cover is licensed from Vale.",
+        "id": "prod-studio-r112",
+        "kind": "fact",
+        "ageDays": 93
+      },
+      {
+        "content": "The supplier portal sends receipts in PDF format.",
+        "id": "prod-studio-r97",
+        "kind": "fact",
+        "ageDays": 172
+      },
+      {
+        "content": "The South workshop charges a deposit on tool loans.",
+        "id": "prod-studio-r82",
+        "kind": "fact",
+        "ageDays": 84
+      },
+      {
+        "content": "The exhibition archive stores images in TIFF format.",
+        "id": "prod-studio-r67",
+        "kind": "fact",
+        "ageDays": 163
+      },
+      {
+        "content": "The alumni register uses member numbers rather than names as keys.",
+        "id": "prod-studio-r52",
+        "kind": "fact",
+        "ageDays": 75
+      },
+      {
+        "content": "The binding team keeps one reference copy of each title.",
+        "id": "prod-studio-r37",
+        "kind": "fact",
+        "ageDays": 154
+      },
+      {
+        "content": "The Orchard inventory system exports monthly receipts on the first Monday.",
+        "id": "prod-studio-r22",
+        "kind": "fact",
+        "ageDays": 66
+      },
+      {
+        "id": "prod-studio-r7",
+        "kind": "fact",
+        "content": "The Cedar audiobook master uses 48 kHz.",
+        "ageDays": 57
+      },
+      {
+        "content": "Lee Park teaches the weekend diction class.",
+        "id": "prod-studio-r129",
+        "kind": "fact",
+        "ageDays": 48
+      },
+      {
+        "content": "The River audiobook credits list Reed Audio as publisher.",
+        "id": "prod-studio-r114",
+        "kind": "fact",
+        "ageDays": 127
+      },
+      {
+        "content": "The Cedar reporting service reads from a replica.",
+        "id": "prod-studio-r99",
+        "kind": "fact",
+        "ageDays": 39
+      },
+      {
+        "content": "Maple Desk exports the volunteer roster as a CSV file.",
+        "id": "prod-studio-r84",
+        "kind": "fact",
+        "ageDays": 118
+      },
+      {
+        "content": "The Bay district operates a bicycle lending station.",
+        "id": "prod-studio-r69",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "content": "The Elmore arts council issues permits for outdoor installations.",
+        "id": "prod-studio-r54",
+        "kind": "fact",
+        "ageDays": 109
+      },
+      {
+        "content": "Cedar choir members sign in at the side entrance.",
+        "id": "prod-studio-r39",
+        "kind": "fact",
+        "ageDays": 21
+      },
+      {
+        "content": "The Quality group runs a refresher course in September.",
+        "id": "prod-studio-r24",
+        "kind": "fact",
+        "ageDays": 100
+      },
+      {
+        "content": "The East Library returns desk opens at 9 on weekdays.",
+        "id": "prod-studio-r9",
+        "kind": "fact",
+        "ageDays": 12
+      },
+      {
+        "content": "User's audiobook backup drive has 4 TB of capacity.",
+        "id": "prod-studio-r131",
+        "kind": "fact",
+        "ageDays": 82
+      },
+      {
+        "content": "The River session backups use the original recording sample rate.",
+        "id": "prod-studio-r116",
+        "kind": "fact",
+        "ageDays": 161
+      },
+      {
+        "content": "The Amber reporting service caps exports at 10 files.",
+        "id": "prod-studio-r101",
+        "kind": "fact",
+        "ageDays": 73
+      },
+      {
+        "content": "Training requests go to the volunteer office.",
+        "id": "prod-studio-r86",
+        "kind": "fact",
+        "ageDays": 152
+      },
+      {
+        "content": "The visitor desk keeps lost keys for 60 days.",
+        "id": "prod-studio-r71",
+        "kind": "fact",
+        "ageDays": 64
+      },
+      {
+        "content": "The North Prize jury has 5 members.",
+        "id": "prod-studio-r56",
+        "kind": "fact",
+        "ageDays": 143
+      },
+      {
+        "content": "The Willow choir stores spare scores at the front desk.",
+        "id": "prod-studio-r41",
+        "kind": "fact",
+        "ageDays": 55
+      },
+      {
+        "content": "The returns desk refers claims above EUR 500 to Finance.",
+        "id": "prod-studio-r26",
+        "kind": "fact",
+        "ageDays": 134
+      },
+      {
+        "content": "East Library reserves its upstairs room for language groups on Mondays.",
+        "id": "prod-studio-r11",
+        "kind": "fact",
+        "ageDays": 46
+      },
+      {
+        "content": "Northlight sponsors the River print edition.",
+        "id": "prod-studio-r118",
+        "kind": "fact",
+        "ageDays": 28
+      },
+      {
+        "content": "The backup team checks file counts after each restore.",
+        "id": "prod-studio-r103",
+        "kind": "fact",
+        "ageDays": 107
+      },
+      {
+        "content": "Volunteer mileage is reimbursed monthly.",
+        "id": "prod-studio-r88",
+        "kind": "fact",
+        "ageDays": 19
+      },
+      {
+        "content": "The shuttle accepts transit cards.",
+        "id": "prod-studio-r73",
+        "kind": "fact",
+        "ageDays": 98
+      },
+      {
+        "content": "The artist exchange runs a winter workshop in Porto.",
+        "id": "prod-studio-r58",
+        "kind": "fact",
+        "ageDays": 177
+      },
+      {
+        "content": "The string ensemble uses a shared music stand inventory.",
+        "id": "prod-studio-r43",
+        "kind": "fact",
+        "ageDays": 89
+      },
+      {
+        "content": "Drivers must scan the vehicle tag before departure.",
+        "id": "prod-studio-r28",
+        "kind": "fact",
+        "ageDays": 168
+      },
+      {
+        "content": "The mobile library visits Park Row every other Friday.",
+        "id": "prod-studio-r13",
+        "kind": "fact",
+        "ageDays": 80
+      },
+      {
+        "content": "The River print edition is illustrated by Vale.",
+        "id": "prod-studio-r120",
+        "kind": "fact",
+        "ageDays": 62
+      },
+      {
+        "content": "The test environment uses a separate alert destination.",
+        "id": "prod-studio-r105",
+        "kind": "fact",
+        "ageDays": 141
+      },
+      {
+        "content": "The Field Kit packing list contains 8 items.",
+        "id": "prod-studio-r90",
+        "kind": "fact",
+        "ageDays": 53
+      },
+      {
+        "content": "The west pier has 3 boarding gates.",
+        "id": "prod-studio-r75",
+        "kind": "fact",
+        "ageDays": 132
+      },
+      {
+        "content": "The east gallery has a separate freight lift.",
+        "id": "prod-studio-r60",
+        "kind": "fact",
+        "ageDays": 44
+      },
+      {
+        "content": "The community orchestra does not charge for auditions.",
+        "id": "prod-studio-r45",
+        "kind": "fact",
+        "ageDays": 123
+      },
+      {
+        "content": "The Pine print shop uses recycled stock for envelopes.",
+        "id": "prod-studio-r30",
+        "kind": "fact",
+        "ageDays": 35
+      },
+      {
+        "content": "The Park Row reading group meets at the bakery.",
+        "id": "prod-studio-r15",
+        "kind": "fact",
+        "ageDays": 114
+      },
+      {
+        "content": "User records interviews with a Birch M1.",
+        "id": "prod-studio-r122",
+        "kind": "fact",
+        "ageDays": 96
+      },
+      {
+        "content": "The courier dashboard has a Spanish translation.",
+        "id": "prod-studio-r107",
+        "kind": "fact",
+        "ageDays": 175
+      },
+      {
+        "content": "Purchasing requires two quotes for orders over EUR 900.",
+        "id": "prod-studio-r92",
+        "kind": "fact",
+        "ageDays": 87
+      },
+      {
+        "content": "The sailing club has 12 training boats.",
+        "id": "prod-studio-r77",
+        "kind": "fact",
+        "ageDays": 166
+      },
+      {
+        "content": "The museum shop orders frames from Alder.",
+        "id": "prod-studio-r62",
+        "kind": "fact",
+        "ageDays": 78
+      },
+      {
+        "content": "The music school retains recital recordings for 2 years.",
+        "id": "prod-studio-r47",
+        "kind": "fact",
+        "ageDays": 157
+      },
+      {
+        "content": "The Atlas map legend uses icons rather than letters.",
+        "id": "prod-studio-r32",
+        "kind": "fact",
+        "ageDays": 69
+      },
+      {
+        "content": "The neighborhood newsletter has a circulation of 420.",
+        "id": "prod-studio-r17",
+        "kind": "fact",
+        "ageDays": 148
+      },
+      {
+        "id": "prod-studio-r2",
+        "kind": "fact",
+        "content": "Northlight sponsors the River audiobook.",
+        "ageDays": 62
+      },
+      {
+        "content": "User's home studio has a portable acoustic screen.",
+        "id": "prod-studio-r124",
+        "kind": "fact",
+        "ageDays": 130
+      },
+      {
+        "content": "The River audiobook master is encoded at 24 bits.",
+        "id": "prod-studio-r109",
+        "kind": "fact",
+        "ageDays": 42
+      },
+      {
+        "content": "The rail freight desk uses route code RF-7.",
+        "id": "prod-studio-r94",
+        "kind": "fact",
+        "ageDays": 121
+      },
+      {
+        "content": "The Linden cooperative publishes minutes every quarter.",
+        "id": "prod-studio-r79",
+        "kind": "fact",
+        "ageDays": 33
+      },
+      {
+        "content": "The north gallery uses natural light.",
+        "id": "prod-studio-r64",
+        "kind": "fact",
+        "ageDays": 112
+      },
+      {
+        "content": "The Glen alumni board has 7 voting seats.",
+        "id": "prod-studio-r49",
+        "kind": "fact",
+        "ageDays": 24
+      },
+      {
+        "content": "The annual planner uses a spiral binding.",
+        "id": "prod-studio-r34",
+        "kind": "fact",
+        "ageDays": 103
+      },
+      {
+        "content": "West Depot uses a separate register for damaged cartons.",
+        "id": "prod-studio-r19",
+        "kind": "fact",
+        "ageDays": 15
+      },
+      {
+        "id": "prod-studio-r4",
+        "kind": "fact",
+        "content": "Northlight sponsors the Ridge audiobook.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "User's interview recorder samples audio at 48 kHz.",
+        "id": "prod-studio-r126",
+        "kind": "fact",
+        "ageDays": 164
+      },
+      {
+        "content": "The River trailer uses a 44.1 kHz sample rate.",
+        "id": "prod-studio-r111",
+        "kind": "fact",
+        "ageDays": 76
+      },
+      {
+        "content": "Supplier onboarding includes a tax form check.",
+        "id": "prod-studio-r96",
+        "kind": "fact",
+        "ageDays": 155
+      },
+      {
+        "content": "The South workshop offers 5 repair stations.",
+        "id": "prod-studio-r81",
+        "kind": "fact",
+        "ageDays": 67
+      },
+      {
+        "content": "The exhibit team tracks shipments in Parcelbox.",
+        "id": "prod-studio-r66",
+        "kind": "fact",
+        "ageDays": 146
+      },
+      {
+        "content": "The Annex B reception desk closes at 17:00 UTC.",
+        "id": "prod-studio-r51",
+        "kind": "fact",
+        "ageDays": 58
+      },
+      {
+        "content": "Finch Press closes on public holidays.",
+        "id": "prod-studio-r36",
+        "kind": "fact",
+        "ageDays": 137
+      },
+      {
+        "content": "West Depot has 3 freight elevators.",
+        "id": "prod-studio-r21",
+        "kind": "fact",
+        "ageDays": 49
+      },
+      {
+        "id": "prod-studio-r6",
+        "kind": "fact",
+        "content": "River preview distribution is on hold until May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "content": "User's previous voice coach was Terry.",
+        "id": "prod-studio-r128",
+        "kind": "fact",
+        "ageDays": 31
+      },
+      {
+        "content": "The River sample chapter is narrated by Samir.",
+        "id": "prod-studio-r113",
+        "kind": "fact",
+        "ageDays": 110
+      },
+      {
+        "content": "The contracts team uses a shared signing account.",
+        "id": "prod-studio-r98",
+        "kind": "fact",
+        "ageDays": 22
+      },
+      {
+        "content": "The tool inventory has a separate category for donated equipment.",
+        "id": "prod-studio-r83",
+        "kind": "fact",
+        "ageDays": 101
+      },
+      {
+        "content": "Museum donors receive a printed annual report.",
+        "id": "prod-studio-r68",
+        "kind": "fact",
+        "ageDays": 13
+      },
+      {
+        "content": "The Elmore sculpture trail starts at the old market.",
+        "id": "prod-studio-r53",
+        "kind": "fact",
+        "ageDays": 92
+      },
+      {
+        "content": "Incoming artwork is checked for missing font files.",
+        "id": "prod-studio-r38",
+        "kind": "fact",
+        "ageDays": 171
+      },
+      {
+        "content": "Orchard staging uses synthetic pallet identifiers.",
+        "id": "prod-studio-r23",
+        "kind": "fact",
+        "ageDays": 83
+      },
+      {
+        "id": "prod-studio-r8",
+        "kind": "fact",
+        "content": "River's trailer is recorded in stereo.",
+        "ageDays": 56
+      },
+      {
+        "content": "The Birch M2 does not require a battery.",
+        "id": "prod-studio-r130",
+        "kind": "fact",
+        "ageDays": 65
+      },
+      {
+        "content": "The River master file is stored on volume R-7.",
+        "id": "prod-studio-r115",
+        "kind": "fact",
+        "ageDays": 144
+      },
+      {
+        "content": "The Cedar export worker retries once on connection loss.",
+        "id": "prod-studio-r100",
+        "kind": "fact",
+        "ageDays": 56
+      },
+      {
+        "content": "The safety committee reviews incidents on the first Tuesday of each month.",
+        "id": "prod-studio-r85",
+        "kind": "fact",
+        "ageDays": 135
+      },
+      {
+        "content": "The east pier has a covered waiting area.",
+        "id": "prod-studio-r70",
+        "kind": "fact",
+        "ageDays": 47
+      },
+      {
+        "content": "The North Prize accepts only one entry per artist.",
+        "id": "prod-studio-r55",
+        "kind": "fact",
+        "ageDays": 126
+      },
+      {
+        "content": "Moss Hall has 2 rehearsal rooms.",
+        "id": "prod-studio-r40",
+        "kind": "fact",
+        "ageDays": 38
+      },
+      {
+        "content": "The distribution office stores signed delivery slips in Finch.",
+        "id": "prod-studio-r25",
+        "kind": "fact",
+        "ageDays": 117
+      }
+    ],
+    "expected": {
+      "claims": [
+        { "content": "User records audiobooks in their spare bedroom.", "kind": "fact" },
+        { "content": "User prefers to stand during recording sessions.", "kind": "preference" },
+        { "content": "User chose a tall floor stand for narration.", "kind": "decision" },
+        { "content": "User uses a Birch M2 microphone.", "kind": "fact" },
+        { "content": "The River audiobook master now uses a 48 kHz sample rate.", "kind": "fact" },
+        { "content": "The River audiobook preview is distributed in mono.", "kind": "fact" },
+        {
+          "content": "User wants to narrate an entire novel without outsourcing any chapters.",
+          "kind": "goal"
+        },
+        { "content": "Lee Park is the user's voice coach.", "kind": "fact" },
+        { "content": "User saves a raw take before editing recordings.", "kind": "fact" },
+        { "content": "User prefers timestamped feedback notes.", "kind": "preference" }
+      ],
+      "entities": [
+        { "subject": "User", "predicate": "uses_microphone", "object": "Birch M2" },
+        { "subject": "User", "predicate": "coached_by", "object": "Lee Park" },
+        { "subject": "River audiobook master", "predicate": "has_sample_rate", "object": "48 kHz" }
+      ],
+      "mutations": [
+        { "targetClaimId": "prod-studio-r1", "action": "update" },
+        { "targetClaimId": "prod-studio-r2", "action": "delete" },
+        { "targetClaimId": "prod-studio-r3", "action": "noop" }
+      ]
+    }
+  },
+  {
+    "id": "prod-garden",
+    "tags": ["prod", "prod-assistant"],
+    "topic": "Balcony garden and seed exchange",
+    "chunks": [
+      { "text": "User: Hello there.", "signal": false },
+      { "text": "Assistant: Hi, how can I help?", "signal": false },
+      {
+        "text": "User: I garden on a north-facing balcony. Which herbs tolerate shade?",
+        "signal": true
+      },
+      { "text": "Assistant: Try mint or parsley in containers.", "signal": false },
+      { "text": "Assistant: 1. Use pots with drainage holes.", "signal": false },
+      { "text": "Assistant: 2. Start with a light mix.", "signal": false },
+      { "text": "User: I've decided on parsley for the window box.", "signal": true },
+      { "text": "Assistant: Great! You could add basil.", "signal": false },
+      { "text": "User: No extra suggestions, please. I prefer growing from seed.", "signal": true },
+      {
+        "text": "User: My balcony lease rules prohibit hanging baskets. What are my options?",
+        "signal": true
+      },
+      {
+        "text": "Assistant: Consider a tiered shelf or railing planters if permitted.",
+        "signal": false
+      },
+      {
+        "text": "User: Can you design labels for the seed exchange I run at East Library?",
+        "signal": true
+      },
+      { "text": "Assistant: Here's a sample. Variety / Year / Donor.", "signal": false },
+      {
+        "text": "User: I'll adopt that exact label format for the exchange, variety, year and donor in that order.",
+        "signal": true
+      },
+      { "text": "Assistant: You might use a barcode too.", "signal": false },
+      { "text": "User: How do barcodes work?", "signal": false },
+      { "text": "Assistant: They encode data with contrasting lines or squares.", "signal": false },
+      { "text": "Assistant: A reader converts those patterns into characters.", "signal": false },
+      {
+        "text": "User: I'd like to double the number of exchange members. Any outreach tips?",
+        "signal": true
+      },
+      { "text": "Assistant: Invite a nearby school to join.", "signal": false },
+      { "text": "User: I prefer printed flyers over social posts for outreach.", "signal": true },
+      { "text": "Assistant: You could hang them by the entrance.", "signal": false },
+      {
+        "text": "User: Our exchange meets on the second Sunday of every month. Can you suggest a slogan?",
+        "signal": true
+      },
+      { "text": "Assistant: \"Seeds for every season!\"", "signal": false },
+      { "text": "User: Thanks, that's all.", "signal": false },
+      { "text": "Assistant: Happy growing!", "signal": false }
+    ],
+    "priorClaims": [],
+    "expected": {
+      "claims": [
+        { "content": "User gardens on a north-facing balcony.", "kind": "fact" },
+        { "content": "User chose parsley for the window box.", "kind": "decision" },
+        { "content": "User prefers to grow plants from seed.", "kind": "preference" },
+        { "content": "User's lease prohibits hanging baskets on the balcony.", "kind": "fact" },
+        { "content": "User runs a seed exchange at East Library.", "kind": "fact" },
+        {
+          "content": "User adopted the exchange label format of variety, year and donor in that order.",
+          "kind": "decision"
+        },
+        { "content": "User wants to double membership of the seed exchange.", "kind": "goal" },
+        {
+          "content": "User prefers printed flyers to social posts for outreach.",
+          "kind": "preference"
+        },
+        {
+          "content": "The seed exchange meets on the second Sunday of every month.",
+          "kind": "fact"
+        }
+      ],
+      "entities": [
+        { "subject": "User", "predicate": "runs", "object": "East Library seed exchange" },
+        {
+          "subject": "East Library seed exchange",
+          "predicate": "meets_on",
+          "object": "second Sunday of each month"
+        }
+      ],
+      "mutations": []
+    }
+  },
+  {
+    "id": "prod-distance",
+    "tags": ["prod", "prod-assistant"],
+    "topic": "Distance training and travel",
+    "chunks": [
+      { "text": "User: Got a minute?", "signal": false },
+      { "text": "Assistant: Sure.", "signal": false },
+      {
+        "text": "User: How should I pace a half marathon if my best time is 1 hour 52 minutes?",
+        "signal": true
+      },
+      { "text": "Assistant: Start conservatively and watch your splits.", "signal": false },
+      { "text": "Assistant: 1. Begin a little below target pace.", "signal": false },
+      { "text": "Assistant: 2. Reassess at halfway.", "signal": false },
+      {
+        "text": "User: I'm aiming to finish a half marathon in under 1 hour 45 minutes.",
+        "signal": true
+      },
+      {
+        "text": "User: My running schedule is now exactly 4 days a week, replacing exactly 3. Can you adapt the plan?",
+        "signal": true
+      },
+      {
+        "text": "Assistant: Consider a track session on Tuesday and hills on Thursday.",
+        "signal": false
+      },
+      {
+        "text": "Assistant: Add a long run on Saturday and a recovery jog on Sunday.",
+        "signal": false
+      },
+      {
+        "text": "User: I'll make Sunday my regular recovery jog. That's the only part I'm adopting.",
+        "signal": true
+      },
+      { "text": "Assistant: Sounds good.", "signal": false },
+      {
+        "text": "User: My coach Pat sets the distances. How can I share the schedule?",
+        "signal": true
+      },
+      { "text": "Assistant: A shared calendar or a text file might work.", "signal": false },
+      { "text": "User: I prefer plain text for training plans.", "signal": true },
+      { "text": "Assistant: Try a weekly template.", "signal": false },
+      {
+        "text": "Assistant: Monday — rest. Tuesday — intervals. Wednesday — rest.",
+        "signal": false
+      },
+      {
+        "text": "User: My running club is Harbor Striders. Could you draft a club message?",
+        "signal": true
+      },
+      { "text": "Assistant: \"Hi everyone, who's available to run?\"", "signal": false },
+      { "text": "User: I always log my runs in Trailbook. Does it export CSV?", "signal": true },
+      { "text": "Assistant: Check the export settings.", "signal": false },
+      {
+        "text": "User: I'm registered for the Bay Half on June 14, 2026 from 07:00 to 11:00 UTC. Help me plan travel.",
+        "signal": true
+      },
+      { "text": "Assistant: Consider a train or carpool.", "signal": false },
+      {
+        "text": "User: I've decided to take the train to the Bay Half on June 14, 2026. I'll be there by the 07:00 UTC start.",
+        "signal": true
+      },
+      { "text": "Assistant: Great.", "signal": false },
+      { "text": "User: Could you rephrase that message?", "signal": false },
+      { "text": "Assistant: \"Anyone else heading to the race?\"", "signal": false }
+    ],
+    "priorClaims": [
+      {
+        "content": "East Library reserves its upstairs room for language groups on Mondays.",
+        "id": "prod-distance-r10",
+        "kind": "fact",
+        "ageDays": 46
+      },
+      {
+        "content": "User keeps a paper log of swimming distances.",
+        "id": "prod-distance-r117",
+        "kind": "fact",
+        "ageDays": 28
+      },
+      {
+        "content": "The backup team checks file counts after each restore.",
+        "id": "prod-distance-r102",
+        "kind": "fact",
+        "ageDays": 107
+      },
+      {
+        "content": "Volunteer mileage is reimbursed monthly.",
+        "id": "prod-distance-r87",
+        "kind": "fact",
+        "ageDays": 19
+      },
+      {
+        "content": "The shuttle accepts transit cards.",
+        "id": "prod-distance-r72",
+        "kind": "fact",
+        "ageDays": 98
+      },
+      {
+        "content": "The artist exchange runs a winter workshop in Porto.",
+        "id": "prod-distance-r57",
+        "kind": "fact",
+        "ageDays": 177
+      },
+      {
+        "content": "The string ensemble uses a shared music stand inventory.",
+        "id": "prod-distance-r42",
+        "kind": "fact",
+        "ageDays": 89
+      },
+      {
+        "content": "Drivers must scan the vehicle tag before departure.",
+        "id": "prod-distance-r27",
+        "kind": "fact",
+        "ageDays": 168
+      },
+      {
+        "content": "The mobile library visits Park Row every other Friday.",
+        "id": "prod-distance-r12",
+        "kind": "fact",
+        "ageDays": 80
+      },
+      {
+        "content": "User runs the riverside route in winter.",
+        "id": "prod-distance-r119",
+        "kind": "fact",
+        "ageDays": 62
+      },
+      {
+        "content": "The test environment uses a separate alert destination.",
+        "id": "prod-distance-r104",
+        "kind": "fact",
+        "ageDays": 141
+      },
+      {
+        "content": "The Field Kit packing list contains 8 items.",
+        "id": "prod-distance-r89",
+        "kind": "fact",
+        "ageDays": 53
+      },
+      {
+        "content": "The west pier has 3 boarding gates.",
+        "id": "prod-distance-r74",
+        "kind": "fact",
+        "ageDays": 132
+      },
+      {
+        "content": "The east gallery has a separate freight lift.",
+        "id": "prod-distance-r59",
+        "kind": "fact",
+        "ageDays": 44
+      },
+      {
+        "content": "The community orchestra does not charge for auditions.",
+        "id": "prod-distance-r44",
+        "kind": "fact",
+        "ageDays": 123
+      },
+      {
+        "content": "The Pine print shop uses recycled stock for envelopes.",
+        "id": "prod-distance-r29",
+        "kind": "fact",
+        "ageDays": 35
+      },
+      {
+        "content": "The Park Row reading group meets at the bakery.",
+        "id": "prod-distance-r14",
+        "kind": "fact",
+        "ageDays": 114
+      },
+      {
+        "content": "User's best 10 km time is 49 minutes.",
+        "id": "prod-distance-r121",
+        "kind": "fact",
+        "ageDays": 96
+      },
+      {
+        "content": "The courier dashboard has a Spanish translation.",
+        "id": "prod-distance-r106",
+        "kind": "fact",
+        "ageDays": 175
+      },
+      {
+        "content": "Purchasing requires two quotes for orders over EUR 900.",
+        "id": "prod-distance-r91",
+        "kind": "fact",
+        "ageDays": 87
+      },
+      {
+        "content": "The sailing club has 12 training boats.",
+        "id": "prod-distance-r76",
+        "kind": "fact",
+        "ageDays": 166
+      },
+      {
+        "content": "The museum shop orders frames from Alder.",
+        "id": "prod-distance-r61",
+        "kind": "fact",
+        "ageDays": 78
+      },
+      {
+        "content": "The music school retains recital recordings for 2 years.",
+        "id": "prod-distance-r46",
+        "kind": "fact",
+        "ageDays": 157
+      },
+      {
+        "content": "The Atlas map legend uses icons rather than letters.",
+        "id": "prod-distance-r31",
+        "kind": "fact",
+        "ageDays": 69
+      },
+      {
+        "content": "The neighborhood newsletter has a circulation of 420.",
+        "id": "prod-distance-r16",
+        "kind": "fact",
+        "ageDays": 148
+      },
+      {
+        "id": "prod-distance-r1",
+        "kind": "fact",
+        "content": "User runs exactly 3 days per week.",
+        "ageDays": 63
+      },
+      {
+        "content": "The Bay Half event organizer is Nora.",
+        "id": "prod-distance-r123",
+        "kind": "fact",
+        "ageDays": 130
+      },
+      {
+        "content": "User runs hill repeats on Fridays.",
+        "id": "prod-distance-r108",
+        "kind": "fact",
+        "ageDays": 42
+      },
+      {
+        "content": "The rail freight desk uses route code RF-7.",
+        "id": "prod-distance-r93",
+        "kind": "fact",
+        "ageDays": 121
+      },
+      {
+        "content": "The Linden cooperative publishes minutes every quarter.",
+        "id": "prod-distance-r78",
+        "kind": "fact",
+        "ageDays": 33
+      },
+      {
+        "content": "The north gallery uses natural light.",
+        "id": "prod-distance-r63",
+        "kind": "fact",
+        "ageDays": 112
+      },
+      {
+        "content": "The Glen alumni board has 7 voting seats.",
+        "id": "prod-distance-r48",
+        "kind": "fact",
+        "ageDays": 24
+      },
+      {
+        "content": "The annual planner uses a spiral binding.",
+        "id": "prod-distance-r33",
+        "kind": "fact",
+        "ageDays": 103
+      },
+      {
+        "content": "West Depot uses a separate register for damaged cartons.",
+        "id": "prod-distance-r18",
+        "kind": "fact",
+        "ageDays": 15
+      },
+      {
+        "id": "prod-distance-r3",
+        "kind": "fact",
+        "content": "Pat runs exactly 3 days per week.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "The Bay Half course has 3 water stations.",
+        "id": "prod-distance-r125",
+        "kind": "fact",
+        "ageDays": 164
+      },
+      {
+        "content": "User's interval sessions are measured in minutes.",
+        "id": "prod-distance-r110",
+        "kind": "fact",
+        "ageDays": 76
+      },
+      {
+        "content": "Supplier onboarding includes a tax form check.",
+        "id": "prod-distance-r95",
+        "kind": "fact",
+        "ageDays": 155
+      },
+      {
+        "content": "The South workshop offers 5 repair stations.",
+        "id": "prod-distance-r80",
+        "kind": "fact",
+        "ageDays": 67
+      },
+      {
+        "content": "The exhibit team tracks shipments in Parcelbox.",
+        "id": "prod-distance-r65",
+        "kind": "fact",
+        "ageDays": 146
+      },
+      {
+        "content": "The Annex B reception desk closes at 17:00 UTC.",
+        "id": "prod-distance-r50",
+        "kind": "fact",
+        "ageDays": 58
+      },
+      {
+        "content": "Finch Press closes on public holidays.",
+        "id": "prod-distance-r35",
+        "kind": "fact",
+        "ageDays": 137
+      },
+      {
+        "content": "West Depot has 3 freight elevators.",
+        "id": "prod-distance-r20",
+        "kind": "fact",
+        "ageDays": 49
+      },
+      {
+        "id": "prod-distance-r5",
+        "kind": "fact",
+        "content": "The Bay Half registration desk is closed through May 31, 2026 at 18:00 UTC.",
+        "ageDays": 9,
+        "forgetAfter": "2026-05-31T18:00:00Z"
+      },
+      {
+        "content": "Pat sets exercise durations for the walking group.",
+        "id": "prod-distance-r127",
+        "kind": "fact",
+        "ageDays": 31
+      },
+      {
+        "content": "User trains with a running partner named Cal.",
+        "id": "prod-distance-r112",
+        "kind": "fact",
+        "ageDays": 110
+      },
+      {
+        "content": "The contracts team uses a shared signing account.",
+        "id": "prod-distance-r97",
+        "kind": "fact",
+        "ageDays": 22
+      },
+      {
+        "content": "The tool inventory has a separate category for donated equipment.",
+        "id": "prod-distance-r82",
+        "kind": "fact",
+        "ageDays": 101
+      },
+      {
+        "content": "Museum donors receive a printed annual report.",
+        "id": "prod-distance-r67",
+        "kind": "fact",
+        "ageDays": 13
+      },
+      {
+        "content": "The Elmore sculpture trail starts at the old market.",
+        "id": "prod-distance-r52",
+        "kind": "fact",
+        "ageDays": 92
+      },
+      {
+        "content": "Incoming artwork is checked for missing font files.",
+        "id": "prod-distance-r37",
+        "kind": "fact",
+        "ageDays": 171
+      },
+      {
+        "content": "Orchard staging uses synthetic pallet identifiers.",
+        "id": "prod-distance-r22",
+        "kind": "fact",
+        "ageDays": 83
+      },
+      {
+        "id": "prod-distance-r7",
+        "kind": "fact",
+        "content": "User's previous coach was Dana.",
+        "ageDays": 57
+      },
+      {
+        "content": "User's previous club was Stone Runners.",
+        "id": "prod-distance-r129",
+        "kind": "fact",
+        "ageDays": 65
+      },
+      {
+        "content": "Harbor Striders offers 4 group runs each week.",
+        "id": "prod-distance-r114",
+        "kind": "fact",
+        "ageDays": 144
+      },
+      {
+        "content": "The Cedar export worker retries once on connection loss.",
+        "id": "prod-distance-r99",
+        "kind": "fact",
+        "ageDays": 56
+      },
+      {
+        "content": "The safety committee reviews incidents on the first Tuesday of each month.",
+        "id": "prod-distance-r84",
+        "kind": "fact",
+        "ageDays": 135
+      },
+      {
+        "content": "The east pier has a covered waiting area.",
+        "id": "prod-distance-r69",
+        "kind": "fact",
+        "ageDays": 47
+      },
+      {
+        "content": "The North Prize accepts only one entry per artist.",
+        "id": "prod-distance-r54",
+        "kind": "fact",
+        "ageDays": 126
+      },
+      {
+        "content": "Moss Hall has 2 rehearsal rooms.",
+        "id": "prod-distance-r39",
+        "kind": "fact",
+        "ageDays": 38
+      },
+      {
+        "content": "The distribution office stores signed delivery slips in Finch.",
+        "id": "prod-distance-r24",
+        "kind": "fact",
+        "ageDays": 117
+      },
+      {
+        "content": "The East Library's oral history archive is maintained by Lian.",
+        "id": "prod-distance-r9",
+        "kind": "fact",
+        "ageDays": 29
+      },
+      {
+        "content": "User wears a GPS watch on training runs.",
+        "id": "prod-distance-r131",
+        "kind": "fact",
+        "ageDays": 99
+      },
+      {
+        "content": "User does not run on Mondays.",
+        "id": "prod-distance-r116",
+        "kind": "fact",
+        "ageDays": 178
+      },
+      {
+        "content": "The Amber reporting service does not enable guest uploads.",
+        "id": "prod-distance-r101",
+        "kind": "fact",
+        "ageDays": 90
+      },
+      {
+        "content": "Recruitment posters use the cooperative's round emblem.",
+        "id": "prod-distance-r86",
+        "kind": "fact",
+        "ageDays": 169
+      },
+      {
+        "content": "The shuttle loop stops at Pier House.",
+        "id": "prod-distance-r71",
+        "kind": "fact",
+        "ageDays": 81
+      },
+      {
+        "content": "The Elm residency provides shared studio space.",
+        "id": "prod-distance-r56",
+        "kind": "fact",
+        "ageDays": 160
+      },
+      {
+        "content": "The choir committee elected Lane as treasurer.",
+        "id": "prod-distance-r41",
+        "kind": "fact",
+        "ageDays": 72
+      },
+      {
+        "content": "The transport team records tolls in the route log.",
+        "id": "prod-distance-r26",
+        "kind": "fact",
+        "ageDays": 151
+      },
+      {
+        "content": "Volunteers at East Library wear green badges.",
+        "id": "prod-distance-r11",
+        "kind": "fact",
+        "ageDays": 63
+      },
+      {
+        "content": "User's cycling log is in Trailbook.",
+        "id": "prod-distance-r118",
+        "kind": "fact",
+        "ageDays": 45
+      },
+      {
+        "content": "Tide monitoring reports processing lag once per minute.",
+        "id": "prod-distance-r103",
+        "kind": "fact",
+        "ageDays": 124
+      },
+      {
+        "content": "The Field Kit manual is printed in Porto.",
+        "id": "prod-distance-r88",
+        "kind": "fact",
+        "ageDays": 36
+      },
+      {
+        "content": "The waterfront office maintains the public tide display.",
+        "id": "prod-distance-r73",
+        "kind": "fact",
+        "ageDays": 115
+      },
+      {
+        "content": "Rose Studio bills recording time in half-hour increments.",
+        "id": "prod-distance-r58",
+        "kind": "fact",
+        "ageDays": 27
+      },
+      {
+        "content": "The Moon Suite score has 5 movements.",
+        "id": "prod-distance-r43",
+        "kind": "fact",
+        "ageDays": 106
+      },
+      {
+        "content": "The Pine print shop trims posters to A2.",
+        "id": "prod-distance-r28",
+        "kind": "fact",
+        "ageDays": 18
+      },
+      {
+        "content": "The mobile library does not accept cash.",
+        "id": "prod-distance-r13",
+        "kind": "fact",
+        "ageDays": 97
+      },
+      {
+        "content": "User completed the Ridge Half in 2025.",
+        "id": "prod-distance-r120",
+        "kind": "fact",
+        "ageDays": 79
+      },
+      {
+        "content": "The billing team tracks refunds in Queuebook.",
+        "id": "prod-distance-r105",
+        "kind": "fact",
+        "ageDays": 158
+      },
+      {
+        "content": "Larch produces replacement hinges in Braga.",
+        "id": "prod-distance-r90",
+        "kind": "fact",
+        "ageDays": 70
+      },
+      {
+        "content": "The marina does not permit public parking overnight.",
+        "id": "prod-distance-r75",
+        "kind": "fact",
+        "ageDays": 149
+      },
+      {
+        "content": "The museum records visitor counts at noon.",
+        "id": "prod-distance-r60",
+        "kind": "fact",
+        "ageDays": 61
+      },
+      {
+        "content": "The youth orchestra rehearses on Saturdays.",
+        "id": "prod-distance-r45",
+        "kind": "fact",
+        "ageDays": 140
+      },
+      {
+        "content": "The Atlas index is typeset in two columns.",
+        "id": "prod-distance-r30",
+        "kind": "fact",
+        "ageDays": 52
+      },
+      {
+        "content": "Rafi edits the neighborhood newsletter.",
+        "id": "prod-distance-r15",
+        "kind": "fact",
+        "ageDays": 131
+      },
+      {
+        "content": "The Bay Half starts on Wharf Road.",
+        "id": "prod-distance-r122",
+        "kind": "fact",
+        "ageDays": 113
+      },
+      {
+        "content": "The platform group owns workspace provisioning.",
+        "id": "prod-distance-r107",
+        "kind": "fact",
+        "ageDays": 25
+      },
+      {
+        "content": "Finance archives supplier deposits in Ledger Lane.",
+        "id": "prod-distance-r92",
+        "kind": "fact",
+        "ageDays": 104
+      },
+      {
+        "content": "The regional travel pass excludes charter services.",
+        "id": "prod-distance-r77",
+        "kind": "fact",
+        "ageDays": 16
+      },
+      {
+        "content": "The museum does not permit flash photography.",
+        "id": "prod-distance-r62",
+        "kind": "fact",
+        "ageDays": 95
+      },
+      {
+        "content": "The music school uses the Violet portal for enrollment.",
+        "id": "prod-distance-r47",
+        "kind": "fact",
+        "ageDays": 174
+      },
+      {
+        "content": "The Atlas proof queue is separate from the calendar queue.",
+        "id": "prod-distance-r32",
+        "kind": "fact",
+        "ageDays": 86
+      },
+      {
+        "content": "The newsletter team keeps original photographs for 90 days.",
+        "id": "prod-distance-r17",
+        "kind": "fact",
+        "ageDays": 165
+      },
+      {
+        "id": "prod-distance-r2",
+        "kind": "fact",
+        "content": "User swims exactly 3 days per week.",
+        "ageDays": 62
+      },
+      {
+        "content": "The Bay Half bib collection desk is at Union Hall.",
+        "id": "prod-distance-r124",
+        "kind": "fact",
+        "ageDays": 147
+      },
+      {
+        "content": "User's swimming coach is Finn.",
+        "id": "prod-distance-r109",
+        "kind": "fact",
+        "ageDays": 59
+      },
+      {
+        "content": "The freight desk does not book passenger tickets.",
+        "id": "prod-distance-r94",
+        "kind": "fact",
+        "ageDays": 138
+      },
+      {
+        "content": "The repair desk uses carbon copies for warranty work.",
+        "id": "prod-distance-r79",
+        "kind": "fact",
+        "ageDays": 50
+      },
+      {
+        "content": "Gallery staff check loan forms before moving artwork.",
+        "id": "prod-distance-r64",
+        "kind": "fact",
+        "ageDays": 129
+      },
+      {
+        "content": "The Glen archive accepts donations by appointment.",
+        "id": "prod-distance-r49",
+        "kind": "fact",
+        "ageDays": 41
+      },
+      {
+        "content": "The annual planner includes 4 pages of maps.",
+        "id": "prod-distance-r34",
+        "kind": "fact",
+        "ageDays": 120
+      },
+      {
+        "content": "West Depot does not accept loose batteries.",
+        "id": "prod-distance-r19",
+        "kind": "fact",
+        "ageDays": 32
+      },
+      {
+        "id": "prod-distance-r4",
+        "kind": "fact",
+        "content": "User runs with Harbor Striders on Fridays.",
+        "ageDays": 1,
+        "sameSource": true
+      },
+      {
+        "content": "User's brother volunteers at the Bay Half.",
+        "id": "prod-distance-r126",
+        "kind": "fact",
+        "ageDays": 14
+      },
+      {
+        "content": "User's weekly cycling schedule spans exactly 3 days.",
+        "id": "prod-distance-r111",
+        "kind": "fact",
+        "ageDays": 93
+      },
+      {
+        "content": "The supplier portal sends receipts in PDF format.",
+        "id": "prod-distance-r96",
+        "kind": "fact",
+        "ageDays": 172
+      },
+      {
+        "content": "The South workshop charges a deposit on tool loans.",
+        "id": "prod-distance-r81",
+        "kind": "fact",
+        "ageDays": 84
+      },
+      {
+        "content": "The exhibition archive stores images in TIFF format.",
+        "id": "prod-distance-r66",
+        "kind": "fact",
+        "ageDays": 163
+      },
+      {
+        "content": "The alumni register uses member numbers rather than names as keys.",
+        "id": "prod-distance-r51",
+        "kind": "fact",
+        "ageDays": 75
+      },
+      {
+        "content": "The binding team keeps one reference copy of each title.",
+        "id": "prod-distance-r36",
+        "kind": "fact",
+        "ageDays": 154
+      },
+      {
+        "content": "The Orchard inventory system exports monthly receipts on the first Monday.",
+        "id": "prod-distance-r21",
+        "kind": "fact",
+        "ageDays": 66
+      },
+      {
+        "id": "prod-distance-r6",
+        "kind": "fact",
+        "content": "User's sibling trains for races 4 days a week.",
+        "ageDays": 58
+      },
+      {
+        "content": "User follows a 4-week running training cycle.",
+        "id": "prod-distance-r128",
+        "kind": "fact",
+        "ageDays": 48
+      },
+      {
+        "content": "Cal runs exactly 3 days per week.",
+        "id": "prod-distance-r113",
+        "kind": "fact",
+        "ageDays": 127
+      },
+      {
+        "content": "The Cedar reporting service reads from a replica.",
+        "id": "prod-distance-r98",
+        "kind": "fact",
+        "ageDays": 39
+      },
+      {
+        "content": "Maple Desk exports the volunteer roster as a CSV file.",
+        "id": "prod-distance-r83",
+        "kind": "fact",
+        "ageDays": 118
+      },
+      {
+        "content": "The Bay district operates a bicycle lending station.",
+        "id": "prod-distance-r68",
+        "kind": "fact",
+        "ageDays": 30
+      },
+      {
+        "content": "The Elmore arts council issues permits for outdoor installations.",
+        "id": "prod-distance-r53",
+        "kind": "fact",
+        "ageDays": 109
+      },
+      {
+        "content": "Cedar choir members sign in at the side entrance.",
+        "id": "prod-distance-r38",
+        "kind": "fact",
+        "ageDays": 21
+      },
+      {
+        "content": "The Quality group runs a refresher course in September.",
+        "id": "prod-distance-r23",
+        "kind": "fact",
+        "ageDays": 100
+      },
+      {
+        "content": "The East Library returns desk opens at 9 on weekdays.",
+        "id": "prod-distance-r8",
+        "kind": "fact",
+        "ageDays": 12
+      },
+      {
+        "content": "The running club has 3 certified coaches.",
+        "id": "prod-distance-r130",
+        "kind": "fact",
+        "ageDays": 82
+      },
+      {
+        "content": "The Harbor Striders junior group meets 3 times weekly.",
+        "id": "prod-distance-r115",
+        "kind": "fact",
+        "ageDays": 161
+      },
+      {
+        "content": "The Amber reporting service caps exports at 10 files.",
+        "id": "prod-distance-r100",
+        "kind": "fact",
+        "ageDays": 73
+      },
+      {
+        "content": "Training requests go to the volunteer office.",
+        "id": "prod-distance-r85",
+        "kind": "fact",
+        "ageDays": 152
+      },
+      {
+        "content": "The visitor desk keeps lost keys for 60 days.",
+        "id": "prod-distance-r70",
+        "kind": "fact",
+        "ageDays": 64
+      },
+      {
+        "content": "The North Prize jury has 5 members.",
+        "id": "prod-distance-r55",
+        "kind": "fact",
+        "ageDays": 143
+      },
+      {
+        "content": "The Willow choir stores spare scores at the front desk.",
+        "id": "prod-distance-r40",
+        "kind": "fact",
+        "ageDays": 55
+      },
+      {
+        "content": "The returns desk refers claims above EUR 500 to Finance.",
+        "id": "prod-distance-r25",
+        "kind": "fact",
+        "ageDays": 134
+      }
+    ],
+    "expected": {
+      "claims": [
+        { "content": "User's half marathon personal best is 1 hour 52 minutes.", "kind": "fact" },
+        {
+          "content": "User aims to finish a half marathon in under 1 hour 45 minutes.",
+          "kind": "goal"
+        },
+        { "content": "User now runs exactly 4 days per week.", "kind": "fact" },
+        { "content": "User adopted Sunday as the regular recovery jog day.", "kind": "decision" },
+        { "content": "Coach Pat sets the user's running distances.", "kind": "fact" },
+        { "content": "User prefers plain text training plans.", "kind": "preference" },
+        { "content": "User belongs to Harbor Striders.", "kind": "fact" },
+        { "content": "User logs every run in Trailbook.", "kind": "fact" },
+        {
+          "content": "User is registered for the Bay Half on June 14, 2026 from 07:00 to 11:00 UTC.",
+          "kind": "fact",
+          "temporary": true
+        },
+        {
+          "content": "User chose the train to reach the Bay Half by 07:00 UTC on June 14, 2026.",
+          "kind": "decision",
+          "temporary": true
+        }
+      ],
+      "entities": [
+        { "subject": "User", "predicate": "member_of", "object": "Harbor Striders" },
+        { "subject": "User", "predicate": "uses_running_log", "object": "Trailbook" },
+        { "subject": "User", "predicate": "coached_by", "object": "Pat" }
+      ],
+      "mutations": [
+        { "targetClaimId": "prod-distance-r1", "action": "update" },
+        { "targetClaimId": "prod-distance-r2", "action": "noop" }
+      ]
+    }
+  }
+]

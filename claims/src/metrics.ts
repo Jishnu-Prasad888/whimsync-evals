@@ -173,17 +173,23 @@ export function scoreEntities(predicted: ExpectedEntity[], expected: ExpectedEnt
   return prf(tp, predicted.length, expected.length);
 }
 
-/** A candidate with no proposed mutation is treated as `noop`. */
+/** A candidate with no proposed mutation is treated as `noop`; repeated target attempts are wrong. */
 export function scoreMutations(
   predicted: CognitiveExtractionResult["mutations"],
   expected: ExpectedMutation[],
 ): { accuracy: number | null; confusion: Record<string, number> } {
   const confusion: Record<string, number> = {};
   if (!expected.length) return { accuracy: null, confusion };
-  const byTarget = new Map(predicted.map((m) => [m.targetClaimId, m.action]));
+  const byTarget = new Map<string, MutationAction[]>();
+  for (const m of predicted) {
+    const actions = byTarget.get(m.targetClaimId) ?? [];
+    actions.push(m.action);
+    byTarget.set(m.targetClaimId, actions);
+  }
   let correct = 0;
   for (const exp of expected) {
-    const got = byTarget.get(exp.targetClaimId) ?? "noop";
+    const actions = byTarget.get(exp.targetClaimId) ?? [];
+    const got = actions.length === 0 ? "noop" : actions.length === 1 ? actions[0]! : "repeated";
     const key = `${exp.action}->${got}`;
     confusion[key] = (confusion[key] ?? 0) + 1;
     if (got === exp.action) correct++;

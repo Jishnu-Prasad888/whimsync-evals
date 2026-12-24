@@ -204,6 +204,26 @@ export const DREAM_CATALOG: MetricSpec[] = [
     [
       ["llm_calls_per_session", "LLM calls / session", "Consolidation calls"],
       ["filter_calls_per_session", "Filter calls / session", "Jev or LLM filter requests"],
+      [
+        "unexpected_mutations_per_session",
+        "Unexpected mutations / session",
+        "Pre-existing prior claims updated/deleted without an expected mutation",
+      ],
+      [
+        "repeated_mutation_targets_per_session",
+        "Repeated mutation targets / session",
+        "Targets mutated more than once across the session",
+      ],
+      [
+        "invalid_mutation_refs_per_session",
+        "Invalid mutation refs / session",
+        "Mutations with missing/non-candidate targets or invalid replacement references",
+      ],
+      [
+        "retrieval_target_mean_rank",
+        "Retrieval target rank",
+        "Mean best 1-based candidate rank of expected mutation targets",
+      ],
       ["input_tokens_per_session", "Input tokens / session", "Filter + consolidation input tokens"],
       [
         "output_tokens_per_session",
@@ -224,6 +244,15 @@ export const DREAM_CATALOG: MetricSpec[] = [
       description,
     }),
   ),
+  {
+    key: "intra_session_mutations_per_session",
+    label: "Intra-session mutations / session",
+    better: "none",
+    unit: "count",
+    tolerance: "relative",
+    summary: true,
+    description: "Mutations targeting claims committed earlier in the same session",
+  },
   {
     key: "cost_usd_per_1k_sessions",
     label: "Cost / 1k sessions (USD)",
@@ -296,6 +325,21 @@ export function summarizeDreamRun(
     filter_error_rate: pick((x) => (x.filterCalls ? x.filterErrors / x.filterCalls : null)),
     llm_calls_per_session: pick((x) => x.llmCalls),
     filter_calls_per_session: pick((x) => x.filterCalls),
+    unexpected_mutations_per_session: pick((x) =>
+      typeof x.unexpectedMutations === "number" ? x.unexpectedMutations : null,
+    ),
+    repeated_mutation_targets_per_session: pick((x) =>
+      typeof x.repeatedMutationTargets === "number" ? x.repeatedMutationTargets : null,
+    ),
+    invalid_mutation_refs_per_session: pick((x) =>
+      typeof x.invalidMutationRefs === "number" ? x.invalidMutationRefs : null,
+    ),
+    intra_session_mutations_per_session: pick((x) =>
+      typeof x.intraSessionMutations === "number" ? x.intraSessionMutations : null,
+    ),
+    retrieval_target_mean_rank: pick((x) =>
+      typeof x.retrievalTargetMeanRank === "number" ? x.retrievalTargetMeanRank : null,
+    ),
     input_tokens_per_session: sumTokens("inputTokens"),
     output_tokens_per_session: sumTokens("outputTokens"),
     tokens_per_session: mean(usage.map((u) => countTokens(u).totalTokens)),
