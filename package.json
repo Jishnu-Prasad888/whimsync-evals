@@ -13,6 +13,7 @@
     "dream:import": "bun claims/import/run.ts",
     "dream:jev-check": "bun --env-file=.env claims/jev-check.ts",
     "dream:list": "bun claims/dream.ts --list",
+    "search": "bun --env-file=.env claims/search.ts",
     "claims:compare": "uv run --project extractor extractor-eval compare",
     "test": "bun run test:claims && bun run test:extractor",
     "test:claims": "bun test claims/tests",

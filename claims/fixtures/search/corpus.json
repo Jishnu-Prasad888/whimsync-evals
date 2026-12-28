@@ -1,0 +1,455 @@
+{
+  "sources": [
+    {
+      "title": "Halden Robotics onboarding",
+      "chunks": [
+        {
+          "id": "onb-access",
+          "heading": "Onboarding > Access",
+          "text": "New engineers get repository access from their team lead on day one. Production credentials are issued by Priya Raman after the security course is finished."
+        },
+        {
+          "id": "onb-hours",
+          "heading": "Onboarding > Working hours",
+          "text": "Core hours are 11:00 to 15:00 Oslo time. Outside of them people arrange their own day."
+        },
+        {
+          "id": "onb-kit",
+          "heading": "Onboarding > Equipment",
+          "text": "Laptops are ordered through Kjell two weeks before the start date. Monitors are shared and picked up from the third floor."
+        }
+      ],
+      "claims": [
+        {
+          "id": "onb-access-c",
+          "content": "Priya Raman issues production credentials after the security course.",
+          "chunk": "onb-access"
+        },
+        {
+          "id": "onb-hours-c",
+          "content": "Halden Robotics core hours are 11:00 to 15:00 Oslo time.",
+          "chunk": "onb-hours"
+        }
+      ]
+    },
+    {
+      "title": "Gripper G4 datasheet",
+      "chunks": [
+        {
+          "id": "g4-load",
+          "heading": "Gripper G4 > Limits",
+          "text": "The G4 gripper lifts at most 7.5 kg at full reach. Above 60 degrees Celsius derate the payload by 20 percent."
+        },
+        {
+          "id": "g4-error",
+          "heading": "Gripper G4 > Fault codes",
+          "text": "E-4417 means the finger encoder lost its reference. Home the gripper, then power-cycle the wrist controller."
+        },
+        {
+          "id": "g4-error2",
+          "heading": "Gripper G4 > Fault codes",
+          "text": "E-4471 means the supply voltage dropped under 22 V. Check the cable between the cabinet and the arm."
+        },
+        {
+          "id": "g4-clean",
+          "heading": "Gripper G4 > Maintenance",
+          "text": "Wipe the rubber pads with isopropyl alcohol every week. Never use acetone, which makes them brittle."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "title": "Billing service design",
+      "chunks": [
+        {
+          "id": "bill-db",
+          "heading": "Billing > Storage",
+          "text": "Invoices live in Postgres. We moved off MySQL in March because long-running reports were locking the invoice table."
+        },
+        {
+          "id": "bill-retry",
+          "heading": "Billing > Payments",
+          "text": "Failed card payments are retried after 1, 3 and 7 days. After the third failure the account is paused, never deleted."
+        },
+        {
+          "id": "bill-func",
+          "heading": "Billing > Code",
+          "text": "export function prorateCents(planCents: number, daysLeft: number, daysInMonth: number) { return Math.round((planCents * daysLeft) / daysInMonth); }"
+        }
+      ],
+      "claims": [
+        {
+          "id": "bill-db-c",
+          "content": "The billing service stores invoices in Postgres.",
+          "chunk": "bill-db"
+        },
+        {
+          "id": "bill-db-old",
+          "content": "The billing service stores invoices in MySQL.",
+          "chunk": "bill-db",
+          "status": "superseded"
+        },
+        {
+          "id": "bill-retry-c",
+          "content": "Failed card payments are retried after 1, 3 and 7 days, then the account is paused.",
+          "chunk": "bill-retry"
+        }
+      ]
+    },
+    {
+      "title": "Standup notes, warehouse pilot",
+      "chunks": [
+        {
+          "id": "pilot-old",
+          "text": "Decision: the warehouse pilot launches in Bergen on 4 May."
+        },
+        {
+          "id": "pilot-new",
+          "text": "The Bergen landlord backed out, so the pilot now launches in Trondheim on 18 May instead."
+        },
+        {
+          "id": "pilot-risk",
+          "text": "Biggest worry is the forklift traffic. Sensors get confused when two trucks pass each other in the narrow aisle."
+        }
+      ],
+      "claims": [
+        {
+          "id": "pilot-old-c",
+          "content": "The warehouse pilot launches in Bergen on 4 May.",
+          "chunk": "pilot-old",
+          "status": "superseded"
+        },
+        {
+          "id": "pilot-new-c",
+          "content": "The warehouse pilot launches in Trondheim on 18 May.",
+          "chunk": "pilot-new"
+        },
+        {
+          "id": "pilot-risk-c",
+          "content": "Forklifts passing each other in the narrow aisle confuse the pilot's sensors.",
+          "chunk": "pilot-risk"
+        }
+      ]
+    },
+    {
+      "title": "Chat with Ingrid",
+      "chunks": [
+        {
+          "id": "ing-allergy",
+          "text": "Before you book the team dinner: I can't have shellfish, even traces, and Tomas doesn't eat meat."
+        },
+        {
+          "id": "ing-trip",
+          "text": "I'm taking the night train to Stockholm on Thursday so I can visit my sister, back on Monday."
+        },
+        {
+          "id": "ing-editor",
+          "text": "I've gone back to Vim. The other editors felt slow on the old laptop."
+        }
+      ],
+      "claims": [
+        {
+          "id": "ing-allergy-c",
+          "content": "Ingrid is allergic to shellfish.",
+          "chunk": "ing-allergy"
+        },
+        {
+          "id": "ing-veg-c",
+          "content": "Tomas is vegetarian.",
+          "chunk": "ing-allergy"
+        },
+        {
+          "id": "ing-trip-c",
+          "content": "Ingrid takes the night train to Stockholm on Thursday to visit their sister.",
+          "chunk": "ing-trip"
+        },
+        {
+          "id": "ing-editor-c",
+          "content": "Ingrid uses Vim.",
+          "chunk": "ing-editor"
+        }
+      ]
+    },
+    {
+      "title": "Incident review: map server outage",
+      "chunks": [
+        {
+          "id": "inc-cause",
+          "heading": "Outage > Cause",
+          "text": "The map server ran out of file descriptors because the tile cache never closed its sockets. Requests queued for 47 minutes."
+        },
+        {
+          "id": "inc-fix",
+          "heading": "Outage > Actions",
+          "text": "We raised the limit as a stopgap and added a pool with idle timeouts. An alert now fires at 80 percent of open descriptors."
+        },
+        {
+          "id": "inc-people",
+          "heading": "Outage > Response",
+          "text": "Mateus was on call and restarted the node. Yuki found the leak in the tile cache the next morning."
+        }
+      ],
+      "claims": [
+        {
+          "id": "inc-cause-c",
+          "content": "The map server outage was caused by the tile cache leaking sockets.",
+          "chunk": "inc-cause"
+        },
+        {
+          "id": "inc-yuki-c",
+          "content": "Yuki found the socket leak in the tile cache.",
+          "chunk": "inc-people"
+        }
+      ]
+    },
+    {
+      "title": "Travel and expense policy",
+      "chunks": [
+        {
+          "id": "exp-limit",
+          "heading": "Expenses > Meals",
+          "text": "Meals are covered up to 450 kroner per day when travelling. Receipts are needed for anything over 100."
+        },
+        {
+          "id": "exp-train",
+          "heading": "Expenses > Transport",
+          "text": "Take the train when the trip is under six hours. Flights need approval from the department head."
+        },
+        {
+          "id": "exp-late",
+          "heading": "Expenses > Deadlines",
+          "text": "Claims sent more than 60 days after the trip are not reimbursed."
+        }
+      ],
+      "claims": []
+    },
+    {
+      "title": "Language choices",
+      "chunks": [
+        {
+          "id": "lang-c",
+          "heading": "Firmware > Language",
+          "text": "The motor firmware is written in C. C++ was rejected because its exceptions did not fit in the bootloader."
+        },
+        {
+          "id": "lang-r",
+          "heading": "Analytics > Language",
+          "text": "The reliability team does its failure statistics in R, and publishes them as notebooks."
+        },
+        {
+          "id": "lang-ts",
+          "heading": "Dashboard > Language",
+          "text": "The operator dashboard is TypeScript with React."
+        }
+      ],
+      "claims": [
+        {
+          "id": "lang-c-c",
+          "content": "The motor firmware is written in C, not C++.",
+          "chunk": "lang-c"
+        },
+        {
+          "id": "lang-r-c",
+          "content": "The reliability team uses R for failure statistics.",
+          "chunk": "lang-r"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "l-creds",
+      "kind": "lookup",
+      "query": "Who do I ask to be able to log in to the live systems?",
+      "evidence": [["onb-access", "onb-access-c"]]
+    },
+    {
+      "id": "l-hours",
+      "kind": "lookup",
+      "query": "When does everybody have to be available?",
+      "evidence": [["onb-hours", "onb-hours-c"]]
+    },
+    {
+      "id": "l-weight",
+      "kind": "lookup",
+      "query": "What is the heaviest thing the robot hand can pick up?",
+      "evidence": [["g4-load"]]
+    },
+    {
+      "id": "l-pads",
+      "kind": "lookup",
+      "query": "Which solvent damages the finger pads?",
+      "evidence": [["g4-clean"]]
+    },
+    {
+      "id": "l-billingdb",
+      "kind": "lookup",
+      "query": "Which database holds our invoices?",
+      "evidence": [["bill-db", "bill-db-c"]],
+      "never": ["bill-db-old"]
+    },
+    {
+      "id": "l-dunning",
+      "kind": "lookup",
+      "query": "What happens when a customer's card is declined several times?",
+      "evidence": [["bill-retry", "bill-retry-c"]]
+    },
+    {
+      "id": "l-pilot",
+      "kind": "lookup",
+      "query": "Where and when does the warehouse trial start?",
+      "evidence": [["pilot-new", "pilot-new-c"]],
+      "never": ["pilot-old", "pilot-old-c"]
+    },
+    {
+      "id": "l-dinner",
+      "kind": "lookup",
+      "query": "What should I keep in mind when picking a restaurant for the team?",
+      "evidence": [["ing-allergy", "ing-allergy-c"], ["ing-allergy", "ing-veg-c"]]
+    },
+    {
+      "id": "l-away",
+      "kind": "lookup",
+      "query": "Is Ingrid around this weekend?",
+      "evidence": [["ing-trip", "ing-trip-c"]]
+    },
+    {
+      "id": "l-outage",
+      "kind": "lookup",
+      "query": "Why did maps stop loading?",
+      "evidence": [["inc-cause", "inc-cause-c"]]
+    },
+    {
+      "id": "l-who-leak",
+      "kind": "lookup",
+      "query": "Who tracked down the bug behind the outage?",
+      "evidence": [["inc-people", "inc-yuki-c"]]
+    },
+    {
+      "id": "l-food",
+      "kind": "lookup",
+      "query": "How much can I spend on food on a business trip?",
+      "evidence": [["exp-limit"]]
+    },
+    {
+      "id": "l-fly",
+      "kind": "lookup",
+      "query": "Can I fly to a customer site?",
+      "evidence": [["exp-train"]]
+    },
+    {
+      "id": "l-stats",
+      "kind": "lookup",
+      "query": "What do people use for failure analysis?",
+      "evidence": [["lang-r", "lang-r-c"]]
+    },
+    {
+      "id": "e-e4417",
+      "kind": "exact",
+      "query": "E-4417",
+      "evidence": [["g4-error"]]
+    },
+    {
+      "id": "e-e4471",
+      "kind": "exact",
+      "query": "error E-4471",
+      "evidence": [["g4-error2"]]
+    },
+    {
+      "id": "e-func",
+      "kind": "exact",
+      "query": "prorateCents",
+      "evidence": [["bill-func"]]
+    },
+    {
+      "id": "e-quote",
+      "kind": "exact",
+      "query": "\"ran out of file descriptors\"",
+      "evidence": [["inc-cause"]]
+    },
+    {
+      "id": "e-derate",
+      "kind": "exact",
+      "query": "derate the payload by 20 percent",
+      "evidence": [["g4-load"]]
+    },
+    {
+      "id": "e-c",
+      "kind": "exact",
+      "query": "C vs C++",
+      "evidence": [["lang-c", "lang-c-c"]]
+    },
+    {
+      "id": "e-r",
+      "kind": "exact",
+      "query": "R notebooks",
+      "evidence": [["lang-r", "lang-r-c"]]
+    },
+    {
+      "id": "e-late",
+      "kind": "exact",
+      "query": "60 days after the trip",
+      "evidence": [["exp-late"]]
+    },
+    {
+      "id": "e-kjell",
+      "kind": "exact",
+      "query": "Kjell",
+      "evidence": [["onb-kit"]]
+    },
+    {
+      "id": "e-aisle",
+      "kind": "exact",
+      "query": "narrow aisle",
+      "evidence": [["pilot-risk", "pilot-risk-c"]]
+    },
+    {
+      "id": "n-moon",
+      "kind": "none",
+      "query": "How far is the Moon from Earth?",
+      "evidence": []
+    },
+    {
+      "id": "n-sourdough",
+      "kind": "none",
+      "query": "How long should sourdough proof in the fridge?",
+      "evidence": []
+    },
+    {
+      "id": "n-pension",
+      "kind": "none",
+      "query": "What pension provider does Halden Robotics use?",
+      "evidence": []
+    },
+    {
+      "id": "n-g9",
+      "kind": "none",
+      "query": "What is the payload of the G9 gripper?",
+      "evidence": []
+    },
+    {
+      "id": "n-dentist",
+      "kind": "none",
+      "query": "When is Mateus going to the dentist?",
+      "evidence": []
+    },
+    {
+      "id": "n-kubernetes",
+      "kind": "none",
+      "query": "Which Kubernetes version runs in production?",
+      "evidence": []
+    },
+    {
+      "id": "n-chess",
+      "kind": "none",
+      "query": "Best reply to the Sicilian Defence",
+      "evidence": []
+    },
+    {
+      "id": "n-code",
+      "kind": "none",
+      "query": "E-9032",
+      "evidence": []
+    }
+  ]
+}

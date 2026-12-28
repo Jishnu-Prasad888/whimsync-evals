@@ -1,0 +1,242 @@
+diff --git a/src/providers/index.ts b/src/providers/index.ts
+index 5f71566..4adbca1 100644
+--- a/src/providers/index.ts
++++ b/src/providers/index.ts
+@@ -5,6 +5,7 @@ import { Mem0Provider } from "./mem0"
+ import { ZepProvider } from "./zep"
+ import { FilesystemProvider } from "./filesystem"
+ import { RAGProvider } from "./rag"
++import { WhimsyncProvider } from "./whimsync"
+ 
+ const providers: Record<ProviderName, new () => Provider> = {
+   supermemory: SupermemoryProvider,
+@@ -12,6 +13,7 @@ const providers: Record<ProviderName, new () => Provider> = {
+   zep: ZepProvider,
+   filesystem: FilesystemProvider,
+   rag: RAGProvider,
++  whimsync: WhimsyncProvider,
+ }
+ 
+ export function createProvider(name: ProviderName): Provider {
+diff --git a/src/providers/whimsync/index.ts b/src/providers/whimsync/index.ts
+new file mode 100644
+index 0000000..f596d54
+--- /dev/null
++++ b/src/providers/whimsync/index.ts
+@@ -0,0 +1,176 @@
++import { SQL } from "bun"
++import type {
++  IndexingProgressCallback,
++  IngestOptions,
++  IngestResult,
++  Provider,
++  ProviderConfig,
++  SearchOptions,
++} from "../../types/provider"
++import type { UnifiedSession } from "../../types/unified"
++import { logger } from "../../utils/logger"
++
++/** `POST /v1/memories` takes at most 50,000 characters. */
++const MAX_TEXT_CHARS = 49_000
++const POLL_MS = 1000
++const TIMEOUT_MS = 30 * 60_000
++const HEADERS = {
++  "x-test-clerk-user-id": "memorybench",
++  "x-test-clerk-email": "memorybench@whimsync.test",
++  "Content-Type": "application/json",
++}
++
++interface Result {
++  type: "claim" | "chunk"
++  sourceTitle: string | null
++  content: string
++  occurredAt: string | null
++  hasOutdatedFacts: boolean
++}
++
++function sessionText(session: UnifiedSession): string {
++  const date = session.metadata?.formattedDate ?? session.metadata?.date
++  const turns = session.messages.map((m) => `${m.speaker ?? m.role}: ${m.content}`)
++  return [...(date ? [`Session date: ${date}`] : []), ...turns].join("\n\n")
++}
++
++function pieces(text: string): string[] {
++  const count = Math.ceil(text.length / MAX_TEXT_CHARS)
++  return Array.from({ length: count }, (_, i) =>
++    text.slice(i * MAX_TEXT_CHARS, (i + 1) * MAX_TEXT_CHARS)
++  )
++}
++
++/** The claims and chunks as the answering model reads them, best first. */
++function formatContext(results: unknown[]): string {
++  return (results as Result[])
++    .map((r, i) => {
++      const notes = [
++        r.type === "claim" ? "memory" : "conversation excerpt",
++        r.sourceTitle,
++        r.occurredAt && `happened ${r.occurredAt.slice(0, 10)}`,
++        r.hasOutdatedFacts && "partly outdated",
++      ]
++      return `[${i + 1}] (${notes.filter(Boolean).join("; ")})\n${r.content}`
++    })
++    .join("\n\n")
++}
++
++/**
++ * A local whimsync through its HTTP API. Each container is an org of its own, and each session a
++ * source. There is no endpoint for the processing state, so that is read from the database.
++ */
++export class WhimsyncProvider implements Provider {
++  name = "whimsync"
++  prompts = { formatContext }
++  private baseUrl = ""
++  private sql!: SQL
++  private readonly orgs = new Map<string, Promise<string>>()
++
++  async initialize(config: ProviderConfig): Promise<void> {
++    this.baseUrl = config.baseUrl as string
++    this.sql = new SQL(config.databaseUrl as string, { max: 5 })
++  }
++
++  private async request<T>(method: string, path: string, body?: unknown, orgId?: string) {
++    const res = await fetch(`${this.baseUrl}${path}`, {
++      method,
++      headers: { ...HEADERS, ...(orgId ? { "x-org-id": orgId } : {}) },
++      body: body === undefined ? undefined : JSON.stringify(body),
++    })
++    if (!res.ok) throw new Error(`whimsync ${method} ${path}: ${res.status} ${await res.text()}`)
++    return (await res.json()) as T
++  }
++
++  /** The container's org, created the first time it is needed. */
++  private org(containerTag: string): Promise<string> {
++    let org = this.orgs.get(containerTag)
++    if (!org) {
++      org = (async () => {
++        const all = await this.request<{ id: string; name: string }[]>("GET", "/v1/orgs")
++        const existing = all.find((o) => o.name === containerTag)
++        if (existing) return existing.id
++        return (await this.request<{ id: string }>("POST", "/v1/orgs", { name: containerTag })).id
++      })()
++      this.orgs.set(containerTag, org)
++    }
++    return org
++  }
++
++  /** Waits for each session, so later ones can update the memories of earlier ones. */
++  async ingest(sessions: UnifiedSession[], { containerTag }: IngestOptions): Promise<IngestResult> {
++    const orgId = await this.org(containerTag)
++    const documentIds: string[] = []
++    for (const session of sessions) {
++      const date = session.metadata?.formattedDate ?? session.metadata?.date
++      for (const [i, text] of pieces(sessionText(session)).entries()) {
++        const { data } = await this.request<{ data: { ingestionId: string } }>(
++          "POST",
++          "/v1/memories",
++          {
++            text,
++            workspace: "default",
++            customId: `${session.sessionId}-${i}`,
++            // A resumed run replaces a session it had only partly sent
++            mode: "replace",
++            title: date ? `Session of ${date}` : session.sessionId,
++            dreaming: "instant",
++          },
++          orgId
++        )
++        await this.processed(data.ingestionId)
++        documentIds.push(data.ingestionId)
++      }
++    }
++    return { documentIds }
++  }
++
++  private async processed(ingestionId: string): Promise<void> {
++    const deadline = Date.now() + TIMEOUT_MS
++    while (Date.now() < deadline) {
++      const [row] = await this.sql`
++        SELECT status, dreaming_status, error_message FROM ingestions WHERE id = ${ingestionId}`
++      if (row?.status === "failed") {
++        throw new Error(`whimsync ingestion ${ingestionId} failed: ${row.error_message}`)
++      }
++      // Part of the text left no memories, as it would for a user. It is still searchable.
++      if (row?.dreaming_status === "failed") {
++        logger.warn(`whimsync could not dream all of ingestion ${ingestionId}`)
++        return
++      }
++      if (row?.status === "completed" && ["completed", "skipped"].includes(row.dreaming_status)) {
++        return
++      }
++      await Bun.sleep(POLL_MS)
++    }
++    throw new Error(`whimsync ingestion ${ingestionId} was not processed in time`)
++  }
++
++  /** `ingest` has already waited. */
++  async awaitIndexing(
++    { documentIds }: IngestResult,
++    _containerTag: string,
++    onProgress?: IndexingProgressCallback
++  ): Promise<void> {
++    onProgress?.({ completedIds: documentIds, failedIds: [], total: documentIds.length })
++  }
++
++  async search(query: string, { containerTag, limit }: SearchOptions): Promise<unknown[]> {
++    const { data } = await this.request<{ data: { results: Result[]; degraded: boolean } }>(
++      "POST",
++      "/v1/memories/search",
++      { query: query.slice(0, 2000), workspace: "default", limit: limit ?? 30 },
++      await this.org(containerTag)
++    )
++    // Keyword-only results would not measure whimsync's search
++    if (data.degraded) throw new Error("whimsync search was degraded: the query was not embedded")
++    return data.results
++  }
++
++  async clear(containerTag: string): Promise<void> {
++    await this.sql`DELETE FROM orgs WHERE id = ${await this.org(containerTag)}`
++    this.orgs.delete(containerTag)
++  }
++}
++
++export default WhimsyncProvider
+diff --git a/src/types/provider.ts b/src/types/provider.ts
+index e7f366c..403eb2c 100644
+--- a/src/types/provider.ts
++++ b/src/types/provider.ts
+@@ -108,4 +108,4 @@ export interface DocumentStore {
+   profile(namespace: string, tags?: Tags): Promise<CallResult>
+ }
+ 
+-export type ProviderName = "supermemory" | "mem0" | "zep" | "filesystem" | "rag"
++export type ProviderName = "supermemory" | "mem0" | "zep" | "filesystem" | "rag" | "whimsync"
+diff --git a/src/utils/config.ts b/src/utils/config.ts
+index 8ac1268..d9ee9aa 100644
+--- a/src/utils/config.ts
++++ b/src/utils/config.ts
+@@ -18,7 +18,11 @@ export const config: Config = {
+   googleApiKey: process.env.GOOGLE_API_KEY || "",
+ }
+ 
+-export function getProviderConfig(provider: string): { apiKey: string; baseUrl?: string } {
++export function getProviderConfig(provider: string): {
++  apiKey: string
++  baseUrl?: string
++  databaseUrl?: string
++} {
+   switch (provider) {
+     case "supermemory":
+       return { apiKey: config.supermemoryApiKey, baseUrl: config.supermemoryBaseUrl }
+@@ -30,6 +34,12 @@ export function getProviderConfig(provider: string): { apiKey: string; baseUrl?:
+       return { apiKey: config.openaiApiKey } // Filesystem uses OpenAI for memory extraction
+     case "rag":
+       return { apiKey: config.openaiApiKey } // RAG provider uses OpenAI for embeddings
++    case "whimsync":
++      return {
++        apiKey: "",
++        baseUrl: process.env.WHIMSYNC_BASE_URL,
++        databaseUrl: process.env.WHIMSYNC_DATABASE_URL,
++      }
+     default:
+       throw new Error(`Unknown provider: ${provider}`)
+   }

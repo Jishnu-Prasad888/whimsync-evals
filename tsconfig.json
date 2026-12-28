@@ -9,6 +9,8 @@
     "noEmit": true,
     "paths": {
       "@whimsync/core": ["../whimsync/packages/core/src/index.ts"],
+      "@whimsync/db": ["../whimsync/packages/db/src/index.ts"],
+      "@whimsync/retrieval": ["../whimsync/packages/retrieval/src/index.ts"],
       "@whimsync/worker/*": ["../whimsync/apps/worker/src/*"]
     }
   },

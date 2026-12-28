@@ -1,0 +1,33 @@
+# LoCoMo: 10 conversations, 1,540 questions, answered from whimsync's memories.
+# Reader and judge are Gemini, the only key set up. Judge prompts and scoring are the benchmark's
+# own, but scores are not comparable with published ones, which use other models.
+[run]
+benchmark = "locomo"
+
+[benchmark]
+judge_runs = 1
+judge_model_override = "gemini-3.8-flash"
+
+# Containers (conversations) in parallel. Their sessions always go in one by one, in order.
+[ingest]
+concurrency = 5
+
+[answer]
+concurrency = 8
+
+[providers.google]
+type = "openai_compatible"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+
+[reader]
+provider = "google"
+model = "gemini-3.5-flash"
+rationale = "Mid-tier model of the provider whose key is available. Chosen before any result was seen."
+# Thinking counts towards the output limit
+params = { max_tokens = 16000 }
+
+[judge]
+provider = "google"
+concurrency = 8
+override_rationale = "No OpenAI key is set up. The judge is a different model from the reader."
