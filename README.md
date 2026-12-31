@@ -159,6 +159,20 @@ Runs whimsync's hybrid search (`packages/retrieval`) on a labelled corpus: parap
 
 It needs `DATABASE_URL`: a migrated whimsync database, ideally with no other data because BM25 statistics cover the whole table. The corpus is written to a temporary org, which is deleted afterwards. Results go to `claims/results/search/`.
 
+## Verify (`claims/verify.ts`)
+
+```bash
+bun run verify                      # one call per statement
+bun run verify -- --runs 3          # repeat, since answers vary a little
+bun run verify -- --model <model>   # another model than LLM_MODEL
+```
+
+Runs the judge of whimsync's `POST /v1/verify` (`apps/api/src/verify/judge.ts`: prompt, model call and quote check) on made-up records with labelled statements (`claims/fixtures/verify/cases.json`). It reports accuracy, recall and precision per verdict, latency and cost. Wrong `supported` verdicts are listed apart, because vouching for something false is the worst mistake.
+
+- Search is not included: each statement gets all records of its world. `bun run search` measures search.
+- Worlds with `"split": "test"` were never used to adjust the prompt. Keep it that way, and add new worlds to that split first.
+- Results go to `claims/results/verify/`.
+
 ## End-to-end benchmarks (`memorybench/`)
 
 ```bash
