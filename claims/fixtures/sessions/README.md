@@ -57,9 +57,9 @@ In revisions, chunk 0 chooses Room A and chunk 14 replaces it with Room B. Gold 
 
 ### Running
 
-From the eval repository, `bun run test:claims` checks fixtures offline. The following commands call paid services. The first holds a baseline fixed. The second expands to 24 variants. Replace `prod-min` with `prod` for the full sweep. Threshold zero bypasses Jev. The judge is enabled by default.
+From the eval repository, `bun run test:claims` checks fixtures offline. The following commands call paid services. The first holds a baseline fixed. The second expands to 12 variants. Replace `prod-min` with `prod` for the full sweep. Threshold zero bypasses Jev. The judge is enabled by default.
 
 ```sh
-bun run dream -- --tags prod-min --set context.maxGroupChunks=4 --set retrieval.topK=25 --set consolidation.promptVariant=strict --set filter.threshold=0.35 --label prod-v1-baseline
-bun run dream -- --tags prod-min --sweep context.maxGroupChunks=1,2,4 --sweep retrieval.topK=15,25 --sweep consolidation.promptVariant=default,strict --sweep filter.threshold=0,0.35 --label prod-v1-smoke
+bun run dream -- --tags prod-min --set context.maxGroupChunks=4 --set retrieval.topK=25 --set filter.threshold=0.35 --label prod-v1-baseline
+bun run dream -- --tags prod-min --sweep context.maxGroupChunks=1,2,4 --sweep retrieval.topK=15,25 --sweep filter.threshold=0,0.35 --label prod-v1-smoke
 ```

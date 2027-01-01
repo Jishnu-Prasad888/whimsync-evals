@@ -880,7 +880,7 @@
       ],
       "mutations": [
         { "targetClaimId": "prod-studio-r1", "action": "update" },
-        { "targetClaimId": "prod-studio-r2", "action": "delete" },
+        { "targetClaimId": "prod-studio-r2", "action": "retract" },
         { "targetClaimId": "prod-studio-r3", "action": "noop" }
       ]
     }

@@ -45,7 +45,7 @@ export const CATALOG: MetricSpec[] = [
   ratio("entity_precision", "Entity precision", "Predicted triples matching an expected one"),
   ratio("entity_recall", "Entity recall", "Expected triples that were extracted"),
   ratio("entity_f1", "Entity F1", "Micro-averaged entity triple F1"),
-  ratio("mutation_accuracy", "Mutation accuracy", "Correct update/delete/noop per candidate"),
+  ratio("mutation_accuracy", "Mutation accuracy", "Correct update/retract/noop per candidate"),
   ratio("evidence_validity", "Evidence validity", "Evidence excerpts found verbatim in the text"),
   ratio("claims_with_valid_evidence", "Claims with evidence", "Claims backed by a valid excerpt"),
   ratio("referential_integrity", "Referential integrity", "Cross-references that resolve"),

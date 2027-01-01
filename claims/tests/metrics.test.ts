@@ -157,7 +157,7 @@ describe("bench metrics", () => {
   test("repeated target mutations fail instead of letting the last action win", () => {
     const { accuracy, confusion } = scoreMutations(
       [
-        { targetClaimId: "b", action: "delete", reason: "wrong earlier action" },
+        { targetClaimId: "b", action: "retract", reason: "wrong earlier action" },
         {
           targetClaimId: "b",
           action: "update",
@@ -180,7 +180,7 @@ describe("bench metrics", () => {
   test("referential integrity flags dangling ids", () => {
     const r = result({
       mutations: [
-        { targetClaimId: "not-a-candidate", action: "delete", reason: "" },
+        { targetClaimId: "not-a-candidate", action: "retract", reason: "" },
         { targetClaimId: CANDIDATE_ID, action: "update", replacementTempId: "gone", reason: "" },
       ],
     });

@@ -926,7 +926,7 @@
       ],
       "mutations": [
         { "targetClaimId": "prod-dispatch-r1", "action": "update" },
-        { "targetClaimId": "prod-dispatch-r2", "action": "delete" },
+        { "targetClaimId": "prod-dispatch-r2", "action": "retract" },
         { "targetClaimId": "prod-dispatch-r3", "action": "noop" }
       ]
     }

@@ -1,6 +1,7 @@
 /**
- * Runs one dreaming session through whimsync's `runDreamPipeline` (the code
- * under test) with the in-memory retriever, then scores it.
+ * Runs one dreaming session through the steps of whimsync's `runDreamPipeline`
+ * (the code under test) with the in-memory retriever, then scores it. The
+ * summary that production writes of each ingestion first is not run.
  *
  * The per-unit extraction results are merged into one result (tempIds are
  * prefixed per unit) so the claims suite's scorer and judge apply unchanged.
@@ -27,6 +28,9 @@ import { cachedEmbedder, type Embedder, type EpisodeRun } from "../runner";
 import { createMutableSessionRetriever } from "./retriever";
 import { asEpisode, type DreamSession, type PriorClaim, SESSION_NOW } from "./sessions";
 
+/** A pipeline outcome without the ingestion summaries, which are not run here. */
+export type SessionOutcome = Omit<DreamOutcome, "analysis">;
+
 export interface ChunkVerdict {
   index: number;
   /** Null: unlabelled, not scored. */
@@ -46,7 +50,7 @@ export interface DreamMetrics {
   retrievalTargetRecall: number | null;
   /** Mean best 1-based candidate rank of retrieved expected mutation targets. */
   retrievalTargetMeanRank: number | null;
-  /** Pre-existing prior claims mutated (update/delete) without an expected mutation. */
+  /** Pre-existing prior claims mutated (update/retract) without an expected mutation. */
   unexpectedMutations: number;
   /** Mutations targeting claims committed earlier within the same session run. */
   intraSessionMutations: number;
@@ -89,7 +93,7 @@ export interface DreamRun extends EpisodeRun {
  * drops claims (and their entity edges) superseded by a valid later intra-session mutation,
  * and deduplicates entity quintuplets using production `dedupeEntityRelationships`.
  */
-export function mergeUnitResults(outcome: DreamOutcome): CognitiveExtractionResult {
+export function mergeUnitResults(outcome: SessionOutcome): CognitiveExtractionResult {
   const merged: CognitiveExtractionResult = {
     claims: [],
     memoryRelationships: [],
@@ -122,7 +126,7 @@ export function mergeUnitResults(outcome: DreamOutcome): CognitiveExtractionResu
       const replacementTempId = m.replacementTempId ? p(m.replacementTempId) : m.replacementTempId;
       const targetUnit = claimUnit.get(m.targetClaimId);
       const validRepl =
-        m.action === "delete"
+        m.action === "retract"
           ? !m.replacementTempId?.trim()
           : Boolean(m.replacementTempId?.trim() && temp.has(m.replacementTempId));
       if (targetUnit !== undefined && targetUnit < i && validRepl) {
@@ -160,7 +164,7 @@ export function mergeUnitResults(outcome: DreamOutcome): CognitiveExtractionResu
       const finalRepl = resolveActive(m.replacementTempId);
       return finalRepl
         ? { ...m, replacementTempId: finalRepl }
-        : { ...m, action: "delete", replacementTempId: null };
+        : { ...m, action: "retract", replacementTempId: null, retainedEvidence: [] };
     });
   }
   merged.entityRelationships = dedupeEntityRelationships(merged.entityRelationships);
@@ -183,7 +187,7 @@ const ratio = (n: number, d: number) => (d ? n / d : null);
 
 export function scoreDream(
   session: DreamSession,
-  outcome: DreamOutcome,
+  outcome: SessionOutcome,
   chunkIds: string[],
 ): { chunks: ChunkVerdict[]; metrics: Omit<DreamMetrics, "forgetAfterAccuracy"> } {
   const decisions = new Map(outcome.filter.decisions.map((d) => [d.chunkId, d]));
@@ -231,8 +235,8 @@ export function scoreDream(
       const badUpdate =
         m.action === "update" &&
         (!m.replacementTempId?.trim() || !unitTemps.has(m.replacementTempId));
-      const badDelete = m.action === "delete" && Boolean(m.replacementTempId?.trim());
-      if (badTarget || badUpdate || badDelete) invalidMutationRefs++;
+      const badRetract = m.action === "retract" && Boolean(m.replacementTempId?.trim());
+      if (badTarget || badUpdate || badRetract) invalidMutationRefs++;
     }
   }
   return {
@@ -360,7 +364,7 @@ export function createDreamRunner(options: DreamRunnerOptions) {
             }
           }
 
-          const outcome: DreamOutcome = {
+          const outcome: SessionOutcome = {
             filter,
             units: unitOutcomes,
             latencyMs: performance.now() - pipelineStart,

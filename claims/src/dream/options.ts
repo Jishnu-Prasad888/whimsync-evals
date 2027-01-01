@@ -145,7 +145,7 @@ export const OPTION_FIELDS: OptionField[] = [
     label: "Prompt",
     type: "enum",
     options: PROMPT_VARIANTS,
-    help: "strict adds atomicity, no-small-talk and no-duplicate rules.",
+    help: "Core's consolidation prompt. It has one variant at present.",
   },
   {
     path: "consolidation.temperature",

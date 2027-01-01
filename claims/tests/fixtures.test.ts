@@ -37,7 +37,7 @@ describe("fixtures", () => {
 
   test("kinds and actions come from whimsync core", () => {
     expect([...CLAIM_KINDS]).toEqual(["fact", "preference", "decision", "goal"]);
-    expect([...MUTATION_ACTIONS]).toEqual(["update", "delete", "noop"]);
+    expect([...MUTATION_ACTIONS]).toEqual(["update", "retract", "noop"]);
   });
 
   test("rejects candidate claims with a kind core does not know", () => {

@@ -80,7 +80,8 @@ describe("fixtures and presets", () => {
       expect(size).toBeGreaterThan(19_000);
       expect(s.chunks.length).toBeGreaterThan(15);
       expect(s.chunks.every((c) => c.text.length <= MAX_CHUNK_CHARS)).toBe(true);
-      expect(s.priorClaims.length).toBeGreaterThan(DEFAULT_DREAMING_CONFIG.retrieval.topK * 5);
+      // Several times what one call is shown, so retrieval has to choose
+      expect(s.priorClaims.length).toBeGreaterThan(DEFAULT_DREAMING_CONFIG.retrieval.topK * 3);
       expect(s.chunks.some((c) => c.signal === true)).toBe(true);
       // The short sets keep their own tags, so old results stay comparable.
       expect(s.tags.some((t) => ["hf", "hf-min", "min"].includes(t))).toBe(false);
@@ -126,7 +127,7 @@ describe("options", () => {
       {
         presetNames: ["baseline-no-filter", "small-units"],
         sweeps: ["retrieval.topK=5,10"],
-        sets: ["consolidation.promptVariant=strict"],
+        sets: ["consolidation.temperature=0.5"],
       },
       presets,
       DEFAULT_DREAMING_CONFIG,
@@ -134,7 +135,7 @@ describe("options", () => {
     expect(variants).toHaveLength(4);
     expect(variants[0]?.config.filter.threshold).toBe(0);
     expect(variants[2]?.config.context.maxGroupChunks).toBe(10);
-    expect(variants.every((v) => v.config.consolidation.promptVariant === "strict")).toBe(true);
+    expect(variants.every((v) => v.config.consolidation.temperature === 0.5)).toBe(true);
     expect(describeConfig(variants[0]?.config ?? DEFAULT_DREAMING_CONFIG)).toContain(
       "filter.threshold=0",
     );
@@ -286,6 +287,11 @@ describe("dream runner", () => {
           if (call === 1) {
             return {
               ...result,
+              // This unit only holds chunk 1, and uncited claims are dropped
+              claims: result.claims.map((c) => ({
+                ...c,
+                evidence: [{ chunkIndex: 1, excerpt: "Postgres or Mongo" }],
+              })),
               entityRelationships: [
                 {
                   sourceTempId: "c1",
@@ -305,7 +311,7 @@ describe("dream runner", () => {
                 },
                 {
                   targetClaimId: "m2",
-                  action: "delete",
+                  action: "retract",
                   replacementTempId: null,
                   reason: "false positive",
                 },

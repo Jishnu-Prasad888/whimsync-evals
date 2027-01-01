@@ -7,9 +7,9 @@ Measures whimsync's Stage 4 consolidation ("dreaming") pipeline end to end and l
 | **4a filter** | Drops noisy chunks before the LLM | Jev `noul` score per chunk: threshold (0 = no filter, Jev is not called), batch size, concurrency, timeout, fail-open, Jev model |
 | **4b context** | Groups kept chunks into extraction units (one LLM call each) | max chunks per call, read-only previous chunk on/off |
 | **4c retrieval** | Picks prior claims shown to the LLM | `hybrid` (vector + BM25) or `hybrid_recent` (plus recent same-source claims); top K (0 = none), recent K, RRF k |
-| **4d consolidation** | One structured LLM call per unit | model, prompt (`default` or `strict`), temperature, max output tokens |
+| **4d consolidation** | One structured LLM call per unit | model, prompt, temperature, max output tokens |
 
-The code under test is whimsync's own `runDreamPipeline` (`apps/worker/src/cognitive/consolidator.ts`) with its real filter, context prep and consolidation call. Only the database is replaced: prior-claim retrieval runs in memory over each session's claim pool, using the same steps as the Postgres retriever (cosine against the mean of the unit's chunk embeddings, BM25, each cut to top K, recent same-source claims, reciprocal-rank fusion, expired claims excluded).
+The code under test is the steps of whimsync's own `runDreamPipeline` (`apps/worker/src/cognitive/consolidator.ts`): its real filter, context prep and consolidation call. The summary that production writes of each ingestion first is not run, so chunks are consolidated without it. The database is replaced: prior-claim retrieval runs in memory over each session's claim pool, using the same steps as the Postgres retriever (cosine against the mean of the unit's chunk embeddings, BM25, each cut to top K, recent same-source claims, reciprocal-rank fusion, expired claims excluded).
 
 ## Setup
 
@@ -108,13 +108,12 @@ Each configuration writes `claims/results/<timestamp>-<label>-<variant>.json` (`
 | Preset | Configuration |
 |---|---|
 | `baseline-no-filter` | No filter: every chunk goes to consolidation |
-| `jev-default` | Core's defaults: Jev at 0.35, up to 25 chunks per call, hybrid+recent |
+| `jev-default` | Core's defaults: Jev at 0.35, up to 4 chunks per call, hybrid+recent |
 | `jev-threshold-0.5` | Stricter keep threshold |
 | `no-context-prep` | No read-only previous chunk |
 | `retrieval-none`, `retrieval-hybrid` | No prior claims; hybrid without recent same-source claims |
 | `small-units` | At most 10 kept chunks per LLM call |
 | `per-chunk-consolidation` | One LLM call per kept chunk |
-| `strict-prompt` | Strict consolidation prompt |
 | `flash-consolidation` | `gemini-3.5-flash` for consolidation |
 
 To add one, drop a JSON file in `claims/presets/`: `{ "name", "description", "overrides": { "filter": { ... } } }`. Invalid values fail when presets load.

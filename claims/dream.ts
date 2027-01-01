@@ -1,5 +1,5 @@
 /**
- * Dreaming (Stage 4) benchmark CLI: runs whimsync's `runDreamPipeline` over
+ * Dreaming (Stage 4) benchmark CLI: runs the steps of whimsync's `runDreamPipeline` over
  * session fixtures under one or more pipeline configurations.
  *
  *   bun run dream -- --preset baseline-no-filter,jev-default --runs 2
@@ -317,8 +317,7 @@ async function runVariant(
       gitSha: gitSha(WHIMSYNC_ROOT),
       evalsSha: gitSha(SUITE_DIR),
       reproducibility: {
-        promptDefaultHash: sha256Short(systemInstructionFor("default")),
-        promptStrictHash: sha256Short(systemInstructionFor("strict")),
+        promptHash: sha256Short(systemInstructionFor([], true)),
         jevRubricHash: sha256Short(JSON.stringify(JEV_NOISE_RUBRICS)),
         judgePromptVersion: cli.judge ? PROMPT_VERSION : null,
         fixturesHash: sha256Short(JSON.stringify(sessions)),

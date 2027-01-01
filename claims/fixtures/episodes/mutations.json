@@ -68,7 +68,7 @@
   },
   {
     "id": "mutation_delete_pet",
-    "tags": ["mutation", "delete"],
+    "tags": ["mutation", "retract"],
     "rawText": "Sorry, I was wrong before. I don't have a dog at all; that was my neighbour's dog.",
     "candidateClaims": [
       {
@@ -87,7 +87,7 @@
       "mutations": [
         {
           "targetClaimId": "11111111-1111-4111-8111-000000000003",
-          "action": "delete"
+          "action": "retract"
         }
       ]
     }

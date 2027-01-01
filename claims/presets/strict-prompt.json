@@ -1,9 +1,0 @@
-{
-  "name": "strict-prompt",
-  "description": "Consolidation with the strict prompt variant.",
-  "overrides": {
-    "consolidation": {
-      "promptVariant": "strict"
-    }
-  }
-}

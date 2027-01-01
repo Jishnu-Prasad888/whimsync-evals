@@ -142,7 +142,7 @@ bun run dream -- --sweep filter.threshold=0,0.35 --sweep retrieval.strategy=hybr
 bun run dream -- --preset jev-default --set filter.threshold=0.5 --dry-run   # show the config only
 ```
 
-Runs whimsync's `runDreamPipeline` with an in-memory retriever over session fixtures. Each configuration (preset × sweep, then `--set`) writes one grouped results file next to the claims results, so the UI and `compare` handle it. On top of the claim metrics it reports the filter's signal recall and noise drop, retrieval target recall, `forgetAfter` accuracy, calls, tokens and cost. The Jev filter needs `TYPESAFE_API_KEY`. See [docs/dreaming.md](docs/dreaming.md).
+Runs the steps of whimsync's `runDreamPipeline`, without its ingestion summaries, with an in-memory retriever over session fixtures. Each configuration (preset × sweep, then `--set`) writes one grouped results file next to the claims results, so the UI and `compare` handle it. On top of the claim metrics it reports the filter's signal recall and noise drop, retrieval target recall, `forgetAfter` accuracy, calls, tokens and cost. The Jev filter needs `TYPESAFE_API_KEY`. See [docs/dreaming.md](docs/dreaming.md).
 
 ## Memory search (`claims/search.ts`)
 
@@ -153,8 +153,8 @@ bun run search -- --keywords-only   # BM25 alone, no API calls
 
 Runs whimsync's hybrid search (`packages/retrieval`) on a labelled corpus: paraphrased lookups, exact words and codes, and queries with no answer. The session fixtures are added as distractors. It reports recall@10, MRR, how often no-answer queries return nothing, and p50 / p95 latency without the embedding call. It compares:
 
-- **Embedding format:** plain text, as in production, and Google's recommended prefixes, for search and for dreaming's prior-claim lookup.
-- **Fusion:** vector lists joined by distance (3 lists, as in production) and fused separately (4 lists).
+- **Embedding format:** plain text, the default in production, and Google's recommended prefixes, for search and for dreaming's prior-claim lookup.
+- **Ranking:** production's (`searchMemories`: similarity plus a small bonus for keyword matches), vectors alone, and reciprocal-rank fusion with the vector lists joined by distance (`rrf`, production's fallback without an embedding) or fused separately (`rrf-4-lists`).
 - **Minimum similarity:** recall against no-answer queries at each cutoff.
 
 It needs `DATABASE_URL`: a migrated whimsync database, ideally with no other data because BM25 statistics cover the whole table. The corpus is written to a temporary org, which is deleted afterwards. Results go to `claims/results/search/`.

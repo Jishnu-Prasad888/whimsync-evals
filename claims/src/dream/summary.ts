@@ -207,7 +207,7 @@ export const DREAM_CATALOG: MetricSpec[] = [
       [
         "unexpected_mutations_per_session",
         "Unexpected mutations / session",
-        "Pre-existing prior claims updated/deleted without an expected mutation",
+        "Pre-existing prior claims updated/retracted without an expected mutation",
       ],
       [
         "repeated_mutation_targets_per_session",
