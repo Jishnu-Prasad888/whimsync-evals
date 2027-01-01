@@ -11,15 +11,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { generateTextEmbeddingsBatch } from "@whimsync/ai";
 import { queryClient } from "@whimsync/db";
 import {
   claimVectorHits,
   findCandidates,
   fuseCandidates,
-  generateTextEmbeddingsBatch,
   loadRanked,
   reciprocalRankScores,
   type SearchCandidates,
+  searchMemories,
   searchQueryText,
 } from "@whimsync/retrieval";
 import { errorMessage } from "./src/gemini";
@@ -57,10 +58,17 @@ const claimKeys = (ids: string[]) => ids.map((id) => `claim:${id}`);
 const chunkKeys = (ids: string[]) => ids.map((id) => `chunk:${id}`);
 const idsOf = (hits: { id: string }[]) => hits.map((h) => h.id);
 
-/** `3-lists` is production: vector lists joined by distance. The others are alternatives. */
+// The formats add their own prefixes, so whimsync must not add any
+process.env.EMBEDDING_FORMAT = "raw";
+
+/**
+ * Alternatives to `production`, which is `searchMemories` itself: similarity plus a small bonus
+ * for keyword matches. `rrf` fuses by rank, with the vector lists joined by distance. Production
+ * uses it only when the query could not be embedded.
+ */
 const FUSIONS: Record<string, (c: SearchCandidates) => Map<string, number>> = {
-  "3-lists": fuseCandidates,
-  "4-lists": (c) =>
+  rrf: fuseCandidates,
+  "rrf-4-lists": (c) =>
     reciprocalRankScores(
       [
         claimKeys(idsOf(c.claimVector)),
@@ -124,8 +132,21 @@ async function runFormat(name: string, corpus: Corpus): Promise<FormatResult> {
       return { queryEmbedding, candidates };
     };
 
-    const runs: FormatResult["runs"] = {};
+    const searchProduction = async (query: string, limit: number) => {
+      const queryEmbedding = format ? vectorOf(format.query(query)) : null;
+      if (!queryEmbedding) throw new Error(`No embedding of "${query}"`);
+      return (await searchMemories({ workspaceId, query, limit }, async () => queryEmbedding))
+        .results;
+    };
+    const asRows = (rows: { id: string; similarity: number | null }[]) =>
+      rows.map((r) => ({ id: corpusId(r.id), similarity: r.similarity }));
+
+    const runs: FormatResult["runs"] = format ? { production: [] } : {};
     for (const query of queries) {
+      runs.production?.push({
+        query,
+        rows: asRows(await searchProduction(query.query, ALL_ROWS)),
+      });
       const { queryEmbedding, candidates } = prepare(query.query);
       for (const [fusion, fuse] of Object.entries(FUSIONS)) {
         if (!format && fusion === "vector-only") continue;
@@ -135,22 +156,24 @@ async function runFormat(name: string, corpus: Corpus): Promise<FormatResult> {
           queryEmbedding,
         });
         runs[fusion] ??= [];
-        runs[fusion].push({
-          query,
-          rows: rows.map((r) => ({ id: corpusId(r.id), similarity: r.similarity })),
-        });
+        runs[fusion].push({ query, rows: asRows(rows) });
       }
     }
 
     const latencies: number[] = [];
     for (let i = 0; i < LATENCY_SAMPLES; i++) {
       const start = performance.now();
-      const { queryEmbedding, candidates } = prepare(queries[i % queries.length]?.query as string);
-      await loadRanked(fuseCandidates(await candidates), {
-        workspaceId,
-        limit: 10,
-        queryEmbedding,
-      });
+      const query = queries[i % queries.length]?.query as string;
+      if (format) await searchProduction(query, 10);
+      else {
+        // What production does without an embedding
+        const { queryEmbedding, candidates } = prepare(query);
+        await loadRanked(fuseCandidates(await candidates), {
+          workspaceId,
+          limit: 10,
+          queryEmbedding,
+        });
+      }
       latencies.push(performance.now() - start);
     }
 
@@ -206,7 +229,12 @@ function chooseCutoff(runs: QueryRun[]) {
   };
 }
 
-function compare(formats: Record<string, FormatResult>) {
+interface Comparison {
+  recallAt10: Difference;
+  mrr: Difference;
+}
+
+function compare(formats: Record<string, FormatResult>): Record<string, Comparison> {
   const scores = (runs: QueryRun[] | undefined, score: (run: QueryRun) => number) =>
     (runs ?? []).filter(isAnswerable).map(score);
   const between = (a: QueryRun[] | undefined, b: QueryRun[] | undefined) => ({
@@ -216,17 +244,18 @@ function compare(formats: Record<string, FormatResult>) {
   const { plain, prefixed } = formats;
   if (!plain || !prefixed) return {};
   return {
-    "prefixed - plain (3-lists)": between(plain.runs["3-lists"], prefixed.runs["3-lists"]),
+    "prefixed - plain (production)": between(plain.runs.production, prefixed.runs.production),
     "prefixed - plain (vector-only)": between(
       plain.runs["vector-only"],
       prefixed.runs["vector-only"],
     ),
-    "4-lists - 3-lists (plain)": between(plain.runs["3-lists"], plain.runs["4-lists"]),
-    "4-lists - 3-lists (prefixed)": between(prefixed.runs["3-lists"], prefixed.runs["4-lists"]),
-    "3-lists - vector-only (plain)": between(plain.runs["vector-only"], plain.runs["3-lists"]),
-    "3-lists - vector-only (prefixed)": between(
-      prefixed.runs["vector-only"],
-      prefixed.runs["3-lists"],
+    ...Object.fromEntries(
+      Object.entries({ plain, prefixed }).flatMap(([format, { runs }]) =>
+        Object.keys(FUSIONS).map((fusion) => [
+          `production - ${fusion} (${format})`,
+          between(runs[fusion], runs.production),
+        ]),
+      ),
     ),
   };
 }

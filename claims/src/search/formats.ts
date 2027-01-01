@@ -1,5 +1,5 @@
 /**
- * Text formats for `gemini-embedding-2`. Production embeds plain text. `prefixed` is what Google
+ * Text formats for `gemini-embedding-2`. Production embeds plain text by default. `prefixed` is what Google
  * recommends for retrieval: https://ai.google.dev/gemini-api/docs/embeddings
  */
 export interface EmbeddingFormat {
