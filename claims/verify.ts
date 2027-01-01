@@ -37,8 +37,18 @@ const { values } = parseArgs({
 const model = values.model;
 if (!model) throw new Error("Set LLM_MODEL or --model");
 
+function numberOption(name: "runs" | "rpm" | "concurrency", valid: (n: number) => boolean) {
+  const n = values[name].trim() ? Number(values[name]) : Number.NaN;
+  if (!valid(n)) throw new Error(`--${name} cannot be "${values[name]}"`);
+  return n;
+}
+const isCount = (n: number) => Number.isInteger(n) && n > 0;
+const repeats = numberOption("runs", isCount);
+const concurrency = numberOption("concurrency", isCount);
+const rpm = numberOption("rpm", (n) => Number.isFinite(n) && n >= 0);
+
 const { now, cases } = loadCases();
-const limiter = new RateLimiter(Number(values.rpm));
+const limiter = new RateLimiter(rpm);
 
 async function runCase(c: VerifyCase): Promise<VerifyRun> {
   const { id, split, statement, expected } = c;
@@ -87,11 +97,11 @@ async function runCase(c: VerifyCase): Promise<VerifyRun> {
   }
 }
 
-const queue = Array.from({ length: Number(values.runs) }, () => cases).flat();
+const queue = Array.from({ length: repeats }, () => cases).flat();
 const total = queue.length;
 const runs: VerifyRun[] = [];
 await Promise.all(
-  Array.from({ length: Number(values.concurrency) }, async () => {
+  Array.from({ length: concurrency }, async () => {
     for (let next = queue.shift(); next; next = queue.shift()) runs.push(await runCase(next));
   }),
 );
